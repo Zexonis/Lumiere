@@ -18014,6 +18014,9 @@ return {demarrer, qr:{charger:chargerQR, svg:svgQR}, etat:() => ({ordinateur:PC.
    ====================================================================== */
 const Nouveautes = (() => {
   const LISTE = [
+    {d:'2026-11-24', p:['*'], t:'Les examens de l’UA2 sont passés : leurs exerciseurs (Tests ophtalmiques, Optique, Bureau, Anatomie) et l’examen blanc d’Optique sont rangés en bas de la page d’accueil, dans « Archives ». Ta progression y est toujours. « Les exams me stressent » te propose maintenant ceux de l’UA3.'},
+    {d:'2026-11-24', p:['to-m56'], t:'Nouvel exerciseur de Tests ophtalmiques pour l’UA3 : le champ visuel du 23 novembre. Tu lis des relevés de l’œil droit et de l’œil gauche, tu trouves le coin de la rétine qui ne voit plus, tu dis si le problème vient du nerf, du croisement des fibres ou du cerveau, et tu calcules la lentille à mettre devant l’œil au périmètre. Les relevés et les patients changent à chaque question, et un dessin explique chaque réponse. Tu le trouves sur la page d’accueil, sous Tests ophtalmiques.'},
+    {d:'2026-11-24', p:['opt-ua2'], t:'Nouvel exerciseur d’Optique pour l’UA3 : le cours du 24 novembre. Les types de verres, les matériaux (minéral, plastique, polycarbonate, Trivex), l’indice, le nombre d’Abbe et les deux aberrations chromatiques. Les calculs changent de nombres à chaque fois et se font dans les deux sens ; après chaque réponse, la loupe montre le dessin. Les prochains cours s’y ajouteront. Tu le trouves sur la page d’accueil, sous Optique.'},
     {d:'2026-11-22', p:['adm-m07'], t:'Exerciseur Bureau : une question disait qu’on peut faire la croix d’une Rx en cylindre positif « sans transposer ». Un étudiant a vu juste : faire cette croix, c’est déjà transposer (SPH + CYL, puis l’axe ± 090). La question est remplacée : sur la croix, le 2e méridien porte la sphère et l’axe de la Rx transposée. Les deux façons de faire donnent la même croix.'},
     {d:'2026-11-20', p:['to-m56', 'adm-m07', 'opt-ua2', 'anat-m6'], t:'Bruit de fond : une nouvelle ambiance, « Pluie et tonnerre ». Une vraie averse d’orage, enregistrée en Thaïlande, avec ses roulements de tonnerre. Le tonnerre a été adouci pour ne pas te faire sursauter, et la pluie joue aussi fort que la « Pluie » seule, qui reste là.'},
     {d:'2026-11-20', p:['adm-m07'], t:'Exerciseur Bureau, pour lundi : chaque question a maintenant son dessin. Après ta réponse, touche la loupe : tu vois la croix optique finie avec ses trois étapes, l’œil et ses points focaux, les trois Rx simple vision, les bases d’un prisme, le parcours patient… Quand une question te donne une croix, elle est dessinée, comme sur une feuille d’examen. Les questions ont aussi été relues une à une avec les diapos de la prof : quelques énoncés flous ont été réécrits.'},
@@ -18462,7 +18465,7 @@ if(document.readyState === 'loading') document.addEventListener('DOMContentLoade
 </script>
 <script>
 (() => {
-  const ICI = '7b179abb1a77';
+  const ICI = '220804d1b53d';
   let montre = false;
   const verifier = () => {
     if(montre || location.protocol === 'file:') return;

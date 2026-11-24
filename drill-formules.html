@@ -257,13 +257,15 @@ details summary{cursor:pointer;font-weight:700;font-size:15px}
 .lum-nav a.acc{color:var(--ink);font-weight:700}
 .lum-nav a[aria-current]{border-color:var(--accent);background:var(--accent-soft);color:var(--ink);font-weight:700}
 .lum-nav span{margin:0 2px 0 8px;color:var(--ink-3);white-space:nowrap}
+.lum-nav a.arch{border-style:dashed;color:var(--ink-3)}
+.lum-nav a.arch[aria-current]{border-style:solid;color:var(--ink)}
 @media (max-width:600px){ .lum-nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-16px;padding-right:16px} .lum-nav::-webkit-scrollbar{display:none} .lum-nav span{display:none} }
 @media print{ .lum-nav{display:none} }
 </style>
 </head>
 <body>
 <main class="page">
-<nav class="lum-nav" aria-label="Lumière et les autres exerciseurs"><a class="acc" href="./">← Lumière</a><span>Exerciseurs</span><a href="drill-to.html">Tests ophtalmiques</a><a href="drill-formules.html" aria-current="page">Optique</a><a href="drill-bureau.html">Bureau</a><a href="drill-anatomie.html">Anatomie</a></nav>
+<nav class="lum-nav" aria-label="Lumière et les autres exerciseurs"><a class="acc" href="./">← Lumière</a><span>Exerciseurs</span><a href="drill-to-ua3.html">Tests ophtalmiques</a><a href="drill-optique-ua3.html">Optique</a><span>Archives</span><a href="drill-to.html" class="arch">TO UA2</a><a href="drill-formules.html" class="arch" aria-current="page">Optique UA2</a><a href="drill-bureau.html" class="arch">Bureau UA2</a><a href="drill-anatomie.html" class="arch">Anatomie UA2</a></nav>
   <header class="tete">
     <h1>Quelle formule&nbsp;?</h1>
     <p>Optique, modules 6 à 8. Des problèmes mêlés : tu choisis la formule, puis tu calcules. Le «&nbsp;?&nbsp;» explique chaque formule ; ouvert pendant un problème, il le rend sans point, sans rien enlever.</p>
@@ -1651,7 +1653,7 @@ window.__bruit = {SONS, PRISES, racine, bouton, boucle, ctx:() => ctx, tampon:()
 /* @bruit:fin */</script>
 <script>
 (() => {
-  const ICI = '7b179abb1a77';
+  const ICI = '220804d1b53d';
   let montre = false;
   const verifier = () => {
     if(montre || location.protocol === 'file:') return;

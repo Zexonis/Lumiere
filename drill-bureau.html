@@ -323,13 +323,15 @@ details summary{cursor:pointer;font-weight:700;font-size:15px}
 .lum-nav a.acc{color:var(--ink);font-weight:700}
 .lum-nav a[aria-current]{border-color:var(--accent);background:var(--accent-soft);color:var(--ink);font-weight:700}
 .lum-nav span{margin:0 2px 0 8px;color:var(--ink-3);white-space:nowrap}
+.lum-nav a.arch{border-style:dashed;color:var(--ink-3)}
+.lum-nav a.arch[aria-current]{border-style:solid;color:var(--ink)}
 @media (max-width:600px){ .lum-nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-16px;padding-right:16px} .lum-nav::-webkit-scrollbar{display:none} .lum-nav span{display:none} }
 @media print{ .lum-nav{display:none} }
 </style>
 </head>
 <body>
 <main class="page">
-<nav class="lum-nav" aria-label="Lumière et les autres exerciseurs"><a class="acc" href="./">← Lumière</a><span>Exerciseurs</span><a href="drill-to.html">Tests ophtalmiques</a><a href="drill-formules.html">Optique</a><a href="drill-bureau.html" aria-current="page">Bureau</a><a href="drill-anatomie.html">Anatomie</a></nav>
+<nav class="lum-nav" aria-label="Lumière et les autres exerciseurs"><a class="acc" href="./">← Lumière</a><span>Exerciseurs</span><a href="drill-to-ua3.html">Tests ophtalmiques</a><a href="drill-optique-ua3.html">Optique</a><span>Archives</span><a href="drill-to.html" class="arch">TO UA2</a><a href="drill-formules.html" class="arch">Optique UA2</a><a href="drill-bureau.html" class="arch" aria-current="page">Bureau UA2</a><a href="drill-anatomie.html" class="arch">Anatomie UA2</a></nav>
   <header class="tete">
     <h1 id="titre"></h1>
     <p id="sous-titre"></p>
@@ -1042,8 +1044,10 @@ function nouveau(type, jumelle){
 /* ce qu'il reste dans la pile guidée d'un module */
 const resteGuide = m => famsDuModule(m).filter(f => !reussi(D.fam[f])).length;
 const notions = n => n + ' notion' + (n > 1 ? 's' : '');
+/* « tout l'UA2 », « tout l'UA3 »… : le nom de la portée « tout » du cours, dans une phrase */
+const toutLe = () => (COURS.tout || 'Tout l’UA2').replace(/^T/, 't');
 function avisGuide(m, avant){
-  if(m === undefined) return {c:'ok', t:'Tous les modules sont réussis ✓. La progression guidée passe en entretien : tout l’UA2, mêlé.'};
+  if(m === undefined) return {c:'ok', t:'Tous les modules sont réussis ✓. La progression guidée passe en entretien : ' + toutLe() + ', mêlé.'};
   const k = resteGuide(m), n = famsDuModule(m).length;
   if(typeof avant === 'number' && !resteGuide(avant)) return {c:'ok', t:modLong(avant) + ' : terminé ✓. Ensuite, ' + modLong(m) + ' : ' + notions(k) + ' à réussir.' + (m === APRES && REP.badge ? ' Rappel : ' + REP.badge.toLowerCase() + '.' : '')};
   return {c:'info', t:'Progression guidée · ' + modLong(m) + ' : ' + notions(k) + ' à réussir' + (k < n ? ' (sur ' + n + ')' : '') + '. Chacune sort de ta pile dès qu’elle est réussie.'};
@@ -1478,7 +1482,7 @@ function peindreGuide(){
   const z = $('#guide'), on = D.guide, m = on ? modGuide() : undefined, mods = etapesGuide();
   let sous;
   if(!on) sous = 'Module par module, sans rien choisir : ce que tu réussis sort de ta pile, puis le module suivant arrive.';
-  else if(m === undefined) sous = 'Tout est réussi ✓. Entretien : tout l’UA2, mêlé.';
+  else if(m === undefined) sous = 'Tout est réussi ✓. Entretien : ' + toutLe() + ', mêlé.';
   else { const k = resteGuide(m), n = famsDuModule(m).length; sous = modLong(m) + ' : ' + (n - k) + ' sur ' + n + ' réussie' + (n - k > 1 ? 's' : '') + ', ' + notions(k) + ' dans ta pile.'; }
   const chemin = on ? '<span class="chemin" aria-hidden="true">' + mods.map(x => { const k = resteGuide(x), n = famsDuModule(x).length; return '<i class="' + (!k ? 'fait' : x === m ? 'ici' : '') + '">' + esc(modCourt(x)) + (!k ? ' ✓' : x === m ? ' · ' + (n - k) + '/' + n : '') + '</i>'; }).join('') + (HORS.size && !D.reportes && REP.chemin ? '<i class="hors">' + esc(REP.chemin) + '</i>' : '') + '</span>' : '';
   z.classList.toggle('on', on);
@@ -2047,7 +2051,7 @@ window.__bruit = {SONS, PRISES, racine, bouton, boucle, ctx:() => ctx, tampon:()
 </script>
 <script>
 (() => {
-  const ICI = '7b179abb1a77';
+  const ICI = '220804d1b53d';
   let montre = false;
   const verifier = () => {
     if(montre || location.protocol === 'file:') return;

@@ -193,6 +193,11 @@ h2{font-family:var(--f-titre);font-weight:500;font-size:clamp(28px, 3.2vw, 38px)
 .outil .genre{font:600 10.5px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--gris-2)}
 .outil .titre{font-family:var(--f-titre);font-size:22px;font-weight:500;line-height:1.15}
 .outil .desc{font-size:14.5px;color:var(--gris)}
+.archives .outil{padding:14px 16px 13px;gap:4px;background:var(--nuit-2)}
+.archives .outil .genre{display:flex;align-items:center;gap:8px}
+.archives .outil .raie{width:18px;height:3px;border-radius:2px;background:var(--c);flex:none}
+.archives .outil .titre{font-size:18px}
+.archives .outil .desc{font-size:13.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 
 .pied{border-top:1px solid var(--trait);padding-top:20px;display:flex;flex-direction:column;gap:8px;color:var(--gris-2);font-size:13.5px;max-width:1180px}
 .pied .mono{font:600 11.5px/1.6 var(--f-mono);letter-spacing:.04em;max-width:96ch}
@@ -255,6 +260,11 @@ h2{font-family:var(--f-titre);font-weight:500;font-size:clamp(28px, 3.2vw, 38px)
     <div class="outils" id="outils"></div>
   </section>
 
+  <section class="contenu archives" id="archives" aria-labelledby="t-archives" hidden>
+    <div class="tete-sec"><h2 id="t-archives">Archives</h2><p>les exerciseurs des examens passés</p></div>
+    <div class="outils" id="archives-liste"></div>
+  </section>
+
   <footer class="contenu pied">
     <p>Chaque page garde ses propres notes et sa progression. Les liens s’ouvrent dans un nouvel onglet.</p>
     <p class="mono">Les cinq raies sont celles qui servent à caractériser le verre des lentilles : C 656,3 nm (hydrogène), d 587,6 nm (hélium), e 546,1 nm (mercure), F 486,1 nm (hydrogène), g 435,8 nm (mercure). L’indice de réfraction d’un verre se donne à la raie d ou e ; son nombre d’Abbe compare F et C. Plus la longueur d’onde est courte, plus le prisme dévie : g en bas, C en haut.</p>
@@ -302,14 +312,15 @@ const A = id => 'https://claude.ai/artifact/' + id;
 /* ---------- données ---------- */
 /* les raies de Fraunhofer des verres optiques, de la moins déviée (C) à la plus déviée (g) */
 const COURS = [
-  {id:'adm',  court:'Bureau ophtalmique',      long:'Principes et procédures d’un bureau ophtalmique', code:'ADM 0010',  raie:'C', nm:'656,3', couleur:'rouge',  examen:{d:'2026-11-23'}},
-  {id:'opt',  court:'Optique',                 long:'',                                                code:'SCI 23546', raie:'d', nm:'587,6', couleur:'jaune',  examen:{d:'2026-11-17'}},
+  {id:'adm',  court:'Bureau ophtalmique',      long:'Principes et procédures d’un bureau ophtalmique', code:'ADM 0010',  raie:'C', nm:'656,3', couleur:'rouge'},
+  {id:'opt',  court:'Optique',                 long:'',                                                code:'SCI 23546', raie:'d', nm:'587,6', couleur:'jaune',  examen:{d:'2026-12-15'}},
   {id:'lab',  court:'Labo tests ophtalmiques', long:'Laboratoire de tests ophtalmiques',               code:'SAN 0030',  raie:'e', nm:'546,1', couleur:'vert'},
-  {id:'anat', court:'Anatomie',                long:'Anatomie et physiologie oculaires',               code:'SCI 23545', raie:'F', nm:'486,1', couleur:'bleu',   examen:{d:'2026-11-20', h:'9 h'}},
-  {id:'to',   court:'Tests ophtalmiques',      long:'',                                                code:'SAN 0010',  raie:'g', nm:'435,8', couleur:'violet', examen:{d:'2026-11-16', h:'10 h'}}
+  {id:'anat', court:'Anatomie',                long:'Anatomie et physiologie oculaires',               code:'SCI 23545', raie:'F', nm:'486,1', couleur:'bleu',   examen:{d:'2026-12-18'}},
+  {id:'to',   court:'Tests ophtalmiques',      long:'',                                                code:'SAN 0010',  raie:'g', nm:'435,8', couleur:'violet', examen:{d:'2026-12-14'}}
 ];
 /* g : genre · t : titre · u : lien · d : une ligne · v : la page principale du cours (atelier, banc)
-   ua : l'unité (2 = en cours ; 1 = révision, cachée tant qu'on n'affiche pas l'UA1)
+   ua : l'unité (3 et 2 = en cours ; 1 = révision, cachée tant qu'on n'affiche pas l'UA1)
+   arch : une page d'examen d'une UA passée (ex. 'UA2') : elle quitte son cours et va aux archives, en bas de l'accueil
    x : avant l'examen (1 = l'exerciseur du cours, proposé par « Les exams me stressent » ; 2 = à côté de lui, ex. l'examen blanc)
    COURS.examen : la date de l'examen de l'UA en cours (d, et h si l'heure est connue) ; elle ne sert qu'à ce choix,
    qui met l'examen le plus proche en premier. Passée, elle ne s'affiche plus : la changer à chaque UA. */
@@ -317,7 +328,7 @@ const PAGES = {
   adm:[
     {g:'Atelier', t:'Atelier Bureau M7–M8', u:'atelier-bureau-m7.html', v:true, ua:2,
      d:'La croix optique : constructeur pas à pas, axes obliques, types d’astigmatisme, 20 exercices. La transposition. Nouveau : la Rx multifocale vers SV (0 %, 50 %, 100 % de l’addition, l’addition impaire, les trois Rx). Au comptoir, Rappel du jour, tuteur.'},
-    {g:'Exerciseur', t:'Exerciseur Bureau UA2', u:'drill-bureau.html', ua:2, x:1,
+    {g:'Exerciseur', t:'Exerciseur Bureau UA2', u:'drill-bureau.html', ua:2, arch:'UA2',
      d:'La liste de la prof pour l’examen : les rappels de l’UA1 (prestataires, parcours patient, ordonnance, amétropies, prismes), la croix optique, les types d’astigmatisme, la transposition, nommer une Rx, la Rx multifocale vers la simple vision et à l’envers. 167 questions et des ordonnances toujours nouvelles.'},
     {g:'Guide', t:'Réviser l’UA1', u:'reviser-ua1.html', ua:1, d:'Le guide de révision de l’UA1.'},
     {g:'Cartes', t:'Cartes UA1', u:'cartes-ua1.html', ua:1, d:'80 cartes éclair de l’UA1.'},
@@ -327,9 +338,11 @@ const PAGES = {
   opt:[
     {g:'Banc', t:'Banc d’optique UA2', u:'banc-optique-ua2.html', v:true, ua:2,
      d:'Modules 6 et 7 : amétropies, punctum remotum et proximum, accommodation et addition. Schémas réglables, exercices, Rappel du jour, guide pas à pas et tuteur.'},
-    {g:'Exerciseur', t:'Quelle formule ?', u:'drill-formules.html', ua:2, x:1,
+    {g:'Exerciseur', t:'Exerciseur Optique UA3', u:'drill-optique-ua3.html', ua:3, x:1,
+     d:'Module 11 : types de verres, matériaux, indice, nombre d’Abbe, aberrations chromatiques axiale et latérale, choix d’un matériau. Des calculs aux nombres toujours neufs, dans les deux sens ; la loupe ouvre le dessin après chaque réponse.'},
+    {g:'Exerciseur', t:'Quelle formule ?', u:'drill-formules.html', ua:2, arch:'UA2',
      d:'Des problèmes mêlés des modules 6 à 8, avec des nombres toujours nouveaux : tu choisis la formule, puis tu calcules. Le « ? » explique chaque formule.'},
-    {g:'Examen blanc', t:'Examen blanc UA2', u:'examen-blanc-ua2.html', ua:2, x:2,
+    {g:'Examen blanc', t:'Examen blanc UA2', u:'examen-blanc-ua2.html', ua:2, arch:'UA2',
      d:'L’évaluation du 17 novembre, au format annoncé : 22 questions (8 choix multiples, 8 courtes réponses, 6 développements), les formules à la fin. À imprimer ou à faire à l’écran, avec le corrigé ; une nouvelle version à chaque fois.'},
     {g:'Exercices', t:'Opticaide', u:'https://zexonis.github.io/Opticaide/', ua:1,
      d:'Générateur d’exercices d’optique, modules 1 à 3.'}
@@ -337,7 +350,7 @@ const PAGES = {
   anat:[
     {g:'Atelier', t:'Atelier Anatomie M6–M8', u:'atelier-anatomie-m6.html', v:true, ua:2,
      d:'Larmes et clignement (M6) ; cornée, limbe et sclère, cristallin et vitré (M7) ; rétine, voies visuelles, pupille et horloge biologique (M8) : simulateurs, dessins à étiqueter, gestes, fiches de cas. Rappel du jour, guide pas à pas, annotations et tuteur.'},
-    {g:'Exerciseur', t:'Exerciseur Anatomie UA2', u:'drill-anatomie.html', ua:2, x:1,
+    {g:'Exerciseur', t:'Exerciseur Anatomie UA2', u:'drill-anatomie.html', ua:2, arch:'UA2',
      d:'Les modules 6 à 9, dans les trois formats de l’examen sur papier : choix multiples, courtes réponses à corriger soi-même, schémas à étiqueter. Après chaque réponse, une loupe ouvre le dessin du cours. Les voies visuelles et le champ visuel, que la prof a reportés à l’UA3, sont éteints au départ.'},
     {g:'Document', t:'Anatomie M6 — système nerveux, larmes, clignement', u:A('UQFUMh5vm1qkPwrBYmy65V'), ua:2,
      d:'La distillation du module 6, en document.'},
@@ -348,7 +361,9 @@ const PAGES = {
   to:[
     {g:'Atelier', t:'Atelier TO M5–M8', u:'atelier-to-m5-m6.html', v:true, ua:2,
      d:'Kératométrie, topographie, kératocône, verres multifoyers, lentimètre, OCT, caméra rétinienne, pression corrigée et gouttes diagnostiques. Rappel du jour, guide pas à pas, annotations et tuteur.'},
-    {g:'Exerciseur', t:'Exerciseur TO UA2', u:'drill-to.html', ua:2, x:1,
+    {g:'Exerciseur', t:'Exerciseur TO UA3', u:'drill-to-ua3.html', ua:3, x:1,
+     d:'Le champ visuel (module 10) : les zones et le seuil, la tache aveugle, lire un relevé OD ou OS, l’œil inversé, où est l’atteinte, les maladies types, le périmètre et sa lentille d’essai. Des relevés et des patients neufs à chaque question, un dessin après chaque réponse.'},
+    {g:'Exerciseur', t:'Exerciseur TO UA2', u:'drill-to.html', ua:2, arch:'UA2',
      d:'278 questions sur les modules 5 à 8 : kératométrie et topographie, lunettes et lentimètre, OCT, caméra rétinienne, gouttes diagnostiques.'}
   ]
 };
@@ -410,7 +425,7 @@ const principalHTML = p =>
     '<span class="desc">' + esc(p.d) + '</span></span><span class="aller">Ouvrir ↗</span></a>';
 $('#cours-flux').innerHTML = COURS.map((c, i) => {
   const pages = PAGES[c.id] || [];
-  const princ = pages.filter(p => p.v), extras = pages.filter(p => !p.v && p.ua === 2), ua1 = pages.filter(p => p.ua === 1);
+  const princ = pages.filter(p => p.v), extras = pages.filter(p => !p.v && p.ua >= 2 && !p.arch).sort((a, b) => b.ua - a.ua), ua1 = pages.filter(p => p.ua === 1);
   const notes = c.id === 'anat' ? '<div class="annexe"><p>Notes de l’UA1</p><div class="puces">' + NOTES_UA1.map(([n, t, id]) =>
       '<a class="puce" href="' + A(id) + '" target="_blank" rel="noopener" data-titre="' + esc('Notes – ' + n + ' ' + t) + '"><b>' + n + '</b>' + esc(t) + '</a>').join('') + '</div></div>' : '';
   return '<section class="cours' + (princ.length ? '' : ' sombre') + '" id="cours-' + c.id + '" data-i="' + i + '" style="--c:' + varCoul(c) + '" aria-labelledby="h-' + c.id + '">' +
@@ -426,15 +441,24 @@ $('#outils').innerHTML = OUTILS.map(o =>
   '<a class="outil' + (o.ua === 1 ? ' ua1' : '') + '" href="' + esc(o.u) + '" target="_blank" rel="noopener" data-titre="' + esc(o.t) + '"' + (o.ua === 1 ? ' hidden' : '') + '><span class="genre">' + esc(o.g) + '</span><span class="titre">' + esc(o.t) + ' ↗</span><span class="desc">' + esc(o.d) + '</span></a>').join('');
 
 /* la bascule : l'UA2 par défaut, l'UA1 seulement si on la demande */
-const nUA2 = Object.values(PAGES).flat().filter(p => p.ua === 2).length;
+const nUA2 = Object.values(PAGES).flat().filter(p => p.ua >= 2 && !p.arch).length;
 const nUA1 = Object.values(PAGES).flat().filter(p => p.ua === 1).reduce((n, p) => n + (p.ext ? 2 : 1), 0) + NOTES_UA1.length;
 function voirUA1(on){
   $('#voir-ua1').setAttribute('aria-pressed', String(on));
   $$('.ua1').forEach(x => { x.hidden = !on; });
-  $('#raies-compte').textContent = on ? (nUA2 + nUA1) + ' pages · UA2 et UA1' : nUA2 + ' pages · UA2';
+  $('#raies-compte').textContent = on ? (nUA2 + nUA1) + ' pages · en cours et UA1' : nUA2 + ' pages · en cours';
 }
 $('#voir-ua1').addEventListener('click', () => voirUA1($('#voir-ua1').getAttribute('aria-pressed') !== 'true'));
 voirUA1(false);
+
+/* ---------- les archives : les pages d'examen d'une UA passée, du plus récent au plus ancien cours ---------- */
+const ARCHIVES = COURS.flatMap(c => (PAGES[c.id] || []).filter(p => p.arch).map(p => ({c, p})));
+if(ARCHIVES.length){
+  $('#archives-liste').innerHTML = ARCHIVES.map(({c, p}) =>
+    '<a class="outil archive" href="' + esc(p.u) + '" target="_blank" rel="noopener" data-titre="' + esc(p.t) + '" style="--c:' + varCoul(c) + '">' +
+      '<span class="genre"><span class="raie" aria-hidden="true"></span>' + esc(c.court + ' · ' + p.arch) + '</span><span class="titre">' + esc(p.t) + ' ↗</span><span class="desc">' + esc(p.d) + '</span></a>').join('');
+  $('#archives').hidden = false;
+}
 
 /* ---------- « Les exams me stressent » : choisir un exerciseur, l'examen le plus proche en premier ---------- */
 const JOURS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
@@ -466,10 +490,11 @@ function rendreCalme(auj){
       o.aussi.map(p => '<a class="exo-aussi" href="' + esc(p.u) + '" target="_blank" rel="noopener" data-titre="' + esc(p.t) + '">Aussi : <b>' + esc(p.t) + '</b>, pour te mettre en situation ↗</a>').join('') +
       '</div>';
   }).join('');
-  /* un cours qui a un atelier mais pas d'exerciseur : on le dit, et on montre où trouver des questions */
-  const sans = COURS.filter(c => (PAGES[c.id] || []).some(p => p.v) && !(PAGES[c.id] || []).some(p => p.x === 1));
+  /* un cours qui a un examen à venir et un atelier, mais pas d'exerciseur : on le dit, et on montre où trouver des questions */
+  const sans = COURS.filter(c => c.examen && dansJours(c.examen.d, auj) >= 0 && (PAGES[c.id] || []).some(p => p.v) && !(PAGES[c.id] || []).some(p => p.x === 1));
   $('#calme-pied').innerHTML = sans.map(c => { const at = PAGES[c.id].find(p => p.v);
       return '<p>' + esc(c.court) + ' n’a pas encore d’exerciseur. Dans <a href="' + esc(at.u) + '" target="_blank" rel="noopener" data-titre="' + esc(at.t) + '">son atelier</a>, le bouton « Arène » pose aussi des questions.</p>'; }).join('') +
+    (ARCHIVES.length ? '<p>Les exerciseurs de l’UA2 sont gardés en bas de l’accueil, dans les archives.</p>' : '') +
     '<button type="button" id="calme-ateliers">Je préfère revoir la matière : voir les ateliers</button>';
 }
 const calme = $('#calme');
@@ -723,6 +748,9 @@ relancer();
    ====================================================================== */
 const Nouveautes = (() => {
   const LISTE = [
+    {d:'2026-11-24', p:['*'], t:'Les examens de l’UA2 sont passés : leurs exerciseurs (Tests ophtalmiques, Optique, Bureau, Anatomie) et l’examen blanc d’Optique sont rangés en bas de la page d’accueil, dans « Archives ». Ta progression y est toujours. « Les exams me stressent » te propose maintenant ceux de l’UA3.'},
+    {d:'2026-11-24', p:['to-m56'], t:'Nouvel exerciseur de Tests ophtalmiques pour l’UA3 : le champ visuel du 23 novembre. Tu lis des relevés de l’œil droit et de l’œil gauche, tu trouves le coin de la rétine qui ne voit plus, tu dis si le problème vient du nerf, du croisement des fibres ou du cerveau, et tu calcules la lentille à mettre devant l’œil au périmètre. Les relevés et les patients changent à chaque question, et un dessin explique chaque réponse. Tu le trouves sur la page d’accueil, sous Tests ophtalmiques.'},
+    {d:'2026-11-24', p:['opt-ua2'], t:'Nouvel exerciseur d’Optique pour l’UA3 : le cours du 24 novembre. Les types de verres, les matériaux (minéral, plastique, polycarbonate, Trivex), l’indice, le nombre d’Abbe et les deux aberrations chromatiques. Les calculs changent de nombres à chaque fois et se font dans les deux sens ; après chaque réponse, la loupe montre le dessin. Les prochains cours s’y ajouteront. Tu le trouves sur la page d’accueil, sous Optique.'},
     {d:'2026-11-22', p:['adm-m07'], t:'Exerciseur Bureau : une question disait qu’on peut faire la croix d’une Rx en cylindre positif « sans transposer ». Un étudiant a vu juste : faire cette croix, c’est déjà transposer (SPH + CYL, puis l’axe ± 090). La question est remplacée : sur la croix, le 2e méridien porte la sphère et l’axe de la Rx transposée. Les deux façons de faire donnent la même croix.'},
     {d:'2026-11-20', p:['to-m56', 'adm-m07', 'opt-ua2', 'anat-m6'], t:'Bruit de fond : une nouvelle ambiance, « Pluie et tonnerre ». Une vraie averse d’orage, enregistrée en Thaïlande, avec ses roulements de tonnerre. Le tonnerre a été adouci pour ne pas te faire sursauter, et la pluie joue aussi fort que la « Pluie » seule, qui reste là.'},
     {d:'2026-11-20', p:['adm-m07'], t:'Exerciseur Bureau, pour lundi : chaque question a maintenant son dessin. Après ta réponse, touche la loupe : tu vois la croix optique finie avec ses trois étapes, l’œil et ses points focaux, les trois Rx simple vision, les bases d’un prisme, le parcours patient… Quand une question te donne une croix, elle est dessinée, comme sur une feuille d’examen. Les questions ont aussi été relues une à une avec les diapos de la prof : quelques énoncés flous ont été réécrits.'},
@@ -904,7 +932,7 @@ Nouveautes.demarrer();
 </script>
 <script>
 (() => {
-  const ICI = '7b179abb1a77';
+  const ICI = '220804d1b53d';
   let montre = false;
   const verifier = () => {
     if(montre || location.protocol === 'file:') return;
