@@ -16,7 +16,7 @@ Les pages d’étude de la cohorte, Techniques d’opticien (Automne 2026). Tout
 | Exerciseur Bureau ophtalmique | `drill-bureau.html` |
 | Examen blanc d’Optique | `examen-blanc-ua2.html` |
 
-Sur l’accueil, le bouton « 😢 Les exams me stressent » propose ces exerciseurs, l’examen le plus proche en premier. Lien direct : `https://zexonis.github.io/Lumiere/#examens`.
+Sur l’accueil, le bouton « 🎯 Maîtriser les exams » propose ces exerciseurs, l’examen le plus proche en premier. Lien direct : `https://zexonis.github.io/Lumiere/#examens`.
 
 | UA1 et outils | Page |
 |---|---|

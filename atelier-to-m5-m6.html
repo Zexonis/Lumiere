@@ -16739,7 +16739,8 @@ return {demarrer, qr:{charger:chargerQR, svg:svgQR}, etat:() => ({ordinateur:PC.
    ====================================================================== */
 const Nouveautes = (() => {
   const LISTE = [
-    {d:'2026-11-24', p:['*'], t:'Les examens de l’UA2 sont passés : leurs exerciseurs (Tests ophtalmiques, Optique, Bureau, Anatomie) et l’examen blanc d’Optique sont rangés en bas de la page d’accueil, dans « Archives ». Ta progression y est toujours. « Les exams me stressent » te propose maintenant ceux de l’UA3.'},
+    {d:'2026-11-25', p:['*'], t:'Sur la page d’accueil, le bouton « Les exams me stressent » s’appelle maintenant « 🎯 Maîtriser les exams ». Il fait la même chose : il te propose l’exerciseur de chaque cours, l’examen le plus proche en premier.'},
+    {d:'2026-11-24', p:['*'], t:'Les examens de l’UA2 sont passés : leurs exerciseurs (Tests ophtalmiques, Optique, Bureau, Anatomie) et l’examen blanc d’Optique sont rangés en bas de la page d’accueil, dans « Archives ». Ta progression y est toujours. « Maîtriser les exams » te propose maintenant ceux de l’UA3.'},
     {d:'2026-11-24', p:['to-m56'], t:'Nouvel exerciseur de Tests ophtalmiques pour l’UA3 : le champ visuel du 23 novembre. Tu lis des relevés de l’œil droit et de l’œil gauche, tu trouves le coin de la rétine qui ne voit plus, tu dis si le problème vient du nerf, du croisement des fibres ou du cerveau, et tu calcules la lentille à mettre devant l’œil au périmètre. Les relevés et les patients changent à chaque question, et un dessin explique chaque réponse. Tu le trouves sur la page d’accueil, sous Tests ophtalmiques.'},
     {d:'2026-11-24', p:['opt-ua2'], t:'Nouvel exerciseur d’Optique pour l’UA3 : le cours du 24 novembre. Les types de verres, les matériaux (minéral, plastique, polycarbonate, Trivex), l’indice, le nombre d’Abbe et les deux aberrations chromatiques. Les calculs changent de nombres à chaque fois et se font dans les deux sens ; après chaque réponse, la loupe montre le dessin. Les prochains cours s’y ajouteront. Tu le trouves sur la page d’accueil, sous Optique.'},
     {d:'2026-11-22', p:['adm-m07'], t:'Exerciseur Bureau : une question disait qu’on peut faire la croix d’une Rx en cylindre positif « sans transposer ». Un étudiant a vu juste : faire cette croix, c’est déjà transposer (SPH + CYL, puis l’axe ± 090). La question est remplacée : sur la croix, le 2e méridien porte la sphère et l’axe de la Rx transposée. Les deux façons de faire donnent la même croix.'},
@@ -17190,7 +17191,7 @@ if(document.readyState === 'loading') document.addEventListener('DOMContentLoade
 </script>
 <script>
 (() => {
-  const ICI = '220804d1b53d';
+  const ICI = '8d5d2b160d6e';
   let montre = false;
   const verifier = () => {
     if(montre || location.protocol === 'file:') return;

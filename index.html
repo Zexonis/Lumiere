@@ -60,7 +60,7 @@ h1 em{display:inline;font-style:italic;font-weight:500;color:var(--blanc);text-s
 .reprendre span{color:var(--gris-2);font:600 11.5px var(--f-mono);letter-spacing:.08em;text-transform:uppercase}
 .reprendre:hover{border-color:var(--gris)}
 .raccourcis{display:flex;flex-wrap:wrap;gap:8px;min-width:0}
-/* « Les exams me stressent » : le seul bouton plein du ciel, pour qu'on le voie avant le reste */
+/* « Maîtriser les exams » : le seul bouton plein du ciel, pour qu'on le voie avant le reste */
 .stress{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;border:0;border-radius:999px;padding:11px 20px 11px 15px;background:var(--blanc);color:var(--nuit);
   font:700 17px/1.2 var(--f-texte);cursor:pointer;box-shadow:0 0 28px -6px rgba(255,255,255,.6);transition:transform .2s, box-shadow .2s}
 .stress .emo{font-size:23px;line-height:1}
@@ -238,7 +238,7 @@ h2{font-family:var(--f-titre);font-weight:500;font-size:clamp(28px, 3.2vw, 38px)
       <p class="sur">Lumière · Techniques d’opticien</p>
       <h1 id="salut"><span class="mot" id="salut-mot">Bonjour,</span> <em>cher rayon<br> de lumière.</em></h1>
       <p class="sous">Ton métier : offrir aux autres la lumière d’une vision nette. Ici, elle traverse ce prisme et ressort en cinq raies : une par cours, à toi de choisir.</p>
-      <button type="button" class="stress" id="stress" aria-haspopup="dialog"><span class="emo" aria-hidden="true">😢</span>Les exams me stressent</button>
+      <button type="button" class="stress" id="stress" aria-haspopup="dialog"><span class="emo" aria-hidden="true">🎯</span>Maîtriser les exams</button>
       <div class="raccourcis">
         <a class="reprendre" id="reprendre" href="#" target="_blank" rel="noopener" hidden><span>Reprendre</span><b id="reprendre-titre"></b> ↗</a>
         <a class="reprendre" href="qui-peut-aider.html" target="_blank" rel="noopener"><span>Besoin d’aide</span><b>Qui peut m’aider ?</b> ↗</a>
@@ -321,7 +321,7 @@ const COURS = [
 /* g : genre · t : titre · u : lien · d : une ligne · v : la page principale du cours (atelier, banc)
    ua : l'unité (3 et 2 = en cours ; 1 = révision, cachée tant qu'on n'affiche pas l'UA1)
    arch : une page d'examen d'une UA passée (ex. 'UA2') : elle quitte son cours et va aux archives, en bas de l'accueil
-   x : avant l'examen (1 = l'exerciseur du cours, proposé par « Les exams me stressent » ; 2 = à côté de lui, ex. l'examen blanc)
+   x : avant l'examen (1 = l'exerciseur du cours, proposé par « Maîtriser les exams » ; 2 = à côté de lui, ex. l'examen blanc)
    COURS.examen : la date de l'examen de l'UA en cours (d, et h si l'heure est connue) ; elle ne sert qu'à ce choix,
    qui met l'examen le plus proche en premier. Passée, elle ne s'affiche plus : la changer à chaque UA. */
 const PAGES = {
@@ -460,7 +460,7 @@ if(ARCHIVES.length){
   $('#archives').hidden = false;
 }
 
-/* ---------- « Les exams me stressent » : choisir un exerciseur, l'examen le plus proche en premier ---------- */
+/* ---------- « Maîtriser les exams » : choisir un exerciseur, l'examen le plus proche en premier ---------- */
 const JOURS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
 const MOIS = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
 const leJour = iso => { const [a, m, j] = iso.split('-').map(Number); return new Date(a, m - 1, j); };
@@ -748,7 +748,8 @@ relancer();
    ====================================================================== */
 const Nouveautes = (() => {
   const LISTE = [
-    {d:'2026-11-24', p:['*'], t:'Les examens de l’UA2 sont passés : leurs exerciseurs (Tests ophtalmiques, Optique, Bureau, Anatomie) et l’examen blanc d’Optique sont rangés en bas de la page d’accueil, dans « Archives ». Ta progression y est toujours. « Les exams me stressent » te propose maintenant ceux de l’UA3.'},
+    {d:'2026-11-25', p:['*'], t:'Sur la page d’accueil, le bouton « Les exams me stressent » s’appelle maintenant « 🎯 Maîtriser les exams ». Il fait la même chose : il te propose l’exerciseur de chaque cours, l’examen le plus proche en premier.'},
+    {d:'2026-11-24', p:['*'], t:'Les examens de l’UA2 sont passés : leurs exerciseurs (Tests ophtalmiques, Optique, Bureau, Anatomie) et l’examen blanc d’Optique sont rangés en bas de la page d’accueil, dans « Archives ». Ta progression y est toujours. « Maîtriser les exams » te propose maintenant ceux de l’UA3.'},
     {d:'2026-11-24', p:['to-m56'], t:'Nouvel exerciseur de Tests ophtalmiques pour l’UA3 : le champ visuel du 23 novembre. Tu lis des relevés de l’œil droit et de l’œil gauche, tu trouves le coin de la rétine qui ne voit plus, tu dis si le problème vient du nerf, du croisement des fibres ou du cerveau, et tu calcules la lentille à mettre devant l’œil au périmètre. Les relevés et les patients changent à chaque question, et un dessin explique chaque réponse. Tu le trouves sur la page d’accueil, sous Tests ophtalmiques.'},
     {d:'2026-11-24', p:['opt-ua2'], t:'Nouvel exerciseur d’Optique pour l’UA3 : le cours du 24 novembre. Les types de verres, les matériaux (minéral, plastique, polycarbonate, Trivex), l’indice, le nombre d’Abbe et les deux aberrations chromatiques. Les calculs changent de nombres à chaque fois et se font dans les deux sens ; après chaque réponse, la loupe montre le dessin. Les prochains cours s’y ajouteront. Tu le trouves sur la page d’accueil, sous Optique.'},
     {d:'2026-11-22', p:['adm-m07'], t:'Exerciseur Bureau : une question disait qu’on peut faire la croix d’une Rx en cylindre positif « sans transposer ». Un étudiant a vu juste : faire cette croix, c’est déjà transposer (SPH + CYL, puis l’axe ± 090). La question est remplacée : sur la croix, le 2e méridien porte la sphère et l’axe de la Rx transposée. Les deux façons de faire donnent la même croix.'},
@@ -932,7 +933,7 @@ Nouveautes.demarrer();
 </script>
 <script>
 (() => {
-  const ICI = '220804d1b53d';
+  const ICI = '8d5d2b160d6e';
   let montre = false;
   const verifier = () => {
     if(montre || location.protocol === 'file:') return;
