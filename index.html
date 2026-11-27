@@ -350,6 +350,8 @@ const PAGES = {
   anat:[
     {g:'Atelier', t:'Atelier Anatomie M6–M8', u:'atelier-anatomie-m6.html', v:true, ua:2,
      d:'Larmes et clignement (M6) ; cornée, limbe et sclère, cristallin et vitré (M7) ; rétine, voies visuelles, pupille et horloge biologique (M8) : simulateurs, dessins à étiqueter, gestes, fiches de cas. Rappel du jour, guide pas à pas, annotations et tuteur.'},
+    {g:'Exerciseur', t:'Exerciseur Anatomie UA3', u:'drill-anatomie-ua3.html', ua:3, x:1,
+     d:'Module 11 : le vocabulaire clinique, signe ou symptôme, les paupières, la sécheresse, la conjonctive, la cornée et le glaucome, avec la grille de la prof (structure, fonction, est-ce urgent ?). Puis les voies visuelles et le champ visuel, reportés de l’UA2. Un dessin après chaque réponse.'},
     {g:'Exerciseur', t:'Exerciseur Anatomie UA2', u:'drill-anatomie.html', ua:2, arch:'UA2',
      d:'Les modules 6 à 9, dans les trois formats de l’examen sur papier : choix multiples, courtes réponses à corriger soi-même, schémas à étiqueter. Après chaque réponse, une loupe ouvre le dessin du cours. Les voies visuelles et le champ visuel, que la prof a reportés à l’UA3, sont éteints au départ.'},
     {g:'Document', t:'Anatomie M6 — système nerveux, larmes, clignement', u:A('UQFUMh5vm1qkPwrBYmy65V'), ua:2,
@@ -748,6 +750,7 @@ relancer();
    ====================================================================== */
 const Nouveautes = (() => {
   const LISTE = [
+    {d:'2026-11-27', p:['anat-m6'], t:'Nouvel exerciseur d’Anatomie pour l’UA3 : le cours du 27 novembre sur les maladies de l’œil. Tu dis si c’est un signe ou un symptôme, tu décodes les mots (-ite, hyper-, chronique…), tu reconnais ce qui touche les paupières, les larmes, la conjonctive et la cornée, et tu décides si le patient doit être vu vite. Le glaucome y est aussi. Les voies visuelles et le champ visuel, que la prof a gardés pour cet examen, y sont allumés et comptent maintenant. Un dessin explique chaque réponse. Tu le trouves sur la page d’accueil, sous Anatomie.'},
     {d:'2026-11-25', p:['*'], t:'Sur la page d’accueil, le bouton « Les exams me stressent » s’appelle maintenant « 🎯 Maîtriser les exams ». Il fait la même chose : il te propose l’exerciseur de chaque cours, l’examen le plus proche en premier.'},
     {d:'2026-11-24', p:['*'], t:'Les examens de l’UA2 sont passés : leurs exerciseurs (Tests ophtalmiques, Optique, Bureau, Anatomie) et l’examen blanc d’Optique sont rangés en bas de la page d’accueil, dans « Archives ». Ta progression y est toujours. « Maîtriser les exams » te propose maintenant ceux de l’UA3.'},
     {d:'2026-11-24', p:['to-m56'], t:'Nouvel exerciseur de Tests ophtalmiques pour l’UA3 : le champ visuel du 23 novembre. Tu lis des relevés de l’œil droit et de l’œil gauche, tu trouves le coin de la rétine qui ne voit plus, tu dis si le problème vient du nerf, du croisement des fibres ou du cerveau, et tu calcules la lentille à mettre devant l’œil au périmètre. Les relevés et les patients changent à chaque question, et un dessin explique chaque réponse. Tu le trouves sur la page d’accueil, sous Tests ophtalmiques.'},
@@ -933,7 +936,7 @@ Nouveautes.demarrer();
 </script>
 <script>
 (() => {
-  const ICI = '8d5d2b160d6e';
+  const ICI = '872c804755a4';
   let montre = false;
   const verifier = () => {
     if(montre || location.protocol === 'file:') return;
