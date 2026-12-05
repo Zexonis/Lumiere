@@ -351,7 +351,7 @@ const PAGES = {
     {g:'Atelier', t:'Atelier Anatomie M6–M8', u:'atelier-anatomie-m6.html', v:true, ua:2,
      d:'Larmes et clignement (M6) ; cornée, limbe et sclère, cristallin et vitré (M7) ; rétine, voies visuelles, pupille et horloge biologique (M8) : simulateurs, dessins à étiqueter, gestes, fiches de cas. Rappel du jour, guide pas à pas, annotations et tuteur.'},
     {g:'Exerciseur', t:'Exerciseur Anatomie UA3', u:'drill-anatomie-ua3.html', ua:3, x:1,
-     d:'Module 11 : le vocabulaire clinique, signe ou symptôme, les paupières, la sécheresse, la conjonctive, la cornée et le glaucome, avec la grille de la prof (structure, fonction, est-ce urgent ?). Puis les voies visuelles et le champ visuel, reportés de l’UA2. Un dessin après chaque réponse.'},
+     d:'Modules 11 à 13 : le vocabulaire clinique, les paupières, la sécheresse, la conjonctive, la cornée ; les pupilles, le glaucome, la cataracte, les muscles de l’œil et le strabisme ; le diabète et la drépanocytose. Avec la grille de la prof (structure, fonction, est-ce urgent ?). Puis les voies visuelles et le champ visuel, reportés de l’UA2. Un dessin après chaque réponse.'},
     {g:'Exerciseur', t:'Exerciseur Anatomie UA2', u:'drill-anatomie.html', ua:2, arch:'UA2',
      d:'Les modules 6 à 9, dans les trois formats de l’examen sur papier : choix multiples, courtes réponses à corriger soi-même, schémas à étiqueter. Après chaque réponse, une loupe ouvre le dessin du cours. Les voies visuelles et le champ visuel, que la prof a reportés à l’UA3, sont éteints au départ.'},
     {g:'Document', t:'Anatomie M6 — système nerveux, larmes, clignement', u:A('UQFUMh5vm1qkPwrBYmy65V'), ua:2,
@@ -750,6 +750,7 @@ relancer();
    ====================================================================== */
 const Nouveautes = (() => {
   const LISTE = [
+    {d:'2026-12-05', p:['anat-m6'], t:'Exerciseur d’Anatomie pour l’UA3 : le cours du 4 décembre y est. Les pupilles et l’œil qui répond mal à la lumière, l’uvéite, la pression de l’œil et le glaucome à angle fermé (une urgence), la cataracte et sa chirurgie, les six muscles de l’œil et le strabisme. Tu compares aussi glaucome et cataracte, comme dans l’activité en classe. Le diabète et la drépanocytose, déjà publiés pour le 11 décembre, y sont aussi ; le nerf optique et la rétine s’ajouteront quand la prof les publiera. Un dessin après chaque réponse, et ta progression est gardée.'},
     {d:'2026-12-05', p:['anat-m6'], t:'Anatomie, module 6 : la prof a corrigé un point. L’orbiculaire, le muscle qui ferme les paupières, n’obéit pas au parasympathique : le nerf facial (VII) le commande par ses fibres motrices, même quand tu clignes sans y penser. Le VII est parasympathique seulement pour les larmes. L’atelier, le Survol et l’exerciseur le disent maintenant, avec deux nouvelles questions dans « Les nerfs de l’œil ».'},
     {d:'2026-12-01', p:['opt-ua2'], t:'Exerciseur d’Optique pour l’UA3 : le cours du 1er décembre y est. Le prisme (où est la base, où va l’image, combien de dioptries de prisme), le prisme créé quand le verre n’est pas centré devant l’œil, l’astigmatisme oblique, la distorsion en barillet ou en coussinet, les verres asphériques, et la règle de l’épaisseur que la prof demande de retenir. Les sept exercices du corrigé y sont, et les calculs changent de nombres à chaque fois, avec le piège des millimètres. Ta progression est gardée.'},
     {d:'2026-11-30', p:['to-m56'], t:'Exerciseur de Tests ophtalmiques pour l’UA3 : le cours du 30 novembre y est. Tu choisis le bon programme de champ visuel (24-2, 30-2, 10-2 ou Esterman), tu lis les chiffres de sensibilité, tu repères ce qui fausse un relevé et tu juges s’il est fiable. Il y a aussi la vision en relief et l’amblyopie : qui est à risque et comment on la traite. La lentille d’essai suit maintenant la nouvelle feuille de la prof : les réponses ne changent pas, mais les mots sont les siens. Ta progression est gardée.'},
@@ -939,7 +940,7 @@ Nouveautes.demarrer();
 </script>
 <script>
 (() => {
-  const ICI = '35378f38445c';
+  const ICI = '1d1a8170be8d';
   let montre = false;
   const verifier = () => {
     if(montre || location.protocol === 'file:') return;
