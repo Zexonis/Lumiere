@@ -1,0 +1,1797 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Survol · Tests ophtalmiques, module 11</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<!--
+  Survol TO M11 : le « Survol » de Tests ophtalmiques (SAN 0010), module 11 (6 déc. 2026) : faire un champ visuel et
+  s'y fier, la stéréo, l'amblyopie, la lentille d'essai (feuille LE). Examen de l'UA3 : lundi 14 décembre (la date
+  seulement, jamais l'heure : page publique).
+  Contenu : uniquement Guides/UA3-Tests-Ophtalmiques/distilled/to-m11_distilled.md (sections 1, 3, 4, annexes A et B)
+  et analyse/to-m11_kc.md ; chaque piège est une méprise que les cartes nomment. Le registre n'a servi qu'à contrôler un fait.
+  Liens déduits, signalés sur leur diapo (.note) : la réponse de la feuille CV (diapo 5) ; 82 / 120 = 68,3 % (diapo 6) ;
+  la moitié des points et le seuil à 50 % (diapo 10) ; la forme n / N et 9 / 10 = 90 % (diapo 11) ; 9 / 14 = 64 %
+  (diapo 12) ; le crayon à 20 cm (diapo 14) ; le cas OD +0,50, OS +3,00 (diapo 18) ; les mêmes lentilles qu'avec la
+  feuille du module 10 (diapo 20) ; le cas 3 de la feuille LE, recalculé (diapo 21) ; le pourquoi du fort myope par son
+  PR, du cours d'optique, module 7 (diapo 22).
+  Laissés de côté (points incertains de la distillation, ou absents d'elle) : 24-2 ou 30-2 pour une suspicion de glaucome (feuille CV, cas 5) ;
+  l'Esterman « monoculaire ou binoculaire » (une seule diapo du cours) ; les réponses de la partie 2 de la feuille CV ;
+  l'unité des numéros ; les « indices monoculaires ». La feuille LE est dite comme le cours la donne (« ignorer
+  l'autre ») ; son lien avec l'ancienne feuille est en .note, déduit.
+  Règles du format : une idée par diapo; le schéma porte l'idée; exemples résolus, révélés pas à pas; une seule
+  phrase « À retenir »; au plus un piège; aucune citation de source ni point en attente; un seul bouton utile : Suite.
+  Code couleur constant :
+  violet = ce que fait et note l'assistant   or = l'œil qui voit (le cerveau garde son image : le bon œil)
+  rose = l'œil effacé (le cerveau supprime son image : l'œil amblyope).
+  Le clair et le noir des relevés ne sont qu'une image, celle de l'imprimé : clair = vu, noir = perdu.
+  Ni vert, ni orange, ni bleu : ils gardent leur sens du Survol du module 10 (les moitiés de rétine).
+  Les relevés se dessinent comme au module 10 : comme le patient voit, OS temporal à gauche, OD temporal à droite ;
+  ronds, lettres T et N. Les dessins reprennent ceux de l'exerciseur (build/drill/dessins-m11.js), redessinés ici.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap">
+<style>
+/* Mise en page : une salle d'examen dans la pénombre. Une diapo = un écran; le schéma à gauche, le texte à droite
+   sur grand écran, empilés sur téléphone; barre de progression par chapitre en haut, Suite en bas. */
+:root {
+  --fond: #0c1727;
+  --fond-2: #13233a;
+  --trait: #2a3f5c;
+  --encre: #e9eff7;
+  --doux: #9aabc2;
+  --aide: #b8a4ff;
+  --voit: #f2cf5b;
+  --efface: #f47fae;
+  --papier: #d2dbe6;
+  --perdu: #050a12;
+  --sur-papier: #13202a;
+  --voile: rgba(5, 10, 20, .74);
+  --f-titre: "Bricolage Grotesque", "Lexend", system-ui, sans-serif;
+  --f-texte: "Lexend", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-chiffre: "Lexend", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --t-xs: .76rem;
+  --t-s: .92rem;
+  --t-m: clamp(.98rem, .93rem + .28vw, 1.1rem);
+  --t-l: clamp(1.12rem, 1rem + .55vw, 1.42rem);
+  --t-xl: clamp(1.5rem, 1.08rem + 1.9vw, 2.55rem);
+  --t-xxl: clamp(2.1rem, 1.3rem + 3.8vw, 3.9rem);
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --fond: #f2f5f9; --fond-2: #ffffff; --trait: #cdd8e5; --encre: #10203a; --doux: #50617a;
+    --aide: #6448c9; --voit: #7d5f00; --efface: #b3306a; --papier: #ffffff; --perdu: #1b2129; --sur-papier: #13202a;
+    --voile: rgba(226, 233, 242, .82); color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --fond: #f2f5f9; --fond-2: #ffffff; --trait: #cdd8e5; --encre: #10203a; --doux: #50617a;
+  --aide: #6448c9; --voit: #7d5f00; --efface: #b3306a; --papier: #ffffff; --perdu: #1b2129; --sur-papier: #13202a;
+  --voile: rgba(226, 233, 242, .82); color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; }
+body {
+  margin: 0; overflow: hidden;
+  background: var(--fond); color: var(--encre);
+  font: 400 var(--t-m)/1.45 var(--f-texte);
+  font-variant-numeric: tabular-nums;
+}
+.app {
+  height: 100%; max-width: 1180px; margin: 0 auto;
+  display: flex; flex-direction: column;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible, .diapo:focus-visible { outline: 3px solid var(--encre); outline-offset: 2px; }
+b { font-weight: 700; }
+sub { font-size: .7em; }
+
+/* ---- barre du haut ---- */
+.haut { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 10px 6px; }
+.marque { margin: 0; font-size: var(--t-xs); font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--doux); min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.marque span { color: var(--encre); }
+.haut-droite { display: flex; align-items: center; gap: 10px; flex: none; }
+.haut-gauche { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.vers-banc { flex: none; display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; border-radius: 9px; border: 1px solid var(--trait); background: var(--fond-2); color: var(--encre); font-size: var(--t-s); font-weight: 700; text-decoration: none; }
+.vers-banc:focus-visible, .retiens a:focus-visible { outline: 3px solid var(--encre); outline-offset: 2px; }
+.retiens a { color: inherit; text-underline-offset: 4px; }
+.compteur { font-family: var(--f-chiffre); font-size: var(--t-s); color: var(--doux); font-variant-numeric: tabular-nums; }
+.btn-plan { min-height: 36px; padding: 0 12px; border-radius: 9px; border: 1px solid var(--trait); background: var(--fond-2); font-size: var(--t-s); font-weight: 700; }
+.progres { display: flex; gap: 4px; height: 4px; margin-bottom: 6px; }
+.progres span { flex: var(--n) 1 0; background: var(--trait); border-radius: 2px; position: relative; overflow: hidden; }
+.progres i { position: absolute; inset: 0 auto 0 0; width: calc(var(--f) * 100%); background: var(--encre); transition: width .25s ease; }
+
+/* ---- la scène et les diapos ---- */
+.scene { flex: 1; position: relative; min-height: 0; }
+.diapo { position: absolute; inset: 0; overflow-y: auto; display: flex; flex-direction: column; }
+.cadre { margin-block: auto; padding-block: 8px 18px; display: flex; flex-direction: column; gap: 14px; width: 100%; }
+.diapo.entre .cadre { animation: entre .3s ease both; }
+@keyframes entre { from { opacity: 0; transform: translateY(8px); } }
+.kicker { margin: 0; font-size: var(--t-xs); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--doux); }
+h1, h2, h3 { font-family: var(--f-titre); font-weight: 700; letter-spacing: -.01em; line-height: 1.06; margin: 0; text-wrap: balance; }
+h1 { font-size: var(--t-xxl); font-weight: 800; max-width: 15ch; }
+h2 { font-size: var(--t-xl); max-width: 26ch; }
+.corps { display: grid; gap: 16px 36px; align-items: center; }
+@media (min-width: 880px) { .corps { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); } .corps.plein { grid-template-columns: minmax(0, 1fr); } }
+.visuel { margin: 0; min-width: 0; }
+.visuel svg { display: block; width: 100%; height: auto; max-height: 56vh; }
+.texte { min-width: 0; display: flex; flex-direction: column; gap: 10px; max-width: 62ch; }
+.texte p { margin: 0; }
+.note { color: var(--doux); font-size: var(--t-s); }
+.sous { font-weight: 700; }
+.etapes { margin: 0; padding: 0; list-style: none; counter-reset: e; display: flex; flex-direction: column; gap: 8px; }
+.etapes li { counter-increment: e; display: grid; grid-template-columns: 1.8em minmax(0, 1fr); gap: 8px; align-items: baseline; }
+.etapes li::before { content: counter(e); font-family: var(--f-chiffre); font-weight: 700; font-size: .8em; width: 1.75em; height: 1.75em; display: inline-grid; place-items: center; border-radius: 50%; border: 1.5px solid var(--doux); color: var(--doux); }
+.points { margin: 0; padding-left: 1.15em; display: flex; flex-direction: column; gap: 8px; }
+.trois { margin: 0; padding-left: 1.4em; display: flex; flex-direction: column; gap: 6px; }
+.piege { font-size: var(--t-s); padding: 8px 12px; border: 1.5px dashed var(--trait); border-radius: 8px; }
+.piege b:first-child { font-size: var(--t-xs); text-transform: uppercase; letter-spacing: .08em; margin-right: 8px; color: var(--doux); }
+.retiens { margin: 0; font-weight: 700; font-size: var(--t-l); line-height: 1.3; text-wrap: balance; padding-top: 12px; border-top: 1px solid var(--trait); }
+.retiens > span:first-child { display: block; font-size: var(--t-xs); letter-spacing: .08em; text-transform: uppercase; color: var(--doux); margin-bottom: 4px; }
+.aide { color: var(--aide); }
+.voit { color: var(--voit); }
+.efface { color: var(--efface); }
+
+/* pas à pas */
+[data-pas] { transition: opacity .28s ease; }
+[data-pas]:not(.vu) { opacity: 0; visibility: hidden; }
+
+/* ---- couverture ---- */
+.chapeau { margin: 0; font-size: var(--t-l); color: var(--doux); max-width: 38ch; }
+.meta { margin: 0; font-family: var(--f-chiffre); font-size: var(--t-s); color: var(--doux); }
+.code { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; font-size: var(--t-s); }
+.code li { display: flex; align-items: center; gap: 10px; }
+.code li::before { content: ""; width: 14px; height: 14px; border-radius: 4px; background: var(--c); flex: none; }
+.reprendre { align-self: flex-start; min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--trait); background: var(--fond-2); font-weight: 700; }
+.astuce { margin: 0; font-size: var(--t-s); color: var(--doux); }
+
+/* ---- la carte finale ---- */
+.carte-grille { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (min-width: 900px) { .carte-grille { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.fiche { padding: 12px; border: 1px solid var(--trait); border-radius: 12px; background: var(--fond-2); display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.fiche p { margin: 0; }
+.fiche-nom { font-size: var(--t-xs); text-transform: uppercase; letter-spacing: .08em; color: var(--doux); font-weight: 700; }
+.fiche-f { font-family: var(--f-chiffre); font-weight: 700; font-size: clamp(.92rem, .82rem + .5vw, 1.18rem); overflow-wrap: anywhere; }
+.fiche-n { font-size: var(--t-s); color: var(--doux); }
+
+/* ---- barre du bas ---- */
+.bas { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 8px 12px; border-top: 1px solid var(--trait); }
+.bas button { min-height: 48px; padding: 0 18px; border-radius: 12px; border: 1px solid var(--trait); background: var(--fond-2); font-weight: 700; }
+.bas button:disabled { opacity: .4; cursor: default; }
+.bas .suite { background: var(--encre); color: var(--fond); border-color: var(--encre); min-width: 8.5em; }
+.points-pas { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; min-width: 0; }
+.points-pas i { width: 8px; height: 8px; border-radius: 50%; background: var(--trait); }
+.points-pas i.vu { background: var(--encre); }
+
+/* ---- plan ---- */
+.plan { position: fixed; inset: 0; z-index: 20; background: var(--voile); display: flex; justify-content: center; align-items: flex-start;
+  padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+.plan-boite { background: var(--fond-2); border: 1px solid var(--trait); border-radius: 14px; width: 100%; max-width: 560px; max-height: 100%; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 6px; }
+.plan-tete { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 4px; }
+.plan-tete h2 { font-size: var(--t-l); }
+.plan-tete button { min-height: 40px; padding: 0 14px; border-radius: 9px; border: 1px solid var(--trait); background: var(--fond); font-weight: 700; }
+.plan-acte { margin: 10px 0 2px; font-size: var(--t-xs); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--doux); }
+.plan-boite button.aller { display: grid; grid-template-columns: 2em minmax(0, 1fr); gap: 8px; text-align: left; padding: 8px 10px; border-radius: 8px; border: 0; background: transparent; }
+.plan-boite button.aller:hover { background: var(--fond); }
+.plan-boite button.aller[aria-current="true"] { background: var(--fond); box-shadow: inset 0 0 0 1px var(--trait); }
+.plan-boite button.aller span:first-child { font-family: var(--f-chiffre); color: var(--doux); }
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---- schémas (SVG) ---- */
+.c-aide { --c: var(--aide); } .c-voit { --c: var(--voit); } .c-efface { --c: var(--efface); } .c-emm { --c: var(--encre); } .c-doux { --c: var(--doux); }
+/* sur la couverture, la pastille du relevé : moitié clair (vu), moitié noir (perdu) */
+.code li.c-releve::before { background: linear-gradient(90deg, var(--papier) 50%, var(--perdu) 50%); box-shadow: 0 0 0 1px var(--doux); }
+svg text { font-family: var(--f-texte); font-size: 17px; fill: var(--encre); }
+svg .petit { font-size: 14px; }
+svg .t-doux { fill: var(--doux); }
+svg .etiq { font-weight: 700; fill: var(--c, var(--encre)); }
+svg .valeur { font-family: var(--f-chiffre); font-size: 15px; font-weight: 700; fill: var(--c, var(--encre)); }
+svg .lettre { font-family: var(--f-chiffre); font-size: 13px; font-weight: 700; fill: var(--fond); }
+svg .base { stroke: var(--trait); stroke-width: 2; fill: none; }
+svg .pointille { stroke: var(--doux); stroke-width: 1.5; stroke-dasharray: 5 5; fill: none; }
+svg .fleche { fill: none; stroke: var(--c); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+svg .trait-c { fill: none; stroke: var(--c, var(--encre)); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+svg .tirets { stroke-dasharray: 7 6; }
+svg .plein-c { fill: var(--c, var(--encre)); }
+svg .pastille { fill: var(--c, var(--encre)); }
+svg .croix { fill: none; stroke: var(--c, var(--encre)); stroke-width: 3.5; stroke-linecap: round; }
+svg .boite { fill: var(--fond-2); stroke: var(--c, var(--trait)); stroke-width: 2; }
+svg .verre { fill: var(--c); fill-opacity: .16; stroke: var(--c); stroke-width: 2; }
+svg .aire { fill: var(--c); fill-opacity: .5; stroke: var(--c); stroke-width: 2; stroke-linejoin: round; }
+svg .aire.pale { fill-opacity: .16; stroke-opacity: .45; }
+svg .aire-t { fill: none; stroke: var(--c); stroke-width: 2; stroke-dasharray: 6 5; }
+svg .gras { font-weight: 700; }
+svg .grand { font-family: var(--f-chiffre); font-size: 26px; font-weight: 700; }
+/* le relevé, dessiné comme l'imprimé : clair = vu, noir = perdu (une image, pas une couleur du code) */
+svg .papier { fill: var(--papier); }
+svg .feuille { fill: var(--papier); stroke: var(--doux); stroke-width: 1.5; }
+svg .perdu { fill: var(--perdu); }
+svg .anneau { fill: none; stroke: var(--perdu); }
+svg .bord-champ { fill: none; stroke: var(--doux); stroke-width: 2; }
+svg .axe-p { fill: none; stroke: var(--sur-papier); stroke-opacity: .4; stroke-width: 1.2; }
+svg .fix { fill: var(--sur-papier); }
+svg .t-papier { fill: var(--sur-papier); }
+svg .halo { fill: none; stroke: var(--sur-papier); stroke-width: 1.5; stroke-dasharray: 3 3; }
+svg .lum-p { fill: var(--papier); }
+svg .st-perdu { stop-color: var(--perdu); }
+svg .st-papier { stop-color: var(--papier); }
+svg .st-encre { stop-color: var(--encre); }
+/* les lumières de la coupole */
+svg .lumiere { fill: var(--encre); }
+/* les yeux, vus du dessus ou de face : leur couleur dit si le cerveau garde ou efface leur image */
+svg .oeil { fill: var(--fond-2); stroke: var(--c, var(--encre)); stroke-width: 2.4; }
+svg .oeil-bord { fill: none; stroke: var(--c, var(--encre)); stroke-width: 2.4; }
+svg .iris-o { fill: var(--c); fill-opacity: .3; stroke: var(--c); stroke-width: 2; }
+svg .pup { fill: var(--perdu); }
+svg .monture { fill: none; stroke: var(--encre); stroke-opacity: .7; stroke-width: 2.4; }
+svg .cache { fill: var(--trait); stroke: var(--doux); stroke-width: 1.5; }
+svg .aile { fill: var(--doux); fill-opacity: .3; stroke: var(--doux); stroke-width: 1.2; }
+/* les règles : dioptries, pourcentages, seuils */
+svg .axe { fill: none; stroke: var(--doux); stroke-width: 1.6; }
+svg .zone { fill: var(--encre); fill-opacity: .12; stroke: var(--doux); stroke-width: 1.5; }
+svg .barre { fill: var(--encre); fill-opacity: .5; }
+svg .barre-f { fill: none; stroke: var(--trait); stroke-width: 6; stroke-linecap: round; }
+svg .barre-z { fill: none; stroke: var(--doux); stroke-opacity: .5; stroke-width: 6; stroke-linecap: round; }
+svg .barre-e { fill: none; stroke: var(--encre); stroke-width: 7; stroke-linecap: round; }
+
+/* au téléphone : moins d'air, pour qu'une diapo tienne dans un écran */
+@media (max-width: 600px) {
+  .cadre { gap: 10px; padding-block: 4px 12px; }
+  .corps { gap: 12px; }
+  h2 { font-size: clamp(1.3rem, 1rem + 1.6vw, 1.6rem); }
+  .texte { gap: 8px; }
+  .etapes, .points { gap: 6px; }
+  .retiens { padding-top: 8px; font-size: 1.02rem; }
+  .piege { padding: 6px 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-pas], .progres i { transition: none; }
+  .diapo.entre .cadre { animation: none; }
+}
+</style>
+
+<div class="app" lang="fr">
+  <header class="haut">
+    <div class="haut-gauche">
+      <a class="vers-banc" href="drill-to-ua3.html" title="Retour à l'exerciseur de TO UA3">← Exerciseur</a>
+      <p class="marque">TO M11 · <span id="acte">Le fil</span></p>
+    </div>
+    <div class="haut-droite">
+      <span class="compteur" id="compteur">1 / 23</span>
+      <button type="button" class="btn-plan" id="btn-plan" aria-haspopup="dialog">Plan</button>
+    </div>
+  </header>
+  <div class="progres" id="progres" aria-hidden="true"></div>
+
+  <main class="scene" id="scene" aria-roledescription="diaporama">
+
+    <!-- 1 · couverture (distillation §1) -->
+    <section class="diapo" id="d1" data-acte="fil" tabindex="-1">
+      <div class="cadre">
+        <p class="kicker">Tests ophtalmiques · SAN 0010 · module 11</p>
+        <div class="corps">
+          <div class="texte">
+            <h1>Faire un champ visuel et s’y fier</h1>
+            <p class="chapeau">Puis la stéréo et l’amblyopie. Tout le module en 17&nbsp;minutes, une idée par diapo&nbsp;; il est à l’examen de l’UA3, le lundi 14&nbsp;décembre. Ensuite, l’exerciseur sert à t’entraîner.</p>
+            <p class="meta">23 diapos · ≈&nbsp;17&nbsp;min</p>
+            <ul class="code" aria-label="Code couleur">
+              <li class="c-aide">ce que fait et note l’assistant</li>
+              <li class="c-voit">l’œil qui voit&nbsp;: le cerveau garde son image (le bon œil)</li>
+              <li class="c-efface">l’œil effacé&nbsp;: le cerveau supprime son image (l’œil amblyope)</li>
+              <li class="c-releve">le relevé, dessiné comme l’imprimé&nbsp;: clair = vu, noir = perdu</li>
+            </ul>
+            <button type="button" class="reprendre" id="reprendre" hidden></button>
+            <p class="astuce">Touche la droite de l’écran, ou appuie sur →, pour avancer.</p>
+          </div>
+          <figure class="visuel" data-fig="couverture" aria-label="Trois images : un relevé de champ visuel dont le haut est perdu, est-il fiable ? ; deux yeux qui voient le même point : le relief ; deux yeux, dont le cerveau efface l’image d’un seul"></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 · le fil (distillation §1, ancrage) -->
+    <section class="diapo" id="d2" data-acte="fil" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">Le fil</p>
+        <h2>Au module 10, tu lisais un champ visuel. Ici, tu le fais, et tu décides si tu t’y fies</h2>
+        <div class="corps">
+          <figure class="visuel" data-fig="fil" aria-label="Cinq étapes. Le programme : la demande le choisit, seuil ou supraseuil. La fiabilité : le relevé est-il fiable ? la cause, puis les indices. La stéréo : deux yeux qui voient et travaillent ensemble. L’amblyopie : l’œil est sain, mais le cerveau l’efface. La lentille d’essai : la feuille LE, refaite"></figure>
+          <div class="texte">
+            <ol class="etapes">
+              <li><span>Choisir le programme qui répond à la demande.</span></li>
+              <li data-pas="1"><span>Éviter ce qui fausse le résultat, et décider si le relevé est fiable.</span></li>
+              <li data-pas="2"><span>Puis deux choses que le champ ne mesure pas, dépistées par l’acuité et la stéréo&nbsp;: la vision à deux yeux et l’amblyopie.</span></li>
+            </ol>
+            <p class="note" data-pas="2">Et la lentille d’essai du périmètre, sur la feuille que la prof a refaite.</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span>Le bon programme, un relevé fiable, puis deux yeux qui travaillent ensemble.</p>
+      </div>
+    </section>
+
+    <!-- 3 · seuil ou supraseuil (I1 ; T11.1) -->
+    <section class="diapo" id="d3" data-acte="programme" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">Le programme · seuil ou supraseuil</p>
+        <h2>Chercher une maladie demande un seuil&nbsp;; certifier, un supraseuil</h2>
+        <div class="corps">
+          <figure class="visuel" data-fig="seuil-supra" aria-label="À gauche, un test de seuil : des lumières d’intensités différentes ; le seuil est l’intensité vue 50 % du temps ; les 30-2, 24-2 et 10-2. À droite, un test supraseuil : une seule intensité, vue ou pas vue ; l’Esterman 150"></figure>
+          <div class="texte">
+            <ol class="etapes">
+              <li><span><b>Seuil</b>&nbsp;: plusieurs intensités, pour trouver «&nbsp;l’intensité … visible pour le patient 50&nbsp;% du temps&nbsp;». Les 30-2, 24-2 et 10-2.</span></li>
+              <li data-pas="1"><span><b>Supraseuil</b>&nbsp;: «&nbsp;Juste une intensité … On le voit ou on ne voit pas&nbsp;». L’Esterman 150.</span></li>
+              <li data-pas="2"><span>On cherche une maladie&nbsp;: un test de seuil. On certifie un champ, pour la conduite&nbsp;: un supraseuil.</span></li>
+            </ol>
+            <p class="piege" data-pas="2"><b>Piège</b>«&nbsp;Supraseuil&nbsp;» ne veut pas dire «&nbsp;plus précis&nbsp;»&nbsp;: une seule intensité, vu ou pas vu.</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span>Une maladie&nbsp;: un test de seuil. Certifier&nbsp;: l’Esterman, supraseuil.</p>
+      </div>
+    </section>
+
+    <!-- 4 · le programme selon la demande (I1 ; T11.2) -->
+    <section class="diapo" id="d4" data-acte="programme" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">Le programme · selon la demande</p>
+        <h2>Le nombre du nom dit combien de degrés on mesure</h2>
+        <div class="corps">
+          <figure class="visuel" data-fig="programmes" aria-label="Des cercles autour du point de fixation : 30 et 24 degrés, les 30-2 et 24-2, pour le glaucome et les problèmes neurologiques ; 10 degrés, le 10-2, pour la macula et le Plaquenil ; tout autour, la périphérie de l’Esterman 150, pour le permis et l’invalidité"></figure>
+          <div class="texte">
+            <p>La demande choisit le programme, puis un œil à la fois ou les deux&nbsp;:</p>
+            <ol class="etapes">
+              <li><span>Glaucome, problème neurologique&nbsp;: <b>30-2 ou 24-2</b>, «&nbsp;dans les 30 degrés centraux&nbsp;». Chaque œil.</span></li>
+              <li data-pas="1"><span>Macula, Plaquenil&nbsp;: <b>10-2</b>, les 10&nbsp;degrés centraux. Chaque œil.</span></li>
+              <li data-pas="2"><span>Conduite, invalidité&nbsp;: <b>Esterman 150</b>, binoculaire, avec les lunettes de loin.</span></li>
+            </ol>
+            <p class="piege" data-pas="3"><b>Piège</b>Au suivi, on garde le même programme que la dernière fois&nbsp;: sinon, on ne peut plus comparer.</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span>30-2 ou 24-2&nbsp;: glaucome, neurologique. 10-2&nbsp;: macula. Esterman&nbsp;: certifier.</p>
+      </div>
+    </section>
+
+    <!-- 5 · un cas : la demande neurologique (I1, exemple CV-3 ; P15) -->
+    <section class="diapo" id="d5" data-acte="programme" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">Le programme · un cas</p>
+        <h2>Une demande neurologique&nbsp;: un 30-2, un test de seuil, chaque œil</h2>
+        <div class="corps">
+          <figure class="visuel" data-fig="cas-neuro" aria-label="Deux relevés ronds, OS et OD, comme le patient voit. Un défaut s’arrête au méridien vertical dans les deux yeux. Au-dessous, ce que l’assistant note : 30-2, seuil, chaque œil"></figure>
+          <div class="texte">
+            <p>La demande&nbsp;: «&nbsp;explorer les 30 degrés centraux de chaque œil et comparer les défauts de part et d’autre du méridien vertical&nbsp;».</p>
+            <ol class="etapes">
+              <li data-pas="1"><span>«&nbsp;30 degrés centraux&nbsp;»&nbsp;: le nombre du nom, <b class="aide">un 30-2</b>.</span></li>
+              <li data-pas="2"><span>On cherche une maladie&nbsp;: <b class="aide">un test de seuil</b>.</span></li>
+              <li data-pas="3"><span>«&nbsp;de chaque œil&nbsp;»&nbsp;: <b class="aide">monoculaire</b>, un œil à la fois.</span></li>
+              <li data-pas="4"><span>Le méridien, parce que les défauts neurologiques «&nbsp;respectent le méridien vertical&nbsp;».</span></li>
+            </ol>
+            <p class="note" data-pas="4">La feuille n’a pas de corrigé&nbsp;: cette réponse est déduite des diapos du cours. Le défaut dessiné n’est qu’un exemple.</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span>Les degrés donnent le programme&nbsp;; chercher une maladie donne le seuil.</p>
+      </div>
+    </section>
+
+    <!-- 6 · l'Esterman et le permis (I1 ; T11.4 ; P4, P6–P8) -->
+    <section class="diapo" id="d6" data-acte="programme" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">Le programme · certifier</p>
+        <h2>L’Esterman certifie, les deux yeux ouverts, avec les lunettes de loin</h2>
+        <div class="corps">
+          <figure class="visuel" data-fig="esterman" aria-label="Le champ des deux yeux ensemble. Le permis G demande 120° à l’horizontale et 15° au-dessus et au-dessous de la fixation ; le permis commercial, 150° et 20°. Un exemple : 82 points vus sur 120, un score de 68"></figure>
+          <div class="texte">
+            <ol class="etapes">
+              <li><span>Il certifie la périphérie pour la conduite, ou une invalidité visuelle (assurances, crédits d’impôt). Le patient porte ses lunettes, «&nbsp;les 2 yeux ouverts&nbsp;».</span></li>
+              <li data-pas="1"><span>Avec la Rx de loin, sans compenser l’addition&nbsp;: «&nbsp;l’intensité des cibles est plus forte&nbsp;».</span></li>
+              <li data-pas="2"><span>Permis G&nbsp;: 120° à l’horizontale, 15° au-dessus et 15° au-dessous de la fixation. Permis commercial&nbsp;: 150°, 20° et 20°.</span></li>
+              <li data-pas="3"><span>Le score&nbsp;: les points vus sur 120. Ici, 82 vus, 38 manqués&nbsp;: un score de 68.</span></li>
+            </ol>
+            <p class="note" data-pas="3">82 / 120 = 68,3&nbsp;%&nbsp;: ce calcul est déduit de l’imprimé du cours. Si c’est le patient qui demande le test&nbsp;: un rendez-vous de plus, des frais, non payable par OHIP.</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span>Esterman&nbsp;: les deux yeux, la Rx de loin. Permis G 120°, commercial 150°.</p>
+      </div>
+    </section>
+
+    <!-- 7 · lire la sensibilité (I1 ; T11.3 ; P3, P14) -->
+    <section class="diapo" id="d7" data-acte="programme" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">Le programme · lire un seuil</p>
+        <h2>Un numéro haut veut dire un endroit sensible, clair sur l’imprimé</h2>
+        <div class="corps">
+          <figure class="visuel" data-fig="sensibilite" aria-label="Une échelle de 0, noir, à 50, clair. 50 : le maximum. 30 à 34 : souvent à la macula. 10 : un seuil élevé, il faut plus de lumière. 0 : sous le mesurable par l’appareil"></figure>
+          <div class="texte">
+            <ol class="etapes">
+              <li><span>Un numéro élevé (au plus 50, souvent 30–34 à la macula)&nbsp;: l’endroit est sensible, le seuil est bas, l’endroit est clair.</span></li>
+              <li data-pas="1"><span>Un numéro de 10&nbsp;: le seuil est élevé. Il faut plus de lumière.</span></li>
+              <li data-pas="2"><span>Un numéro de 0&nbsp;: «&nbsp;sous le degré mesurable par l’appareil&nbsp;».</span></li>
+            </ol>
+            <p class="piege" data-pas="2"><b>Piège</b>0 n’est pas forcément la cécité&nbsp;: «&nbsp;Ce n’est pas nécessairement que le patient ne voit pas.&nbsp;»</p>
+            <p class="note" data-pas="2">Sur un relevé de glaucome&nbsp;: gris = voit moins bien, noir = absence de vision.</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span>Numéro haut = sensible = seuil bas = clair.</p>
+      </div>
+    </section>
+
+    <!-- 8 · chercher la cause (I2 ; T11.5, T11.7 ; P17–P18, P24–P25) -->
+    <section class="diapo" id="d8" data-acte="fiable" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">Un relevé fiable · la cause d’abord</p>
+        <h2>Une perte au relevé n’est pas forcément une perte de vision</h2>
+        <div class="corps">
+          <figure class="visuel" data-fig="facteurs" aria-label="Un relevé avec une perte. Quatre causes possibles pointent vers elle : la cible ; l’œil (clinique) ; le patient ; un artefact"></figure>
+          <div class="texte">
+            <p>Avant d’interpréter, on cherche la cause&nbsp;:</p>
+            <ol class="etapes">
+              <li><span><b>La cible</b>&nbsp;: luminance, contraste, grandeur, durée de présentation.</span></li>
+              <li data-pas="1"><span><b>L’œil</b>&nbsp;: l’âge, la cataracte (une baisse diffuse), le miosis, la fixation, une mauvaise correction&nbsp;: <span class="aide">demander au patient si la cible de fixation est claire</span>.</span></li>
+              <li data-pas="2"><span><b>Le patient</b>&nbsp;: les instructions, ses attentes, son critère interne («&nbsp;stricte=seuil élevé, relaxe=seuil plus bas&nbsp;»), la fatigue, l’anxiété, le manque de pratique, le simulateur.</span></li>
+              <li data-pas="3"><span><b>Un artefact</b>&nbsp;: la diapo suivante.</span></li>
+            </ol>
+            <p class="piege" data-pas="1"><b>Piège</b>La cataracte n’est pas un artefact&nbsp;: elle est dans l’œil, c’est un facteur clinique.</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span>Une perte au relevé&nbsp;: on cherche la cause avant d’interpréter.</p>
+      </div>
+    </section>
+
+    <!-- 9 · les artefacts (I2 ; T11.6 ; P20–P22, feuille CV) -->
+    <section class="diapo" id="d9" data-acte="fiable" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">Un relevé fiable · les artefacts</p>
+        <h2>Un artefact, c’est une structure qui cache le champ</h2>
+        <div class="corps">
+          <figure class="visuel" data-fig="artefacts" aria-label="Deux relevés. La ptose : la paupière cache le haut du champ. La lentille d’essai trop loin : un anneau perdu au bord du champ"></figure>
+          <div class="texte">
+            <p>«&nbsp;des pertes … dues à des structures qui ne sont pas à l’étude&nbsp;»&nbsp;: une ptose, un gros nez, un front proéminent, une lentille ou un cadre mal placés («&nbsp;effet de cercle&nbsp;»).</p>
+            <ol class="etapes">
+              <li><span>La ptose cache le haut&nbsp;: une perte supérieure.</span></li>
+              <li data-pas="1"><span>La lentille d’essai trop loin de l’œil&nbsp;: une perte en arc au bord.</span></li>
+              <li data-pas="2"><span><b class="aide">L’assistant place la lentille</b>&nbsp;: centrée, peu de distance de vertex, le cylindre au bon axe.</span></li>
+            </ol>
+            <p class="piege" data-pas="2"><b>Piège</b>Une perte en arc au bord n’est pas un glaucome&nbsp;: regarde d’abord où est la lentille.</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span>Un artefact se corrige, puis on refait le test.</p>
+      </div>
+    </section>
+
+    <!-- 10 · les instructions (I2 ; T11.7 ; P26) -->
+    <section class="diapo" id="d10" data-acte="fiable" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">Un relevé fiable · avant le test</p>
+        <h2>Avant le test, l’assistant dit tout, même que des points ne seront pas vus</h2>
+        <div class="corps">
+          <figure class="visuel" data-fig="instructions" aria-label="Ce que l’assistant dit avant le test : ce qui va se passer et la durée ; on peut cligner des yeux ; comment arrêter le test, et le patient est-il confortable ; la moitié des points ne seront pas vus, et c’est normal"></figure>
+          <div class="texte">
+            <p>Les instructions et les attentes du patient changent ses réponses. <b class="aide">L’assistant explique</b>&nbsp;:</p>
+            <ol class="etapes">
+              <li><span>ce qui va se passer, et la durée du test&nbsp;;</span></li>
+              <li data-pas="1"><span>qu’on peut cligner&nbsp;;</span></li>
+              <li data-pas="2"><span>comment arrêter le test, et il s’assure que le patient est confortable&nbsp;;</span></li>
+              <li data-pas="3"><span>que «&nbsp;la moitié des points ne seront pas vus&nbsp;», et que c’est normal.</span></li>
+            </ol>
+            <p class="note" data-pas="3">Pourquoi la moitié&nbsp;: le seuil est l’intensité vue 50&nbsp;% du temps. Ce lien est déduit.</p>
+            <p class="piege" data-pas="3"><b>Piège</b>Dire au patient qu’il doit tout voir fausse le test.</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span><span class="aide">La durée, cligner, arrêter, la moitié des points pas vus&nbsp;: on le dit avant.</span></p>
+      </div>
+    </section>
+
+    <!-- 11 · les indices de fiabilité (I2, équation ③ ; T11.8 ; P28–P29, P32) -->
+    <section class="diapo" id="d11" data-acte="fiable" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">Un relevé fiable · les indices</p>
+        <h2>Deux indices disent si le test est valide&nbsp;: 15&nbsp;% et 20&nbsp;%</h2>
+        <div class="corps">
+          <figure class="visuel" data-fig="indices" aria-label="Deux relevés. Faux positif : aucune lumière, mais le patient appuie ; plus de 15 %, le test est moins valide. Perte de fixation : une lumière dans la tache aveugle d’un OD ; s’il la voit, son œil a bougé ; plus de 20 %, moins valide"></figure>
+          <div class="texte">
+            <ol class="etapes">
+              <li><span><b>Faux positifs</b>&nbsp;: il appuie quand il n’y a aucune lumière («&nbsp;Trigger-happy&nbsp;»). Plus de 15&nbsp;%&nbsp;: le test est moins valide.</span></li>
+              <li data-pas="1"><span><b>Pertes de fixation</b>&nbsp;: l’appareil place une lumière dans la tache aveugle. S’il la voit, il a bougé l’œil. Plus de 20&nbsp;%&nbsp;: moins valide.</span></li>
+              <li data-pas="2"><span>Le taux, c’est les erreurs sur les essais. 9 faux positifs sur 10&nbsp;: 9 / 10 = 90&nbsp;%, bien plus que 15&nbsp;%.</span></li>
+            </ol>
+            <p class="note" data-pas="2">La forme n / N et le 90&nbsp;% sont déduits d’un imprimé du cours.</p>
+            <p class="piege" data-pas="2"><b>Piège</b>Ne les inverse pas&nbsp;: 15&nbsp;% pour les faux positifs, 20&nbsp;% pour la fixation.</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span>Faux positifs au-delà de 15&nbsp;%, fixation au-delà de 20&nbsp;%&nbsp;: moins valide.</p>
+      </div>
+    </section>
+
+    <!-- 12 · un cas : ce relevé est-il fiable ? (I2, exemple P33 ; feuille CV) -->
+    <section class="diapo" id="d12" data-acte="fiable" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">Un relevé fiable · un cas</p>
+        <h2>Ce 24-2 n’est pas fiable&nbsp;: on lit les indices avant les pertes</h2>
+        <div class="corps">
+          <figure class="visuel" data-fig="p33" aria-label="Un imprimé redessiné : programme 24-2, pertes de fixation 9 sur 14, faux positifs 66 %, pas de tache aveugle. Deux jauges : fixation 64 %, au-delà de la limite de 20 % ; faux positifs 66 %, au-delà de 15 %. L’assistant réexplique et refait le test"></figure>
+          <div class="texte">
+            <p>Un imprimé du cours, redessiné&nbsp;: un 24-2, des pertes de fixation de 9/14, des faux positifs à 66&nbsp;%.</p>
+            <ol class="etapes">
+              <li><span>Pertes de fixation&nbsp;: 9 / 14 = 0,64, soit 64&nbsp;%.</span></li>
+              <li data-pas="1"><span>64&nbsp;% dépasse 20&nbsp;%&nbsp;: moins valide.</span></li>
+              <li data-pas="2"><span>Faux positifs&nbsp;: 66&nbsp;%, au-delà de 15&nbsp;%&nbsp;: moins valide aussi.</span></li>
+              <li data-pas="3"><span>Et le relevé n’a pas de tache aveugle.</span></li>
+              <li data-pas="4"><span><b class="aide">On réexplique et on refait le test</b>&nbsp;; on ne conclut pas à une maladie.</span></li>
+            </ol>
+            <p class="note" data-pas="1">Le 64&nbsp;% est calculé ici&nbsp;: l’imprimé donne 9/14.</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span>«&nbsp;Un résultat inhabituel ne suffit pas à confirmer une maladie&nbsp;»</p>
+      </div>
+    </section>
+
+    <!-- 13 · les faux négatifs (I2 ; T11.9 ; P30–P31) -->
+    <section class="diapo" id="d13" data-acte="fiable" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">Un relevé fiable · les faux négatifs</p>
+        <h2>Beaucoup de faux négatifs&nbsp;: la fatigue, ou un glaucome</h2>
+        <div class="corps">
+          <figure class="visuel" data-fig="trefle" aria-label="Un relevé en trèfle : quatre lobes obliques vus, testés d’abord ; le reste est manqué, le patient a décroché. Mais des faux négatifs peuvent aussi venir d’un glaucome, aux réponses variables"></figure>
+          <div class="texte">
+            <ol class="etapes">
+              <li><span><b>Faux négatif</b>&nbsp;: pas de réponse à un stimulus «&nbsp;8x plus brillant&nbsp;».</span></li>
+              <li data-pas="1"><span>Souvent, la fatigue&nbsp;: une forme en trèfle. Les points obliques sont testés d’abord, puis il «&nbsp;décroche&nbsp;».</span></li>
+              <li data-pas="2"><span>Mais ça «&nbsp;peut cependant aussi se produire quand un patient a le glaucome&nbsp;».</span></li>
+            </ol>
+            <p class="piege" data-pas="2"><b>Piège</b>Des faux négatifs ne prouvent pas que le patient est inattentif.</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span>Faux négatifs&nbsp;: la fatigue (le trèfle), ou le glaucome.</p>
+      </div>
+    </section>
+
+    <!-- 14 · la disparité et le relief (I3 ; T11.11 ; S2–S3, S8, DISP, ST) -->
+    <section class="diapo" id="d14" data-acte="stereo" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">Deux yeux, un relief · la disparité</p>
+        <h2>Le relief demande deux yeux qui voient et qui travaillent ensemble</h2>
+        <div class="corps">
+          <figure class="visuel" data-fig="disparite" aria-label="Vue de dessus : les deux yeux, à environ 6 cm, regardent un crayon devant un fond. Le crayon éloigné tombe à deux endroits proches du fond : un petit écart. Le crayon proche tombe à deux endroits très écartés : un grand écart"></figure>
+          <div class="texte">
+            <ol class="etapes">
+              <li><span>Les yeux sont séparés d’environ 6&nbsp;cm&nbsp;: chacun voit l’objet d’un point de vue un peu différent. C’est la disparité.</span></li>
+              <li data-pas="1"><span>Le cerveau compare les deux images et les fusionne&nbsp;: le relief.</span></li>
+              <li data-pas="2"><span>Plus l’objet est proche, plus l’écart est grand&nbsp;: le crayon à 20&nbsp;cm bouge le plus.</span></li>
+            </ol>
+            <p class="note" data-pas="2">Ce dernier point est déduit de l’activité du crayon (20, 40 et 60&nbsp;cm).</p>
+            <p class="piege" data-pas="3"><b>Piège</b>Un seul œil n’enlève pas toute profondeur&nbsp;: il suffit pour lire, ou pour juger une route en perspective. Deux yeux aident à viser de près.</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span><span class="voit">Deux yeux</span> qui «&nbsp;voient raisonnablement bien&nbsp;» et qui «&nbsp;travaillent ensemble&nbsp;»&nbsp;: le relief.</p>
+      </div>
+    </section>
+
+    <!-- 15 · le test stéréo (I3 ; T11.12 ; S7–S10) -->
+    <section class="diapo" id="d15" data-acte="stereo" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">Deux yeux, un relief · le test</p>
+        <h2>Le test de la mouche&nbsp;: la correction de près, des lunettes polarisées, 40&nbsp;cm</h2>
+        <div class="corps">
+          <figure class="visuel" data-fig="stereo" aria-label="Vue de dessus : les deux yeux, avec la correction habituelle de près et les lunettes polarisées par-dessus, regardent le livret à 40 cm. Sur une page, les lettres L et R ; sur l’autre, la mouche, qui sort de la page"></figure>
+          <div class="texte">
+            <ol class="etapes">
+              <li><span>Un bon éclairage, la <b>correction habituelle de près</b>.</span></li>
+              <li data-pas="1"><span><b class="aide">Les lunettes polarisées par-dessus</b>.</span></li>
+              <li data-pas="2"><span>À 40&nbsp;cm, lire les lettres L et R, et dire ce qui «&nbsp;sort&nbsp;» de la page. Refaire si c’est anormal.</span></li>
+              <li data-pas="3"><span>«&nbsp;Si on ne voit qu’une lettre c’est que la personne regarde avec un œil seulement&nbsp;».</span></li>
+            </ol>
+            <p data-pas="3">Il dépiste quatre problèmes&nbsp;: l’amblyopie, la suppression, des «&nbsp;Amétropies significatives non-corrigées en VP&nbsp;», la perte de vue d’un œil.</p>
+            <p class="piege" data-pas="1"><b>Piège</b>On n’enlève pas les lunettes du patient&nbsp;: les polarisées vont par-dessus sa correction de près.</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span>Une seule lettre lue, L ou R&nbsp;: un seul œil regarde.</p>
+      </div>
+    </section>
+
+    <!-- 16 · la suppression (I3 ; T11.13 ; S11–S12) -->
+    <section class="diapo" id="d16" data-acte="stereo" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">Deux yeux, un relief · la suppression</p>
+        <h2>Le cerveau de l’enfant efface l’image discordante ou floue</h2>
+        <div class="corps">
+          <figure class="visuel" data-fig="suppression" aria-label="L’OD regarde droit devant : son image nette arrive au cerveau, gardée. L’OS est dévié : son image discordante est effacée. L’œil effacé n’est plus utilisé"></figure>
+          <div class="texte">
+            <p>Le cerveau veut «&nbsp;la meilleure information sensorielle possible&nbsp;».</p>
+            <ol class="etapes">
+              <li><span>L’<b class="voit">œil droit devant</b> envoie une image nette&nbsp;: elle est gardée.</span></li>
+              <li data-pas="1"><span>L’<b class="efface">œil dévié</b> envoie une image discordante (un œil flou, une image floue)&nbsp;: le cerveau l’efface. C’est la suppression.</span></li>
+              <li data-pas="2"><span>«&nbsp;en enfance seulement&nbsp;». Et sans l’image de cet œil, le test stéréo échoue.</span></li>
+              <li data-pas="3"><span>L’<span class="efface">œil effacé</span> n’est plus utilisé&nbsp;: c’est le chemin de l’amblyopie.</span></li>
+            </ol>
+            <p class="piege" data-pas="2"><b>Piège</b>Le cerveau n’efface pas l’œil qui voit le mieux, et ça n’arrive pas chez l’adulte.</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span>La suppression&nbsp;: le cerveau garde <span class="voit">l’image nette</span> et efface <span class="efface">l’autre</span>.</p>
+      </div>
+    </section>
+
+    <!-- 17 · l'amblyopie : l'œil est sain (I4 ; T11.14 ; A1–A4, A7) -->
+    <section class="diapo" id="d17" data-acte="amblyopie" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">L’amblyopie · l’œil est sain</p>
+        <h2>L’amblyopie&nbsp;: l’œil est sain, c’est le cerveau qui l’efface</h2>
+        <div class="corps">
+          <figure class="visuel" data-fig="amblyopie" aria-label="Trois causes : une image discordante (strabisme), floue (anisométropie, forte amétropie) ou bloquée (cataracte congénitale, ptose). Elles mènent à la suppression, puis à l’œil non utilisé, puis à l’acuité réduite, qui ramène à la suppression : un cercle vicieux"></figure>
+          <div class="texte">
+            <p>«&nbsp;Réduction en acuité visuelle qui n’est pas due à une maladie ou anomalie structurelle de l’oeil.&nbsp;»</p>
+            <ol class="etapes">
+              <li><span>Une image discordante (strabisme), floue (anisométropie, forte amétropie non corrigée) ou bloquée (cataracte congénitale, ptose), pendant la période critique…</span></li>
+              <li data-pas="1"><span>… le cerveau la supprime&nbsp;; l’<span class="efface">œil</span> n’est plus utilisé, son acuité baisse&nbsp;: un «&nbsp;Cercle vicieux&nbsp;».</span></li>
+              <li data-pas="2"><span>Le critère&nbsp;: 2&nbsp;lignes d’écart entre les yeux, ou 20/40 ou pire aux deux yeux. Elle touche 2 à 5&nbsp;% des gens.</span></li>
+              <li data-pas="3"><span>On la dépiste par l’acuité visuelle et la stéréoscopie.</span></li>
+            </ol>
+            <p class="piege" data-pas="3"><b>Piège</b>L’amblyopie n’est pas une maladie de l’œil&nbsp;: l’œil est sain.</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span><span class="efface">L’œil amblyope</span> est sain&nbsp;: le cerveau a cessé d’utiliser son image.</p>
+      </div>
+    </section>
+
+    <!-- 18 · un cas : OD +0,50, OS +3,00 (I4, exemple dérivé des seuils A5 ; T11.15) -->
+    <section class="diapo" id="d18" data-acte="amblyopie" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">L’amblyopie · un cas</p>
+        <h2>OD +0,50, OS +3,00&nbsp;: l’écart menace l’OS</h2>
+        <div class="corps">
+          <figure class="visuel" data-fig="seuils-amb" aria-label="Les seuils de l’amblyopie, de 0 à 7 dioptries. Unilatérale, l’écart entre les yeux : hypermétropie 1 à 1,5 D, astigmatisme 2 D, myopie 3 D. Bilatérale, aux deux yeux, non corrigée : hypermétropie 4 à 5 D, astigmatisme 2 à 3 D, myopie 5 à 6 D. Le cas : un écart de 2,50 D d’hypermétropie, au-delà du seuil"></figure>
+          <div class="texte">
+            <p>Unilatérale&nbsp;: l’<b>écart</b> entre les yeux dépasse le seuil. Bilatérale&nbsp;: la Rx des <b>deux</b> yeux, non corrigée.</p>
+            <ol class="etapes">
+              <li><span>L’écart&nbsp;: 3,00 − 0,50 = 2,50&nbsp;D d’hypermétropie.</span></li>
+              <li data-pas="1"><span>2,50&nbsp;D dépasse 1 à 1,5&nbsp;D&nbsp;: un risque d’amblyopie unilatérale.</span></li>
+              <li data-pas="2"><span>De l’<b class="efface">OS</b>, l’œil le plus flou.</span></li>
+              <li data-pas="3"><span>D’abord la correction, portée constamment. Si l’acuité de l’OS ne monte pas en 2&nbsp;visites&nbsp;: un patch sur l’<b class="voit">OD</b>.</span></li>
+            </ol>
+            <p class="note" data-pas="3">Un exemple construit sur les seuils du cours.</p>
+            <p class="piege" data-pas="4"><b>Piège</b>+3,00 est sous le seuil bilatéral (4 à 5&nbsp;D)&nbsp;: pour un seul œil, c’est l’écart qui compte.</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span>Unilatérale&nbsp;: l’écart. Bilatérale&nbsp;: la valeur, aux deux yeux.</p>
+      </div>
+    </section>
+
+    <!-- 19 · le traitement et le rôle de l'opticien (I4 ; T11.16 ; A8–A9, A13, A16) -->
+    <section class="diapo" id="d19" data-acte="amblyopie" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">L’amblyopie · le traitement</p>
+        <h2>Traiter tôt, puis cacher ou embrouiller le bon œil</h2>
+        <div class="corps">
+          <figure class="visuel" data-fig="traitement" aria-label="Le patch couvre le bon œil, l’œil amblyope travaille : 2 heures par jour. L’atropine embrouille le bon œil. Une ligne de l’âge : idéal avant 7 ans, une plasticité jusqu’au début de la vingtaine"></figure>
+          <div class="texte">
+            <ol class="etapes">
+              <li><span>Idéal avant 7&nbsp;ans (une plasticité reste jusqu’au début de la vingtaine). La chirurgie si strabisme, ptose ou cataracte.</span></li>
+              <li data-pas="1"><span><b class="aide">Corriger</b>&nbsp;: lunettes ou lentilles, portées constamment. Souvent, ça suffit.</span></li>
+              <li data-pas="2"><span>Sans progrès après 2&nbsp;visites espacées de 6&nbsp;semaines&nbsp;: un <b>patch</b> sur la lunette du <b class="voit">bon œil</b>, 2&nbsp;h par jour (jusqu’à 6&nbsp;h).</span></li>
+              <li data-pas="3"><span>Si l’enfant refuse le patch&nbsp;: l’<b>atropine</b>, qui bloque l’accommodation, embrouille le <b class="voit">bon œil</b>. La thérapie binoculaire peut s’ajouter.</span></li>
+            </ol>
+            <p class="note" data-pas="1"><span class="aide">L’opticien</span>&nbsp;: la correction (l’anisométropie de l’enfant «&nbsp;se corrige parfois mieux avec des lentilles cornéennes&nbsp;»), l’éducation du patient et du parent, l’orientation, le suivi.</p>
+            <p class="piege" data-pas="3"><b>Piège</b>Le patch et l’atropine vont sur le bon œil, jamais sur l’<span class="efface">œil amblyope</span>&nbsp;: c’est lui qu’on force à travailler.</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span>Avant 7&nbsp;ans&nbsp;: corriger, puis cacher ou embrouiller <span class="voit">le bon œil</span>.</p>
+      </div>
+    </section>
+
+    <!-- 20 · la feuille LE (I5, équations ①② ; T11.17) -->
+    <section class="diapo" id="d20" data-acte="lentille" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">La lentille d’essai · la feuille LE</p>
+        <h2>La lentille fournit ce que l’œil ne peut pas donner pour la cible</h2>
+        <div class="corps">
+          <figure class="visuel" data-fig="regle-le" aria-label="La table de l’amplitude d’accommodation selon l’âge : 10 ans 14,00 ; 20 ans 10,00 ; 30 ans 7,00 ; 40 ans 4,50 ; 50 ans 2,50 ; 60 ans 1,00 ; 70 ans 0,50. Une règle : le nécessaire, Rx + 3,00 ; l’œil donne la moitié de son amplitude ; la lentille d’essai fournit le reste"></figure>
+          <div class="texte">
+            <p>La prof a refait la feuille&nbsp;: «&nbsp;ignorer l’autre&nbsp;». La cible est à 33&nbsp;cm, soit +3,00&nbsp;D.</p>
+            <ol class="etapes">
+              <li><span>Ce que l’œil doit fournir&nbsp;: <b>nécessaire = Rx de loin + 3,00</b>.</span></li>
+              <li data-pas="1"><span>L’œil en donne la moitié de son amplitude, selon l’âge&nbsp;: 0,5 × amplitude.</span></li>
+              <li data-pas="2"><span><b class="aide">La lentille d’essai fournit le reste</b>&nbsp;: nécessaire − 0,5 × amplitude.</span></li>
+            </ol>
+            <p class="piege" data-pas="2"><b>Piège</b>Sur cette feuille, l’«&nbsp;addition nécessaire&nbsp;», c’est +3,00, la cible, pour tout le monde.</p>
+            <p class="note" data-pas="2">Les mots changent, pas les lentilles&nbsp;: refaits ainsi, les cas de la feuille du module 10 donnent les mêmes. C’est déduit. Le calcul est sphérique, sans vertex.</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span>Nécessaire = Rx + 3,00&nbsp;; <span class="aide">la lentille, c’est ce qui reste</span> après la moitié de l’amplitude.</p>
+      </div>
+    </section>
+
+    <!-- 21 · un cas : 50 ans, +0,75 (I5, cas 3 recalculé) -->
+    <section class="diapo" id="d21" data-acte="lentille" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">La lentille d’essai · un cas</p>
+        <h2>50&nbsp;ans, Rx +0,75&nbsp;: une lentille de +2,50</h2>
+        <div class="corps">
+          <figure class="visuel" data-fig="cas-le" aria-label="Une règle en dioptries : le nécessaire à +3,75 ; l’œil donne de 0 à 1,25 ; la lentille de +2,50 ramène le nécessaire à 1,25"></figure>
+          <div class="texte">
+            <ol class="etapes">
+              <li><span>Nécessaire&nbsp;: +0,75 + 3,00 = +3,75&nbsp;D.</span></li>
+              <li data-pas="1"><span>À 50&nbsp;ans, l’amplitude est de 2,50&nbsp;: 0,5 × 2,50 = 1,25&nbsp;D.</span></li>
+              <li data-pas="2"><span><b class="aide">Lentille&nbsp;: 3,75 − 1,25 = +2,50&nbsp;D</b>.</span></li>
+            </ol>
+            <p class="piege" data-pas="2"><b>Piège</b>La Rx s’ajoute avec son signe&nbsp;: une Rx négative fait baisser le nécessaire.</p>
+            <p class="note" data-pas="2">Le cas 3 de la feuille&nbsp;; elle n’a pas de corrigé, le calcul est refait ici.</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span>Le nécessaire, moins la moitié de l’amplitude&nbsp;: <span class="aide">la lentille</span>.</p>
+      </div>
+    </section>
+
+    <!-- 22 · deux bords : le fort myope, le plancher (I5, cas 2 et 4) -->
+    <section class="diapo" id="d22" data-acte="lentille" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">La lentille d’essai · deux bords</p>
+        <h2>Deux bords&nbsp;: le fort myope garde Rx + 3,00, et la lentille ne descend pas sous 0,00</h2>
+        <div class="corps">
+          <figure class="visuel" data-fig="bords" aria-label="Deux règles. Le fort myope, 20 ans, Rx −10,00 : le nécessaire à −7,00, sous zéro ; la lentille de −7,00 le ramène à 0. Le plancher, 60 ans, Rx −3,00 : le nécessaire à 0,00 ; une lentille de −0,50 est barrée ; la lentille est 0,00"></figure>
+          <div class="texte">
+            <ol class="etapes">
+              <li><span>20&nbsp;ans, Rx −10,00&nbsp;: nécessaire = −10,00 + 3,00 = −7,00. Négatif&nbsp;: «&nbsp;un excès de myopie&nbsp;».</span></li>
+              <li data-pas="1"><span><b class="aide">Lentille −7,00&nbsp;D</b>, «&nbsp;sans soustraire l’accommodation&nbsp;».</span></li>
+              <li data-pas="2"><span>60&nbsp;ans, Rx −3,00&nbsp;: nécessaire = 0,00&nbsp;; 0,00 − 0,50 = −0,50.</span></li>
+              <li data-pas="3"><span>On ne descend pas sous 0,00&nbsp;: <b class="aide">lentille 0,00</b>.</span></li>
+            </ol>
+            <p class="piege" data-pas="1"><b>Piège</b>Retirer les 5,00 de l’œil donnerait −12,00&nbsp;: faux.</p>
+            <p class="note" data-pas="1">Pourquoi, d’après le cours d’optique (module 7)&nbsp;: son PR est à 10&nbsp;cm&nbsp;; la cible, à 33&nbsp;cm, est plus loin, et accommoder ne fait que rapprocher. Ce lien est déduit.</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span>Un nécessaire négatif est la lentille&nbsp;; sinon, jamais sous 0,00.</p>
+      </div>
+    </section>
+
+    <!-- 23 · la méthode -->
+    <section class="diapo" id="d23" data-acte="route" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">La méthode</p>
+        <h2>Tout le module tient sur une carte</h2>
+        <div class="carte-grille">
+          <div class="fiche"><p class="fiche-nom">Le programme</p><p class="fiche-f">seuil · supraseuil</p><p class="fiche-n">30-2, 24-2, 10-2 · Esterman 150</p></div>
+          <div class="fiche"><p class="fiche-nom">Lire un seuil</p><p class="fiche-f">numéro haut = sensible</p><p class="fiche-n">0&nbsp;: sous le mesurable</p></div>
+          <div class="fiche"><p class="fiche-nom">L’Esterman</p><p class="fiche-f">2 yeux, Rx de loin</p><p class="fiche-n">G 120°, 15° · commercial 150°, 20°</p></div>
+          <div class="fiche"><p class="fiche-nom">La cause d’abord</p><p class="fiche-f">cible · œil · patient · artefact</p><p class="fiche-n"><span class="aide">expliquer avant&nbsp;; corriger, refaire</span></p></div>
+          <div class="fiche"><p class="fiche-nom">Les indices</p><p class="fiche-f">FP &gt;&nbsp;15&nbsp;% · fixation &gt;&nbsp;20&nbsp;%</p><p class="fiche-n">faux négatifs&nbsp;: fatigue ou glaucome</p></div>
+          <div class="fiche"><p class="fiche-nom">Le test stéréo</p><p class="fiche-f voit">deux yeux qui voient</p><p class="fiche-n">40&nbsp;cm, correction de près, polarisées&nbsp;; L et R</p></div>
+          <div class="fiche"><p class="fiche-nom">L’amblyopie</p><p class="fiche-f efface">l’œil est sain</p><p class="fiche-n">avant 7&nbsp;ans&nbsp;: patch ou atropine sur <span class="voit">le bon œil</span></p></div>
+          <div class="fiche"><p class="fiche-nom">La lentille (LE)</p><p class="fiche-f aide">Rx + 3,00 − 0,5 × amplitude</p><p class="fiche-n">jamais sous 0,00&nbsp;; fort myope&nbsp;: Rx + 3,00</p></div>
+        </div>
+        <p class="retiens"><span>Et maintenant</span><a href="drill-to-ua3.html">L’exerciseur de TO UA3</a>, module 11&nbsp;: le programme selon la demande, la fiabilité d’un relevé, la stéréo, l’amblyopie et la lentille d’essai. Avant, ferme les diapos et redis cette carte de mémoire. L’examen de l’UA3&nbsp;: lundi 14&nbsp;décembre.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bas">
+    <button type="button" id="btn-retour" aria-label="Revenir">←</button>
+    <div class="points-pas" id="points-pas" aria-hidden="true"></div>
+    <button type="button" class="suite" id="btn-suite">Suite →</button>
+  </footer>
+  <p class="sr" id="annonce" aria-live="polite"></p>
+</div>
+
+<div class="plan" id="plan" role="dialog" aria-modal="true" aria-labelledby="plan-titre" hidden>
+  <div class="plan-boite">
+    <div class="plan-tete"><h2 id="plan-titre">Plan</h2><button type="button" id="plan-fermer">Fermer</button></div>
+    <div id="plan-liste"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  /* ===================== schémas ===================== */
+  const svgW = (W, H, s, label) => `<svg viewBox="0 0 ${W} ${Math.round(H)}" role="img" aria-label="${label}">${s}</svg>`;
+  const n1 = v => v.toFixed(1);
+  const n3 = v => String(Math.round(v * 1000) / 1000);
+  const RAD = Math.PI / 180;
+  const NB = ' ';
+  let uid = 0;
+  const nid = () => 'fx' + (++uid);
+  const pts = a => a.map(q => n1(q[0]) + ' ' + n1(q[1])).join(' L ');
+  const pol = (cx, cy, r, deg) => [cx + r * Math.cos(deg * RAD), cy + r * Math.sin(deg * RAD)];
+  // un groupe, révélé au pas k (0 : toujours là), coloré par sa classe
+  const G = (pas, s, cls) => `<g${cls ? ` class="${cls}"` : ''}${pas ? ` data-pas="${pas}"` : ''}>${s}</g>`;
+  const T = (x, y, t, cls, anc) => `<text x="${n1(x)}" y="${n1(y)}"${anc && anc !== 'start' ? ` text-anchor="${anc}"` : ''}${cls ? ` class="${cls}"` : ''}>${t}</text>`;
+  const place = (tx, ty, k) => ({ g: s => `<g transform="translate(${n1(tx)} ${n1(ty)}) scale(${n3(k)})">${s}</g>`, X: x => tx + x * k, Y: y => ty + y * k });
+
+  // Flèche droite, colorée par sa classe (fleche c-…).
+  function fleche(x1, y1, x2, y2, cls) {
+    const a = Math.atan2(y2 - y1, x2 - x1), h = 9;
+    const p = da => `${n1(x2 - h * Math.cos(a + da))} ${n1(y2 - h * Math.sin(a + da))}`;
+    return `<path d="M ${n1(x1)} ${n1(y1)} L ${n1(x2)} ${n1(y2)} M ${p(.5)} L ${n1(x2)} ${n1(y2)} L ${p(-.5)}" class="${cls}"/>`;
+  }
+  // Flèche courbe (une quadratique), la pointe dans la direction d'arrivée.
+  function arc(x1, y1, qx, qy, x2, y2, cls) {
+    const a = Math.atan2(y2 - qy, x2 - qx), h = 9;
+    const p = da => `${n1(x2 - h * Math.cos(a + da))} ${n1(y2 - h * Math.sin(a + da))}`;
+    return `<path d="M ${n1(x1)} ${n1(y1)} Q ${n1(qx)} ${n1(qy)} ${n1(x2)} ${n1(y2)} M ${p(.5)} L ${n1(x2)} ${n1(y2)} L ${p(-.5)}" class="${cls}"/>`;
+  }
+  // Flèche à coudes : une ligne brisée, la pointe sur le dernier segment.
+  function coude(q, cls) {
+    const [a, b] = q.slice(-2), ang = Math.atan2(b[1] - a[1], b[0] - a[0]), h = 9;
+    const p = da => `${n1(b[0] - h * Math.cos(ang + da))} ${n1(b[1] - h * Math.sin(ang + da))}`;
+    return `<path d="M ${pts(q)} M ${p(.5)} L ${n1(b[0])} ${n1(b[1])} L ${p(-.5)}" class="${cls}"/>`;
+  }
+  // Un trait qui bloque : la ligne, puis la barre (⊣).
+  const bloque = (x1, y, x2, c) => `<path d="M ${n1(x1)} ${n1(y)} L ${n1(x2)} ${n1(y)} M ${n1(x2)} ${n1(y - 12)} L ${n1(x2)} ${n1(y + 12)}" class="trait-c c-${c}" style="stroke-width:3.5"/>`;
+  const croix = (x, y, r, c) => `<path d="M ${n1(x - r)} ${n1(y - r)} L ${n1(x + r)} ${n1(y + r)} M ${n1(x + r)} ${n1(y - r)} L ${n1(x - r)} ${n1(y + r)}" class="croix c-${c}"/>`;
+  // Une pastille numérotée, la même que le numéro de l'étape dans le texte.
+  const num = (x, y, n, c = 'emm') => `<g class="c-${c}"><circle cx="${n1(x)}" cy="${n1(y)}" r="10" class="pastille"/><text x="${n1(x)}" y="${n1(y + 4.5)}" text-anchor="middle" class="lettre">${n}</text></g>`;
+  // Une goutte (sa pointe en haut), un cœur, un flacon compte-gouttes.
+  const goutte = (x, y, s, c) => `<path d="M ${n1(x)} ${n1(y - 1.5 * s)} C ${n1(x + .25 * s)} ${n1(y - .9 * s)} ${n1(x + s)} ${n1(y - .25 * s)} ${n1(x + s)} ${n1(y + .3 * s)} A ${n1(s)} ${n1(s)} 0 0 1 ${n1(x - s)} ${n1(y + .3 * s)} C ${n1(x - s)} ${n1(y - .25 * s)} ${n1(x - .25 * s)} ${n1(y - .9 * s)} ${n1(x)} ${n1(y - 1.5 * s)} Z" class="plein-c c-${c}"/>`;
+  // Un texte centré, gardé dans la figure : sa largeur est estimée (Lexend ≈ 0,6 em ; un peu plus en gras).
+  const largeur = (t, cls) => String(t).replace(/<[^>]+>/g, '').length * (/petit/.test(cls) ? 14 : 17) * (/etiq|gras/.test(cls) ? .63 : .6);
+  function Tc(W, x, y, t, cls) {
+    const w = largeur(t, cls) / 2;
+    return T(Math.max(4 + w, Math.min(W - 4 - w, x)), y, t, cls, 'middle');
+  }
+
+  /* ---- le relevé, dessiné comme l'imprimé et comme au module 10 : rond, comme le patient voit ;
+     OS : temporal à gauche ; OD : temporal à droite ; clair = vu, noir = perdu.
+     o.pertes(cx, cy, r) : le noir posé dans le disque (découpé) ; o.oeil, o.lettres (T et N), o.tache. ---- */
+  function champ(cx, cy, r, o = {}) {
+    const id = nid(), tx = o.oeil === 'OS' ? -1 : 1;
+    let g = `<circle cx="${n1(cx)}" cy="${n1(cy)}" r="${n1(r)}" class="papier"/>` + (o.pertes ? o.pertes(cx, cy, r) : '');
+    if (o.tache) g += `<ellipse cx="${n1(cx + tx * r * .45)}" cy="${n1(cy + r * .05)}" rx="${n1(r * .08)}" ry="${n1(r * .11)}" class="perdu"/>`;
+    g += `<path d="M ${n1(cx - r)} ${n1(cy)} L ${n1(cx + r)} ${n1(cy)} M ${n1(cx)} ${n1(cy - r)} L ${n1(cx)} ${n1(cy + r)}" class="axe-p"/>`;
+    let s = `<defs><clipPath id="k${id}"><circle cx="${n1(cx)}" cy="${n1(cy)}" r="${n1(r)}"/></clipPath></defs><g clip-path="url(#k${id})">${g}</g>`;
+    s += `<circle cx="${n1(cx)}" cy="${n1(cy)}" r="${n1(r)}" class="bord-champ"/><circle cx="${n1(cx)}" cy="${n1(cy)}" r="2.6" class="fix"/>`;
+    if (o.lettres) s += T(cx + tx * (r + 12), cy + 5, 'T', 'petit t-doux', 'middle') + T(cx - tx * (r + 12), cy + 5, 'N', 'petit t-doux', 'middle');
+    return s;
+  }
+
+  // Un œil vu du dessus : le globe, la pupille vers l'avant (ang en degrés : −90 = vers le haut, 0 = vers la droite).
+  function oeilDessus(cx, cy, r, c, ang = -90) {
+    const [px, py] = pol(cx, cy, r * .6, ang);
+    return `<g class="c-${c}"><circle cx="${n1(cx)}" cy="${n1(cy)}" r="${n1(r)}" class="oeil"/><circle cx="${n1(px)}" cy="${n1(py)}" r="${n1(r * .38)}" class="plein-c"/></g>`;
+  }
+  // Un œil de face : l'amande, l'iris, la pupille. o.dx : l'iris décalé (l'œil dévié) ; o.flou : embrouillé (l'atropine).
+  function oeilFace(cx, cy, r, c, o = {}) {
+    const id = nid(), ix = cx + (o.dx || 0) * r;
+    const am = `M ${n1(cx - r)} ${n1(cy)} Q ${n1(cx)} ${n1(cy - r * .95)} ${n1(cx + r)} ${n1(cy)} Q ${n1(cx)} ${n1(cy + r * .95)} ${n1(cx - r)} ${n1(cy)} Z`;
+    let iris = `<circle cx="${n1(ix)}" cy="${n1(cy)}" r="${n1(r * .4)}" class="iris-o"/><circle cx="${n1(ix)}" cy="${n1(cy)}" r="${n1(r * .17)}" class="pup"/>`;
+    let defs = `<clipPath id="a${id}"><path d="${am}"/></clipPath>`;
+    if (o.flou) {
+      defs += `<filter id="f${id}" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="${n1(r * .1)}"/></filter>`;
+      iris = `<g filter="url(#f${id})">${iris}</g>`;
+    }
+    return `<g class="c-${c}"><defs>${defs}</defs><path d="${am}" class="oeil"/><g clip-path="url(#a${id})">${iris}</g><path d="${am}" class="oeil-bord"/></g>`;
+  }
+  // Une monture vue de face : deux verres et le pont.
+  function lunettes(cx, cy, lr) {
+    const d = lr * 1.25;
+    return `<circle cx="${n1(cx - d)}" cy="${n1(cy)}" r="${n1(lr)}" class="monture"/><circle cx="${n1(cx + d)}" cy="${n1(cy)}" r="${n1(lr)}" class="monture"/>`
+      + `<path d="M ${n1(cx - d + lr)} ${n1(cy - lr * .2)} Q ${n1(cx)} ${n1(cy - lr * .55)} ${n1(cx + d - lr)} ${n1(cy - lr * .2)}" class="monture"/>`;
+  }
+  // Une flèche à deux pointes.
+  const double = (x1, x2, y, cls) => fleche((x1 + x2) / 2, y, x1, y, cls) + fleche((x1 + x2) / 2, y, x2, y, cls);
+  // Une règle en dioptries : la zone que l'œil donne (0 à z), le nécessaire n, la lentille (de n vers « vers »).
+  function regleD(W, y, lo, hi, o) {
+    const x0 = 24, x1 = W - 24, k = (x1 - x0) / (hi - lo), X = v => x0 + (v - lo) * k, pas = o.pas || 1;
+    let s = `<path d="M ${x0} ${y} L ${n1(x1)} ${y}" class="axe"/>`;
+    for (let v = lo; v <= hi + 1e-9; v += pas) s += `<path d="M ${n1(X(v))} ${y - 5} L ${n1(X(v))} ${y + 5}" class="axe"/>` + T(X(v), y + 24, v < 0 ? '−' + (-v) : String(v), 'petit t-doux', 'middle');
+    // l'étiquette de la zone s'écarte du trait du nécessaire quand ils tombent au même endroit
+    let xz = X(o.z / 2);
+    const wz = largeur(o.zl, 'petit t-doux') / 2 + 8;
+    if (Math.abs(xz - X(o.n)) < wz) xz = X(o.n) + (xz >= X(o.n) ? wz : -wz);
+    s += G(o.pz || 0, `<rect x="${n1(X(0))}" y="${y - 11}" width="${n1(o.z * k)}" height="22" rx="4" class="zone"/>` + Tc(W, xz, y - 18, o.zl, 'petit t-doux'));
+    s += G(o.pn || 0, `<path d="M ${n1(X(o.n))} ${y - 32} L ${n1(X(o.n))} ${y + 12}" class="trait-c c-emm"/>` + Tc(W, X(o.n), y - 40, o.nl, 'petit etiq'));
+    if (o.vers !== undefined) s += G(o.pl || 0, fleche(X(o.n), y + 40, X(o.vers), y + 40, 'fleche c-aide') + Tc(W, (X(o.n) + X(o.vers)) / 2, y + 60, o.ll, 'petit etiq c-aide'));
+    return { s, X };
+  }
+
+  /* ---- les figures ---- */
+
+  // La couverture : un relevé (fiable ?), deux yeux qui voient (le relief), un œil effacé.
+  function couverture(W) {
+    const cw = W / 3, R = Math.min(cw * .34, 66), cy = 12 + R, yl = cy + R + 28, H = yl + 26;
+    const e = Math.min(cw * .2, 40), r = Math.min(cw * .09, 15), ye = cy + R * .72, yc = cy - R * .62;
+    const x1 = cw / 2, x2 = cw * 1.5, x3 = cw * 2.5;
+    let s = champ(x1, cy, R, { pertes: (cx, y0, rr) => `<rect x="${n1(cx - rr)}" y="${n1(y0 - rr)}" width="${n1(2 * rr)}" height="${n1(rr * .5)}" class="perdu"/>` });
+    s += T(x1, yl, 'un relevé', 'petit etiq', 'middle') + T(x1, yl + 20, 'fiable' + NB + '?', 'petit etiq c-aide', 'middle');
+    s += `<path d="M ${n1(x2 - e)} ${n1(ye - r)} L ${n1(x2)} ${n1(yc)} L ${n1(x2 + e)} ${n1(ye - r)}" class="trait-c c-voit"/>`;
+    s += `<circle cx="${n1(x2)}" cy="${n1(yc)}" r="6" class="pastille c-emm"/>` + oeilDessus(x2 - e, ye, r, 'voit') + oeilDessus(x2 + e, ye, r, 'voit');
+    s += T(x2, yl, 'deux yeux', 'petit etiq c-voit', 'middle') + T(x2, yl + 20, 'un relief', 'petit t-doux', 'middle');
+    const bw = 2 * e + 44, by = yc - 18, ym = (ye - r + by + 30) / 2;
+    s += `<rect x="${n1(x3 - bw / 2)}" y="${n1(by)}" width="${n1(bw)}" height="30" rx="8" class="boite c-doux"/>` + T(x3, by + 20, 'cerveau', 'petit', 'middle');
+    s += fleche(x3 - e, ye - r - 3, x3 - e, by + 34, 'fleche c-voit');
+    s += `<path d="M ${n1(x3 + e)} ${n1(ye - r - 3)} L ${n1(x3 + e)} ${n1(ym)}" class="trait-c c-efface tirets"/>` + croix(x3 + e, ym - 9, 6, 'efface');
+    s += oeilDessus(x3 - e, ye, r, 'voit') + oeilDessus(x3 + e, ye, r, 'efface');
+    s += T(x3, yl, 'un œil effacé', 'petit etiq c-efface', 'middle') + T(x3, yl + 20, 'par le cerveau', 'petit t-doux', 'middle');
+    return svgW(W, H, s, 'Trois images : un relevé dont le haut est perdu, est-il fiable ? ; deux yeux qui voient le même point : le relief ; deux yeux, dont le cerveau efface l’image d’un seul');
+  }
+
+  // Le fil : cinq étapes du module.
+  function fil(W) {
+    const bw = Math.min(150, W * .3), x0 = 4, pitch = 58, bh = 42, xt = x0 + bw + 36;
+    const L5 = [['Programme', 'la demande le choisit', '', 'seuil ou supraseuil', ''],
+      ['Fiabilité', 'le relevé est-il fiable' + NB + '?', 'c-aide', 'la cause, puis les indices', ''],
+      ['Stéréo', 'deux yeux qui voient', 'c-voit', 'et travaillent ensemble', ''],
+      ['Amblyopie', 'l’œil est sain', '', 'mais le cerveau l’efface', 'c-efface'],
+      ['Lentille', 'la lentille d’essai', 'c-aide', 'la feuille LE, refaite', '']];
+    let s = '';
+    L5.forEach(([nom, a, ca, b, cb], i) => {
+      const y = 4 + i * pitch;
+      s += `<rect x="${x0}" y="${y}" width="${n1(bw)}" height="${bh}" rx="10" class="boite c-doux"/>` + T(x0 + bw / 2, y + 28, nom, 'etiq', 'middle');
+      s += fleche(x0 + bw + 6, y + bh / 2, xt - 8, y + bh / 2, 'fleche c-doux');
+      s += T(xt, y + 17, a, `petit etiq ${ca}`.trim()) + T(xt, y + 37, b, cb ? `petit etiq ${cb}` : 'petit t-doux');
+    });
+    return svgW(W, 4 + 4 * pitch + bh + 4, s, 'Cinq étapes : le programme, la fiabilité, la stéréo, l’amblyopie, la lentille d’essai');
+  }
+
+  // Seuil ou supraseuil : des lumières d'intensités différentes, ou une seule intensité.
+  function seuilSupra(W) {
+    const cw = W / 2, r = Math.min(cw * .3, 80), cy = 52 + r, x1 = cw / 2, x2 = cw * 1.5, yl = cy + r + 26, ynom = yl + 80;
+    const pt = (x, y, op) => `<circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(r * .045 + 1.3)}" class="lumiere"${op < 1 ? ` fill-opacity="${op}"` : ''}/>`;
+    const OP = [.2, .45, .7, 1];
+    let s = T(x1, 18, 'seuil', 'etiq', 'middle') + T(x1, 38, 'plusieurs intensités', 'petit t-doux', 'middle');
+    s += `<circle cx="${n1(x1)}" cy="${n1(cy)}" r="${n1(r)}" class="boite c-doux"/>`;
+    for (let i = -3; i <= 3; i++) for (let j = -3; j <= 3; j++) {
+      if (i * i + j * j > 10 || (i === 0 && j === 0)) continue;
+      s += pt(x1 + i * r * .26, cy + j * r * .26, OP[(i * 3 + j * 7 + 40) % 4]);
+    }
+    [.15, .35, .6, .8, 1].forEach((op, k) => { s += pt(x1 + (k - 2) * 24, yl, op); });
+    s += `<circle cx="${n1(x1)}" cy="${n1(yl)}" r="11" class="trait-c c-emm"/>`;
+    s += T(x1, yl + 32, 'le seuil' + NB + ':', 'petit etiq', 'middle') + T(x1, yl + 50, 'vue 50' + NB + '% du temps', 'petit t-doux', 'middle');
+    s += T(x1, ynom, '30-2, 24-2, 10-2', 'petit etiq', 'middle');
+    const rx = Math.min(cw * .44, r * 1.35), ry = r * .8;
+    let d = T(x2, 18, 'supraseuil', 'etiq', 'middle') + T(x2, 38, 'une seule intensité', 'petit t-doux', 'middle');
+    d += `<ellipse cx="${n1(x2)}" cy="${n1(cy)}" rx="${n1(rx)}" ry="${n1(ry)}" class="boite c-doux"/>`;
+    for (let i = -5; i <= 5; i++) for (let j = -3; j <= 3; j++) {
+      const x = x2 + i * rx * .17, y = cy + j * ry * .27;
+      if (((x - x2) / (rx * .9)) ** 2 + ((y - cy) / (ry * .88)) ** 2 > 1) continue;
+      d += pt(x, y, 1);
+    }
+    d += T(x2, yl + 5, 'vu ou pas vu', 'petit t-doux', 'middle') + T(x2, ynom, 'Esterman 150', 'petit etiq', 'middle');
+    s += G(1, d);
+    return svgW(W, ynom + 8, s, 'Seuil : plusieurs intensités, le seuil est l’intensité vue 50 % du temps. Supraseuil : une seule intensité, vue ou pas vue');
+  }
+
+  // Le programme selon la demande : 30° et 24°, 10°, puis la périphérie de l'Esterman.
+  function programmes(W) {
+    const R = Math.min(W * .17, 96), rx = R * 1.32, ry = R * 1.12, cx = 4 + rx, cy = 4 + ry, xl = cx + rx + 16;
+    const lab = (y, a, b, [px, py]) => `<path d="M ${n1(px)} ${n1(py)} L ${n1(xl - 6)} ${n1(y - 5)}" class="pointille"/>` + T(xl, y, a, 'petit etiq') + T(xl, y + 18, b, 'petit t-doux');
+    let s = G(2, `<ellipse cx="${n1(cx)}" cy="${n1(cy)}" rx="${n1(rx)}" ry="${n1(ry)}" class="zone"/>`);
+    s += `<circle cx="${n1(cx)}" cy="${n1(cy)}" r="${n1(R)}" class="boite c-emm"/><circle cx="${n1(cx)}" cy="${n1(cy)}" r="${n1(R * .8)}" class="trait-c c-emm tirets"/>`;
+    s += G(1, `<circle cx="${n1(cx)}" cy="${n1(cy)}" r="${n1(R / 3)}" class="zone"/>`);
+    s += `<circle cx="${n1(cx)}" cy="${n1(cy)}" r="3" class="pastille c-emm"/>`;
+    s += lab(cy - R * .62, '30-2, 24-2', 'glaucome, neurologique', pol(cx, cy, R, -40));
+    s += G(1, lab(cy + R * .08, '10-2', 'macula, Plaquenil', [cx + R / 3, cy]));
+    s += G(2, lab(cy + ry * .62, 'Esterman 150', 'permis, invalidité', pol(cx, cy, 1, 0).map((v, i) => i ? cy + ry * Math.sin(40 * RAD) : cx + rx * Math.cos(40 * RAD))));
+    return svgW(W, 2 * ry + 8, s, 'Les 30-2 et 24-2 : glaucome, neurologique. Le 10-2 : la macula. L’Esterman 150 : la périphérie, pour le permis et l’invalidité');
+  }
+
+  // Un cas : la demande neurologique. Deux relevés, OS et OD ; un défaut qui s'arrête au méridien vertical.
+  function casNeuro(W) {
+    const r = Math.min(W * .14, 74), c1 = W * .27, c2 = W * .73, cy = 30 + r;
+    const droite = cx => `<path d="M ${n1(cx)} ${n1(cy - r)} A ${n1(r)} ${n1(r)} 0 0 1 ${n1(cx)} ${n1(cy + r)} Z" class="perdu"/>`;
+    let s = T(c1, 16, 'OS', 'petit etiq', 'middle') + T(c2, 16, 'OD', 'petit etiq', 'middle');
+    s += champ(c1, cy, r, { oeil: 'OS', lettres: true }) + champ(c2, cy, r, { oeil: 'OD', lettres: true });
+    let g = droite(c1) + droite(c2);
+    g += [c1, c2].map(cx => `<path d="M ${n1(cx)} ${n1(cy - r - 8)} L ${n1(cx)} ${n1(cy + r + 8)}" class="trait-c c-emm tirets"/>`).join('');
+    g += T(W / 2, cy + r + 26, 'il s’arrête au méridien vertical', 'petit t-doux', 'middle');
+    s += G(4, g);
+    const yb = cy + r + 42, bw = (W - 8 - 20) / 3;
+    [['30-2', 1], ['seuil', 2], ['chaque œil', 3]].forEach(([t, p], i) => {
+      const x = 4 + i * (bw + 10);
+      s += G(p, `<rect x="${n1(x)}" y="${n1(yb)}" width="${n1(bw)}" height="38" rx="10" class="boite c-aide"/>` + T(x + bw / 2, yb + 25, t, 'petit etiq c-aide', 'middle'));
+    });
+    return svgW(W, yb + 42, s, 'Deux relevés, OS et OD ; un défaut qui s’arrête au méridien vertical ; l’assistant note : 30-2, seuil, chaque œil');
+  }
+
+  // L'Esterman : le champ des deux yeux ; le permis G et le permis commercial.
+  function esterman(W) {
+    const k = Math.min((W - 24) / 184, 3), rx = 90 * k, ry = 38 * k, cx = W / 2, cy = 34 + ry;
+    const rect = (w, h, cls) => `<rect x="${n1(cx - w / 2)}" y="${n1(cy - h / 2)}" width="${n1(w)}" height="${n1(h)}" rx="4" class="${cls}"/>`;
+    let s = `<ellipse cx="${n1(cx)}" cy="${n1(cy)}" rx="${n1(rx)}" ry="${n1(ry)}" class="boite c-doux"/>`;
+    s += `<path d="M ${n1(cx - rx)} ${n1(cy)} L ${n1(cx + rx)} ${n1(cy)} M ${n1(cx)} ${n1(cy - ry)} L ${n1(cx)} ${n1(cy + ry)}" class="pointille"/>`;
+    s += G(2, rect(150 * k, 40 * k, 'trait-c c-emm tirets') + Tc(W, cx, 20, 'commercial' + NB + ': 150°, 20° dessus et dessous', 'petit etiq')
+      + rect(120 * k, 30 * k, 'trait-c c-emm') + Tc(W, cx, cy + ry + 22, 'permis G' + NB + ': 120°, 15° dessus et dessous', 'petit etiq'));
+    s += `<circle cx="${n1(cx)}" cy="${n1(cy)}" r="3.5" class="pastille c-emm"/>`;
+    s += G(3, Tc(W, cx, cy + ry + 46, '82 points vus sur 120' + NB + ': un score de 68', 'petit t-doux'));
+    return svgW(W, cy + ry + 54, s, 'Le champ des deux yeux : permis G, 120° et 15° au-dessus et au-dessous ; permis commercial, 150° et 20° ; 82 points vus sur 120, un score de 68');
+  }
+
+  // Lire un seuil : une échelle de 0 (noir) à 50 (clair).
+  function sensibilite(W) {
+    const id = nid(), bx = Math.max(44, W * .1), bw = 34, y0 = 50, hb = 200, Y = v => y0 + hb * (1 - v / 50), xl = bx + bw + 20;
+    let s = T(4, 20, 'numéro haut = sensible = seuil bas = clair', 'petit etiq');
+    s += `<defs><linearGradient id="g${id}" x1="0" y1="1" x2="0" y2="0"><stop offset="0" class="st-perdu"/><stop offset="1" class="st-papier"/></linearGradient></defs>`;
+    s += `<rect x="${n1(bx)}" y="${y0}" width="${bw}" height="${hb}" rx="4" fill="url(#g${id})"/><rect x="${n1(bx)}" y="${y0}" width="${bw}" height="${hb}" rx="4" class="bord-champ"/>`;
+    s += fleche(bx - 16, Y(0), bx - 16, Y(50), 'fleche c-doux');
+    const marque = (v1, v2, a, b, pas) => {
+      const ya = Y(v2), yb = Y(v1), ym = (ya + yb) / 2, x = bx + bw;
+      const d = v1 === v2 ? `M ${n1(x)} ${n1(ya)} L ${n1(x + 12)} ${n1(ya)}` : `M ${n1(x + 3)} ${n1(ya)} L ${n1(x + 12)} ${n1(ya)} L ${n1(x + 12)} ${n1(yb)} L ${n1(x + 3)} ${n1(yb)}`;
+      return G(pas, `<path d="${d}" class="trait-c c-emm"/>` + T(xl, ym - 2, a, 'petit etiq') + T(xl, ym + 16, b, 'petit t-doux'));
+    };
+    s += marque(50, 50, '50', 'le maximum', 0) + marque(30, 34, '30–34', 'souvent à la macula', 0)
+      + marque(10, 10, '10', 'seuil élevé, il faut plus de lumière', 1) + marque(0, 0, '0', 'sous le mesurable par l’appareil', 2);
+    return svgW(W, Y(0) + 26, s, 'Une échelle de 0, noir, à 50, clair : 50 le maximum ; 30 à 34 souvent à la macula ; 10 un seuil élevé ; 0 sous le mesurable');
+  }
+
+  // Chercher la cause : une perte au relevé, quatre causes possibles.
+  function facteurs(W) {
+    const r = Math.min(W * .12, 66), pitch = 62, y0 = 22, cx = 4 + r, cy = y0 + 1.5 * pitch - 4, xt = cx + r + 40;
+    let s = champ(cx, cy, r, { pertes: (x, y, rr) => `<ellipse cx="${n1(x + rr * .35)}" cy="${n1(y - rr * .35)}" rx="${n1(rr * .4)}" ry="${n1(rr * .3)}" class="perdu"/>` });
+    const R4 = [['la cible', 'luminance, contraste,', 'grandeur, durée de présentation'],
+      ['l’œil (clinique)', 'âge, cataracte, miosis,', 'correction, fixation'],
+      ['le patient', 'instructions, critère interne,', 'fatigue, anxiété, pratique'],
+      ['un artefact', 'ptose, nez, front,', 'lentille ou cadre mal placés']];
+    R4.forEach(([t, a, b], i) => {
+      const y = y0 + i * pitch, [px, py] = pol(cx, cy, r + 5, Math.atan2(y - 4 - cy, xt - 10 - cx) / RAD);
+      s += G(i, fleche(xt - 10, y - 4, px, py, 'fleche c-doux') + T(xt, y, t, 'petit etiq') + T(xt, y + 18, a, 'petit t-doux') + T(xt, y + 36, b, 'petit t-doux'));
+    });
+    return svgW(W, y0 + 3 * pitch + 46, s, 'Une perte au relevé ; quatre causes possibles : la cible, l’œil, le patient, un artefact');
+  }
+
+  // Les artefacts : la ptose, la lentille d'essai trop loin.
+  function artefacts(W) {
+    const cw = W / 2, r = Math.min(cw * .34, 80), cy = 30 + r, x1 = cw / 2, x2 = cw * 1.5, yl = cy + r + 24;
+    let s = T(x1, 18, 'ptose', 'petit etiq', 'middle');
+    s += champ(x1, cy, r, { pertes: (x, y, rr) => `<rect x="${n1(x - rr)}" y="${n1(y - rr)}" width="${n1(2 * rr)}" height="${n1(rr * .55)}" class="perdu"/>` });
+    s += T(x1, yl, 'la paupière', 'petit t-doux', 'middle') + T(x1, yl + 18, 'cache le haut', 'petit t-doux', 'middle');
+    let g = T(x2, 18, 'lentille trop loin', 'petit etiq', 'middle');
+    g += champ(x2, cy, r, { pertes: (x, y, rr) => `<circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(rr * .89)}" class="anneau" stroke-width="${n1(rr * .22)}"/>` });
+    g += T(x2, yl, 'une perte en arc', 'petit t-doux', 'middle') + T(x2, yl + 18, 'au bord', 'petit t-doux', 'middle');
+    s += G(1, g);
+    return svgW(W, yl + 26, s, 'La ptose cache le haut du champ ; la lentille d’essai trop loin fait une perte en arc au bord');
+  }
+
+  // Avant le test : ce que l'assistant dit.
+  function instructions(W) {
+    const w = Math.min(W - 12, 480), x = 6;
+    const B = [['Voici ce qui va se passer, et la durée.'], ['Vous pouvez cligner des yeux.'],
+      ['Voici comment arrêter le test.', 'Êtes-vous confortable' + NB + '?'], ['La moitié des points ne seront pas vus,', 'et c’est normal.']];
+    let s = T(x, 18, 'l’assistant, avant le test', 'petit etiq c-aide'), y = 32;
+    B.forEach((l, i) => {
+      const h = 16 + l.length * 20;
+      let g = `<rect x="${x}" y="${n1(y)}" width="${n1(w)}" height="${h}" rx="14" class="boite c-aide"/>`;
+      l.forEach((t, j) => { g += T(x + 16, y + 26 + j * 20, t, 'petit'); });
+      s += G(i, g);
+      y += h + 10;
+    });
+    return svgW(W, y, s, 'Ce que l’assistant dit avant le test');
+  }
+
+  // Les indices : le faux positif, la perte de fixation.
+  function indices(W) {
+    const cw = W / 2, r = Math.min(cw * .28, 70), cy = 48 + r, x1 = cw / 2, x2 = cw * 1.5, yb = cy + r + 26;
+    let s = T(x1, 18, 'faux positif', 'petit etiq', 'middle') + T(x1, 36, 'aucune lumière', 'petit t-doux', 'middle');
+    s += champ(x1, cy, r, {});
+    s += `<rect x="${n1(x1 - 34)}" y="${n1(yb - 16)}" width="68" height="28" rx="14" class="boite c-emm"/>` + T(x1, yb + 3, 'clic' + NB + '!', 'petit etiq', 'middle');
+    s += T(x1, yb + 40, 'plus de 15' + NB + '%', 'petit etiq', 'middle') + T(x1, yb + 58, 'moins valide', 'petit t-doux', 'middle');
+    const tx = x2 + r * .45, ty = cy + r * .05;
+    let g = T(x2, 18, 'perte de fixation', 'petit etiq', 'middle') + T(x2, 36, 'tache aveugle éclairée', 'petit t-doux', 'middle');
+    g += champ(x2, cy, r, { oeil: 'OD', lettres: true });
+    g += `<ellipse cx="${n1(tx)}" cy="${n1(ty)}" rx="${n1(r * .11)}" ry="${n1(r * .15)}" class="perdu"/>`;
+    g += `<circle cx="${n1(tx)}" cy="${n1(ty)}" r="${n1(r * .045 + 1)}" class="lum-p"/><circle cx="${n1(tx)}" cy="${n1(ty)}" r="${n1(r * .22)}" class="halo"/>`;
+    g += T(x2, yb + 3, 'vue' + NB + ': l’œil a bougé', 'petit t-doux', 'middle');
+    g += T(x2, yb + 40, 'plus de 20' + NB + '%', 'petit etiq', 'middle') + T(x2, yb + 58, 'moins valide', 'petit t-doux', 'middle');
+    s += G(1, g);
+    return svgW(W, yb + 66, s, 'Faux positif : aucune lumière, il appuie ; plus de 15 %, moins valide. Perte de fixation : la lumière de la tache aveugle est vue ; plus de 20 %, moins valide');
+  }
+
+  // Un cas : l'imprimé de la diapo du cours, redessiné, et ses deux jauges.
+  function p33(W) {
+    const r = Math.min(W * .085, 46), ph = 2 * r + 30, dx = W - 18 - r, dy = 6 + 15 + r;
+    let s = `<rect x="6" y="6" width="${n1(W - 12)}" height="${n1(ph)}" rx="6" class="feuille"/>`;
+    s += T(20, 32, 'Programme 24-2 (seuil)', 'petit gras t-papier') + T(20, 58, 'Pertes de fixation' + NB + ': 9/14', 'petit t-papier') + T(20, 82, 'Faux positifs' + NB + ': 66' + NB + '%', 'petit t-papier');
+    s += champ(dx, dy, r, { pertes: (x, y, rr) => `<circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(rr)}" class="perdu" fill-opacity=".12"/>` });
+    s += G(3, T(dx - r - 12, 100, 'pas de tache aveugle', 'petit gras t-papier', 'end'));
+    const gx0 = 132, gx1 = W - 60, X = v => gx0 + (gx1 - gx0) * v / 100;
+    // la piste (0 à 100 %), la barre de la valeur, le nombre au bout de la piste
+    const jauge = (y, nom, val, lim, p1, p2) => G(p1, T(6, y + 5, nom, 'petit etiq') + `<rect x="${gx0}" y="${y - 8}" width="${n1(gx1 - gx0)}" height="16" rx="3" class="zone"/>`
+        + `<rect x="${gx0}" y="${y - 8}" width="${n1(X(val) - gx0)}" height="16" rx="3" class="barre"/>` + T(gx1 + 10, y + 5, val + NB + '%', 'petit etiq'))
+      + G(p2, `<path d="M ${n1(X(lim))} ${y - 16} L ${n1(X(lim))} ${y + 16}" class="trait-c c-emm tirets"/>` + Tc(W, X(lim), y - 22, 'limite ' + lim + NB + '%', 'petit t-doux'));
+    const y1 = 6 + ph + 46, y2 = y1 + 62;
+    s += jauge(y1, 'fixation', 64, 20, 0, 1) + jauge(y2, 'faux positifs', 66, 15, 2, 2);
+    s += G(4, `<rect x="6" y="${n1(y2 + 30)}" width="${n1(W - 12)}" height="40" rx="10" class="boite c-aide"/>` + T(W / 2, y2 + 56, 'on réexplique, puis on refait le test', 'petit etiq c-aide', 'middle'));
+    return svgW(W, y2 + 76, s, 'L’imprimé : 24-2, pertes de fixation 9/14, faux positifs 66 %. Fixation 64 %, au-delà de 20 % ; faux positifs 66 %, au-delà de 15 % ; pas de tache aveugle ; on réexplique et on refait le test');
+  }
+
+  // Les faux négatifs : la forme en trèfle du patient fatigué.
+  function trefle(W) {
+    const r = Math.min(W * .19, 100), cx = 4 + r, cy = 6 + r, xl = cx + r + 28;
+    const pertes = (x, y, rr) => {
+      let p = `<circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(rr)}" class="perdu"/>`;
+      [45, 135, 225, 315].forEach(a => {
+        const [ex, ey] = pol(x, y, rr * .36, a);
+        p += `<ellipse cx="${n1(ex)}" cy="${n1(ey)}" rx="${n1(rr * .4)}" ry="${n1(rr * .24)}" transform="rotate(${a} ${n1(ex)} ${n1(ey)})" class="papier"/>`;
+      });
+      return p + `<circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(rr * .26)}" class="papier"/>`;
+    };
+    const lab = (y, a, b, p, q) => G(p, (q ? `<path d="M ${n1(q[0])} ${n1(q[1])} L ${n1(xl - 8)} ${n1(y - 5)}" class="pointille"/>` : '') + T(xl, y, a, 'petit etiq') + T(xl, y + 18, b, 'petit t-doux'));
+    let s = champ(cx, cy, r, { pertes });
+    s += lab(cy - r * .55, 'les points obliques', 'testés d’abord' + NB + ': vus', 0, pol(cx, cy, r * .5, -45));
+    s += lab(cy + r * .2, 'puis il «' + NB + 'décroche' + NB + '»', 'le reste' + NB + ': manqué', 1, pol(cx, cy, r * .8, 12));
+    s += lab(cy + r * .72, 'ou un glaucome', 'des réponses variables', 2, null);
+    return svgW(W, 2 * r + 12, s, 'Un relevé en trèfle : les lobes obliques, testés d’abord, sont vus ; le reste est manqué ; ou un glaucome');
+  }
+
+  // La disparité, vue de dessus : plus le crayon est proche, plus l'écart sur le fond est grand.
+  function disparite(W) {
+    const cx = W / 2, yF = 58, yE = yF + 180, e = 45, r = 14, yL = yF + 60, yP = yE - 54;
+    const proj = (xo, yp) => xo + (cx - xo) * (yE - yF) / (yE - yp);
+    const rayons = yp => [cx - e, cx + e].map(xo => {
+      const dx = cx - xo, dy = yp - yE, L = Math.hypot(dx, dy);
+      return `M ${n1(xo + r * dx / L)} ${n1(yE + r * dy / L)} L ${n1(proj(xo, yp))} ${yF}`;
+    }).join(' ');
+    let s = `<path d="M 16 ${yF} L ${n1(W - 16)} ${yF}" class="trait-c c-doux"/>` + T(16, yF + 20, 'le fond', 'petit t-doux');
+    // le crayon loin : un petit écart
+    const a = proj(cx + e, yL), b = proj(cx - e, yL);
+    s += `<path d="${rayons(yL)}" class="trait-c c-voit" style="stroke-width:1.8"/>` + `<circle cx="${n1(cx)}" cy="${yL}" r="5" class="pastille c-emm"/>`;
+    s += `<path d="M ${n1(cx + 7)} ${yL} L ${n1(cx + 66)} ${yL - 4}" class="pointille"/>` + T(cx + 72, yL + 1, 'crayon loin', 'petit etiq');
+    s += double(a, b, yF - 8, 'fleche c-emm') + T(b + 10, yF - 4, 'petit écart', 'petit t-doux');
+    // le crayon proche : un grand écart
+    const c = proj(cx + e, yP), d = proj(cx - e, yP);
+    let g = `<path d="${rayons(yP)}" class="trait-c c-voit" style="stroke-width:1.8"/>` + `<circle cx="${n1(cx)}" cy="${yP}" r="5" class="pastille c-emm"/>`;
+    g += `<path d="M ${n1(cx + 7)} ${yP} L ${n1(cx + 30)} ${yP}" class="pointille"/>` + T(cx + 34, yP + 5, 'crayon proche', 'petit etiq');
+    g += double(c, d, yF - 26, 'fleche c-emm') + T(cx, yF - 34, 'grand écart', 'petit etiq', 'middle');
+    s += G(2, g);
+    s += oeilDessus(cx - e, yE, r, 'voit') + oeilDessus(cx + e, yE, r, 'voit');
+    s += T(cx - e - r - 8, yE + 5, 'OS', 'petit t-doux', 'end') + T(cx + e + r + 8, yE + 5, 'OD', 'petit t-doux');
+    s += `<path d="M ${n1(cx - e)} ${yE + 22} L ${n1(cx + e)} ${yE + 22} M ${n1(cx - e)} ${yE + 17} L ${n1(cx - e)} ${yE + 27} M ${n1(cx + e)} ${yE + 17} L ${n1(cx + e)} ${yE + 27}" class="trait-c c-doux"/>`;
+    s += T(cx, yE + 44, 'environ 6' + NB + 'cm', 'petit t-doux', 'middle');
+    return svgW(W, yE + 52, s, 'Vue de dessus : deux yeux à environ 6 cm ; le crayon loin donne un petit écart sur le fond, le crayon proche un grand écart');
+  }
+
+  // Le test stéréo, vu de dessus : la correction de près, les polarisées par-dessus, le livret à 40 cm.
+  function stereo(W) {
+    const H = 228, ex = 48, y1 = 92, y2 = 140, r = 14, bw = Math.min(170, W * .4), bx = W - 8 - bw, by = 52, bh = 112;
+    const verre = (x, y, c) => `<rect x="${n1(x)}" y="${n1(y - 17)}" width="6" height="34" rx="3" class="verre c-${c}"/>`;
+    const xl = bx + bw * .25, xm = bx + bw * .75, sm = Math.min(bw * .1, 15);
+    let s = T(6, 22, 'correction habituelle de près', 'petit t-doux');
+    s += `<path d="M ${ex + r + 24} ${y1} L ${n1(bx - 2)} ${n1(by + bh * .42)} M ${ex + r + 24} ${y2} L ${n1(bx - 2)} ${n1(by + bh * .58)}" class="pointille"/>`;
+    s += oeilDessus(ex, y1, r, 'voit', 0) + oeilDessus(ex, y2, r, 'voit', 0);
+    s += T(ex - r - 8, y1 + 5, 'OS', 'petit t-doux', 'end') + T(ex - r - 8, y2 + 5, 'OD', 'petit t-doux', 'end');
+    s += verre(ex + r + 5, y1, 'doux') + verre(ex + r + 5, y2, 'doux');
+    s += G(1, verre(ex + r + 15, y1, 'aide') + verre(ex + r + 15, y2, 'aide') + T(6, H - 6, 'lunettes polarisées par-dessus', 'petit etiq c-aide'));
+    s += `<rect x="${n1(bx)}" y="${by}" width="${n1(bw)}" height="${bh}" rx="6" class="boite c-doux"/><path d="M ${n1(bx + bw / 2)} ${by} L ${n1(bx + bw / 2)} ${by + bh}" class="axe"/>`;
+    s += T(xl - 15, by + 54, 'L', 'grand', 'middle') + T(xl + 15, by + 54, 'R', 'grand', 'middle');
+    s += `<g><ellipse cx="${n1(xm - sm * .75)}" cy="${n1(by + 50)}" rx="${n1(sm * .8)}" ry="${n1(sm * .36)}" transform="rotate(25 ${n1(xm - sm * .75)} ${n1(by + 50)})" class="aile"/>`
+      + `<ellipse cx="${n1(xm + sm * .75)}" cy="${n1(by + 50)}" rx="${n1(sm * .8)}" ry="${n1(sm * .36)}" transform="rotate(-25 ${n1(xm + sm * .75)} ${n1(by + 50)})" class="aile"/>`
+      + `<ellipse cx="${n1(xm)}" cy="${n1(by + 60)}" rx="${n1(sm * .42)}" ry="${n1(sm * .95)}" class="plein-c c-doux"/><circle cx="${n1(xm)}" cy="${n1(by + 60 - sm * 1.15)}" r="${n1(sm * .38)}" class="plein-c c-doux"/></g>`;
+    s += T(bx + bw / 2, by + bh + 20, 'le livret (la mouche)', 'petit t-doux', 'middle');
+    const yd = H - 36;
+    s += G(2, `<path d="M ${ex} ${yd} L ${n1(bx - 6)} ${yd} M ${ex} ${yd - 6} L ${ex} ${yd + 6} M ${n1(bx - 6)} ${yd - 6} L ${n1(bx - 6)} ${yd + 6}" class="trait-c c-doux"/>`
+      + T((ex + bx) / 2, yd - 8, '40' + NB + 'cm', 'petit etiq', 'middle') + Tc(W, xm, by - 10, 'elle «' + NB + 'sort' + NB + '»', 'petit etiq'));
+    s += G(3, `<ellipse cx="${n1(xl)}" cy="${n1(by + 45)}" rx="34" ry="24" class="trait-c c-emm"/>`);
+    return svgW(W, H, s, 'Le test stéréo vu de dessus : la correction de près, les lunettes polarisées par-dessus, le livret à 40 cm ; les lettres L et R, la mouche qui sort de la page');
+  }
+
+  // La suppression : l'image nette est gardée, l'image discordante de l'œil dévié est effacée.
+  function suppression(W) {
+    const r = Math.min(W * .07, 34), ex = 8 + r, y1 = 26 + r, y2 = y1 + 2 * r + 56, bw = Math.min(130, W * .28), bx = W - 6 - bw, bh = 64, by = (y1 + y2) / 2 - bh / 2;
+    let s = `<rect x="${n1(bx)}" y="${n1(by)}" width="${n1(bw)}" height="${bh}" rx="12" class="boite c-doux"/>` + T(bx + bw / 2, by + bh / 2 + 6, 'le cerveau', 'etiq', 'middle');
+    s += oeilFace(ex, y1, r, 'voit') + T(ex, y1 - r * .5 - 10, 'OD', 'petit etiq c-voit', 'middle');
+    s += fleche(ex + r + 8, y1, bx - 6, by + 18, 'fleche c-voit') + T(ex + r + 14, y1 - 12, 'image nette' + NB + ': gardée', 'petit etiq c-voit');
+    const xa = ex + r + 8, xb = bx - 6, yb = by + bh - 18, f = .6, xm = xa + (xb - xa) * f, ym = y2 + (yb - y2) * f;
+    let g = oeilFace(ex, y2, r, 'efface', { dx: .3 }) + T(ex, y2 + r * .5 + 20, 'OS', 'petit etiq c-efface', 'middle');
+    g += `<path d="M ${n1(xa)} ${n1(y2)} L ${n1(xm)} ${n1(ym)}" class="trait-c c-efface tirets"/>` + croix(xm + (xb - xa) * .07, ym + (yb - y2) * .07, 7, 'efface');
+    g += T(ex + r + 14, y2 + 26, 'image discordante' + NB + ': effacée', 'petit etiq c-efface');
+    s += G(1, g);
+    s += G(3, T(6, y2 + r * .5 + 48, '→ l’œil effacé n’est plus utilisé', 'petit etiq c-efface'));
+    return svgW(W, y2 + r * .5 + 56, s, 'L’OD regarde droit devant : son image nette est gardée. L’OS est dévié : son image discordante est effacée par le cerveau ; cet œil n’est plus utilisé');
+  }
+
+  // L'amblyopie : trois causes, la suppression, le cercle vicieux.
+  function amblyopie(W) {
+    const lw = Math.min(W * .45, 250), cx0 = lw + 34, cw = Math.min(W - cx0 - 36, 220), pitch = 82, bh = 70, xv = lw + 14;
+    const C3 = [['une image discordante', ['strabisme']], ['une image floue', ['anisométropie,', 'forte amétropie']], ['une image bloquée', ['cataracte', 'congénitale, ptose']]];
+    const yc = i => 4 + i * pitch + bh / 2;
+    let s = '';
+    C3.forEach(([t, l], i) => {
+      const y = 4 + i * pitch;
+      s += `<rect x="4" y="${y}" width="${n1(lw - 4)}" height="${bh}" rx="10" class="boite c-doux"/>` + T(16, y + 24, t, 'petit etiq');
+      l.forEach((u, j) => { s += T(16, y + 44 + j * 17, u, 'petit t-doux'); });
+    });
+    let g = `<path d="M ${n1(lw + 2)} ${yc(0)} L ${n1(xv)} ${yc(0)} M ${n1(lw + 2)} ${yc(1)} L ${n1(xv)} ${yc(1)} M ${n1(lw + 2)} ${yc(2)} L ${n1(xv)} ${yc(2)} M ${n1(xv)} ${yc(2)} L ${n1(xv)} ${yc(0)}" class="trait-c c-doux"/>`;
+    g += fleche(xv, yc(0), cx0 - 4, yc(0), 'fleche c-doux');
+    ['suppression', 'œil non utilisé', 'acuité réduite'].forEach((t, i) => {
+      g += `<rect x="${n1(cx0)}" y="${yc(i) - 23}" width="${n1(cw)}" height="46" rx="10" class="boite c-efface"/>` + T(cx0 + cw / 2, yc(i) + 5, t, 'petit etiq c-efface', 'middle');
+      if (i < 2) g += fleche(cx0 + cw / 2, yc(i) + 25, cx0 + cw / 2, yc(i + 1) - 25, 'fleche c-efface');
+    });
+    g += arc(cx0 + cw + 2, yc(2), cx0 + cw + 34, yc(1), cx0 + cw + 4, yc(0), 'fleche c-efface');
+    g += T(cx0 + cw / 2, yc(2) + 50, '«' + NB + 'Cercle vicieux' + NB + '»', 'petit t-doux', 'middle');
+    s += G(1, g);
+    return svgW(W, yc(2) + 58, s, 'Une image discordante, floue ou bloquée mène à la suppression, à l’œil non utilisé, à l’acuité réduite : un cercle vicieux');
+  }
+
+  // Les seuils de l'amblyopie, de 0 à 7 D ; le cas : un écart de 2,50 D d'hypermétropie.
+  function seuilsAmb(W) {
+    const x0 = 126, x1 = W - 20, k = (x1 - x0) / 7, X = v => x0 + v * k, f = v => String(v).replace('.', ',');
+    const S = [['unilatérale' + NB + ': l’écart entre les yeux', [['hypermétropie', 1, 1.5], ['astigmatisme', 2, 2], ['myopie', 3, 3]]],
+      ['bilatérale' + NB + ': aux deux yeux, non corrigée', [['hypermétropie', 4, 5], ['astigmatisme', 2, 3], ['myopie', 5, 6]]]];
+    const lignes = [];
+    let s = '', y = 18;
+    S.forEach(([titre, R]) => {
+      s += T(4, y, titre, 'petit etiq');
+      y += 34;
+      R.forEach(([nom, a, b]) => {
+        s += T(x0 - 12, y + 5, nom, 'petit t-doux', 'end');
+        s += `<path d="M ${n1(X(0))} ${y} L ${n1(X(7))} ${y}" class="barre-f"/><path d="M ${n1(X(a))} ${y} L ${n1(X(7))} ${y}" class="barre-z"/>`;
+        s += `<path d="M ${n1(X(a))} ${y - 7} L ${n1(X(a))} ${y + 7}${b !== a ? ` M ${n1(X(b))} ${y - 7} L ${n1(X(b))} ${y + 7}` : ''}" class="trait-c c-emm"/>`;
+        s += T(X(7), y - 11, (a === b ? '' : f(a) + '–') + f(b) + NB + 'D', 'petit etiq', 'end');
+        lignes.push(y);
+        y += 36;
+      });
+      y -= 2;
+    });
+    const ya = lignes[5] + 26;
+    for (let d = 0; d <= 7; d++) s += T(X(d), ya, d === 7 ? '7' + NB + 'D' : String(d), 'petit t-doux', 'middle');
+    s += G(1, `<circle cx="${n1(X(2.5))}" cy="${lignes[0]}" r="5" class="pastille c-emm"/>` + T(X(2.5), lignes[0] - 11, 'écart 2,50', 'petit etiq', 'middle'));
+    s += G(4, `<circle cx="${n1(X(3))}" cy="${lignes[3]}" r="5" class="pastille c-efface"/>` + T(X(3), lignes[3] - 11, 'OS +3,00', 'petit etiq c-efface', 'middle'));
+    return svgW(W, ya + 8, s, 'Les seuils de l’amblyopie. Unilatérale : un écart de 1 à 1,5 D d’hypermétropie, 2 D d’astigmatisme, 3 D de myopie. Bilatérale : 4 à 5 D, 2 à 3 D, 5 à 6 D. Le cas : un écart de 2,50 D');
+  }
+
+  // Le traitement : le patch, l'atropine, l'âge.
+  function traitement(W) {
+    const id = nid(), cw = W / 2, lr = Math.min(cw * .15, 34), cy = 44 + lr, x1 = cw / 2, x2 = cw * 1.5, d = lr * 1.25;
+    const paire = (cx, flou) => lunettes(cx, cy, lr) + oeilFace(cx - d, cy, lr * .78, 'voit', { flou }) + oeilFace(cx + d, cy, lr * .78, 'efface');
+    const noms = cx => T(cx - d, cy + lr + 20, 'bon œil', 'petit etiq c-voit', 'middle') + T(cx + d, cy + lr + 20, 'amblyope', 'petit etiq c-efface', 'middle');
+    const yA = cy + lr + 76, ax0 = 14, ax1 = W - 14, A = a => ax0 + (ax1 - ax0) * a / 24;
+    let s = `<defs><linearGradient id="v${id}" gradientUnits="userSpaceOnUse" x1="${n1(A(7))}" y1="0" x2="${n1(A(23))}" y2="0"><stop offset="0" class="st-encre" stop-opacity=".55"/><stop offset="1" class="st-encre" stop-opacity="0"/></linearGradient></defs>`;
+    s += `<path d="M ${n1(A(7))} ${n1(yA)} L ${n1(A(23))} ${n1(yA)}" stroke="url(#v${id})" stroke-width="7" stroke-linecap="round" fill="none"/>`;
+    s += `<path d="M ${n1(A(0))} ${n1(yA)} L ${n1(A(7))} ${n1(yA)}" class="barre-e"/>`;
+    s += T(A(0), yA - 14, 'idéal avant 7' + NB + 'ans', 'petit etiq') + T(A(7) + 4, yA + 24, 'plasticité jusqu’au début', 'petit t-doux') + T(A(7) + 4, yA + 42, 'de la vingtaine', 'petit t-doux');
+    let p = T(x1, 16, 'le patch', 'petit etiq', 'middle') + paire(x1, false);
+    p += `<circle cx="${n1(x1 - d)}" cy="${n1(cy)}" r="${n1(lr * .96)}" class="cache"/>` + T(x1 - d, cy + 5, 'patch', 'petit', 'middle');
+    p += noms(x1) + T(x1, cy + lr + 40, '2' + NB + 'h par jour', 'petit t-doux', 'middle');
+    s += G(2, p);
+    let a = T(x2, 16, 'l’atropine', 'petit etiq', 'middle') + paire(x2, true) + goutte(x2 - d, cy - lr - 8, 6, 'doux');
+    a += noms(x2) + T(x2, cy + lr + 40, 'embrouille le bon œil', 'petit t-doux', 'middle');
+    s += G(3, a);
+    return svgW(W, yA + 50, s, 'Le patch couvre le bon œil, l’œil amblyope travaille, 2 heures par jour ; l’atropine embrouille le bon œil ; idéal avant 7 ans, une plasticité jusqu’au début de la vingtaine');
+  }
+
+  // La feuille LE : la table de l'amplitude selon l'âge, puis la règle sans nombres.
+  function regleLE(W) {
+    const A7 = [[10, '14,00'], [20, '10,00'], [30, '7,00'], [40, '4,50'], [50, '2,50'], [60, '1,00'], [70, '0,50']];
+    const cw = (W - 8) / 7;
+    let s = T(4, 16, 'âge → amplitude d’accommodation (D)', 'petit t-doux');
+    A7.forEach(([a, v], i) => {
+      const x = 4 + i * cw;
+      s += `<rect x="${n1(x + 2)}" y="26" width="${n1(cw - 4)}" height="52" rx="8" class="boite c-doux"/>` + T(x + cw / 2, 46, String(a), 'petit t-doux', 'middle') + T(x + cw / 2, 68, v, 'petit etiq', 'middle');
+    });
+    const y = 154, x0 = 24, x1 = W - 24, X = t => x0 + (x1 - x0) * t, z0 = X(.1), z1 = X(.4), xn = X(.86);
+    s += `<path d="M ${x0} ${y} L ${n1(x1)} ${y} M ${n1(z0)} ${y - 5} L ${n1(z0)} ${y + 5}" class="axe"/>` + T(z0, y + 24, '0', 'petit t-doux', 'middle');
+    s += `<path d="M ${n1(xn)} ${y - 32} L ${n1(xn)} ${y + 12}" class="trait-c c-emm"/>` + Tc(W, xn, y - 40, 'nécessaire = Rx + 3,00', 'petit etiq');
+    s += G(1, `<rect x="${n1(z0)}" y="${y - 11}" width="${n1(z1 - z0)}" height="22" rx="4" class="zone"/>` + Tc(W, (z0 + z1) / 2, y - 18, 'l’œil donne 0,5 × amplitude', 'petit t-doux'));
+    s += G(2, fleche(xn, y + 40, z1, y + 40, 'fleche c-aide') + Tc(W, (xn + z1) / 2, y + 60, 'la lentille d’essai fournit le reste', 'petit etiq c-aide'));
+    return svgW(W, y + 68, s, 'La table de l’amplitude selon l’âge ; le nécessaire, Rx + 3,00 ; l’œil en donne la moitié de l’amplitude ; la lentille d’essai fournit le reste');
+  }
+
+  // Un cas : 50 ans, Rx +0,75.
+  function casLE(W) {
+    let s = T(4, 16, 'accommodation (D)', 'petit t-doux');
+    s += regleD(W, 84, -1, 4, { z: 1.25, zl: '0,5 × 2,50 = 1,25', pz: 1, n: 3.75, nl: 'nécessaire +3,75', vers: 1.25, ll: 'lentille +2,50', pl: 2 }).s;
+    return svgW(W, 152, s, 'Le nécessaire à +3,75 ; l’œil donne de 0 à 1,25 ; la lentille de +2,50 fournit le reste');
+  }
+
+  // Deux bords : le fort myope ; le plancher à 0,00.
+  function bords(W) {
+    let s = T(4, 18, 'Fort myope' + NB + ': 20' + NB + 'ans, Rx −10,00', 'petit etiq');
+    s += regleD(W, 84, -8, 6, { pas: 2, z: 5, zl: '0,5 × 10,00 = 5,00, pas soustrait', n: -7, nl: 'nécessaire −7,00', vers: 0, ll: 'lentille −7,00', pl: 1 }).s;
+    const B = regleD(W, 242, -1, 2, { z: .5, zl: '0,5 × 1,00 = 0,50', n: 0, nl: 'nécessaire 0,00' });
+    s += G(2, T(4, 176, 'Plancher' + NB + ': 60' + NB + 'ans, Rx −3,00', 'petit etiq') + B.s
+      + fleche(B.X(0), 282, B.X(-.5), 282, 'fleche c-doux tirets') + croix(B.X(-.25), 282, 6, 'doux'));
+    s += G(3, Tc(W, B.X(0), 304, 'lentille 0,00' + NB + ': jamais sous 0,00', 'petit etiq c-aide'));
+    return svgW(W, 312, s, 'Le fort myope : le nécessaire à −7,00, la lentille de −7,00. Le plancher : le nécessaire à 0,00 ; une lentille de −0,50 est barrée ; la lentille est 0,00');
+  }
+
+  const FIG = {
+    couverture, fil, 'seuil-supra': seuilSupra, programmes, 'cas-neuro': casNeuro, esterman, sensibilite, facteurs, artefacts,
+    instructions, indices, p33, trefle, disparite, stereo, suppression, amblyopie, 'seuils-amb': seuilsAmb, traitement,
+    'regle-le': regleLE, 'cas-le': casLE, bords
+  };
+
+  /* ===================== le diaporama ===================== */
+  const diapos = [...document.querySelectorAll('.diapo')];
+  const N = diapos.length;
+  const ACTES = { fil: 'Le fil', programme: 'Le programme', fiable: 'Un relevé fiable', stereo: 'Deux yeux, un relief', amblyopie: 'L’amblyopie', lentille: 'La lentille d’essai', route: 'La méthode' };
+  const CLE = 'diapos-to-m11';
+  const $ = id => document.getElementById(id);
+  const titreDe = d => (d.querySelector('h2, h1').textContent || '').replace(/\s+/g, ' ').trim();
+  let cur = 0, rev = 0;
+
+  const maxPas = d => Math.max(0, ...[...d.querySelectorAll('[data-pas]')].map(e => +e.dataset.pas));
+
+  function rendre(d) {
+    d.querySelectorAll('[data-fig]').forEach(f => {
+      const cw = f.clientWidth || 360;
+      const W = Math.round(Math.min(760, Math.max(420, cw * 1.12)));
+      if (f._w === W) return;
+      f._w = W;
+      f.innerHTML = FIG[f.dataset.fig](W);
+    });
+  }
+
+  // progression : un segment par chapitre
+  const actes = [];
+  diapos.forEach((d, i) => {
+    const a = d.dataset.acte;
+    if (!actes.length || actes[actes.length - 1].cle !== a) actes.push({ cle: a, de: i, n: 0 });
+    actes[actes.length - 1].n++;
+  });
+  $('progres').innerHTML = actes.map(a => `<span style="--n:${a.n}" title="${ACTES[a.cle]}"><i style="--f:0"></i></span>`).join('');
+
+  function majChrome() {
+    const d = diapos[cur], m = maxPas(d);
+    d.querySelectorAll('[data-pas]').forEach(e => e.classList.toggle('vu', +e.dataset.pas <= rev));
+    $('compteur').textContent = `${cur + 1} / ${N}`;
+    $('acte').textContent = ACTES[d.dataset.acte];
+    [...$('progres').children].forEach((seg, j) => {
+      const a = actes[j], f = Math.max(0, Math.min(1, (cur - a.de + 1) / a.n));
+      seg.firstChild.style.setProperty('--f', f);
+    });
+    $('points-pas').innerHTML = m ? Array.from({ length: m }, (_, j) => `<i class="${j < rev ? 'vu' : ''}"></i>`).join('') : '';
+    $('btn-retour').disabled = cur === 0 && rev === 0;
+    $('btn-suite').textContent = cur === N - 1 && rev >= m ? 'Recommencer' : 'Suite →';
+  }
+
+  function memoriser() {
+    try { localStorage.setItem(CLE, String(cur)); } catch (e) {}
+    try { history.replaceState(null, '', '#d' + (cur + 1)); } catch (e) {}
+  }
+
+  function aller(n, tout, anime = true) {
+    n = Math.max(0, Math.min(N - 1, n));
+    diapos[cur].hidden = true;
+    cur = n;
+    const d = diapos[cur];
+    d.hidden = false;
+    d.scrollTop = 0;
+    rendre(d);
+    rev = tout ? maxPas(d) : 0;
+    majChrome();
+    d.classList.remove('entre');
+    if (anime) { void d.offsetWidth; d.classList.add('entre'); }
+    $('annonce').textContent = `Diapo ${cur + 1} sur ${N} : ${titreDe(d)}`;
+    memoriser();
+  }
+
+  // l'étape qui vient d'apparaître : si elle tombe sous le bas de la diapo, on la fait remonter, sans cacher son haut
+  function montrerPas() {
+    const d = diapos[cur], vue = d.getBoundingClientRect(), marge = 16;
+    let haut = Infinity, bas = -Infinity;
+    d.querySelectorAll(`[data-pas="${rev}"]`).forEach(e => {
+      const r = e.getBoundingClientRect();
+      if (r.height) { haut = Math.min(haut, r.top); bas = Math.max(bas, r.bottom); }
+    });
+    if (bas < 0 || bas <= vue.bottom - marge) return;
+    const dy = Math.max(0, Math.min(bas - vue.bottom + marge, haut - vue.top - marge));
+    if (dy) d.scrollBy({ top: dy, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
+
+  function suite() {
+    const m = maxPas(diapos[cur]);
+    if (rev < m) { rev++; majChrome(); montrerPas(); }
+    else if (cur < N - 1) aller(cur + 1);
+    else aller(0);
+  }
+  function retour() {
+    if (rev > 0) { rev--; majChrome(); }
+    else if (cur > 0) aller(cur - 1, true);
+  }
+
+  $('btn-suite').addEventListener('click', suite);
+  $('btn-retour').addEventListener('click', retour);
+
+  // toucher : à droite = suite, à gauche = retour; glisser aussi
+  const scene = $('scene');
+  let tx = 0, ty = 0, dernierGlisse = 0;
+  scene.addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+  scene.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy)) { dernierGlisse = Date.now(); dx < 0 ? suite() : retour(); }
+  }, { passive: true });
+  scene.addEventListener('click', e => {
+    if (e.target.closest('button, a')) return;
+    if (Date.now() - dernierGlisse < 450) return;
+    const sel = window.getSelection && window.getSelection();
+    if (sel && String(sel).length) return;
+    const r = scene.getBoundingClientRect();
+    (e.clientX - r.left) < r.width * 0.3 ? retour() : suite();
+  });
+
+  // plan
+  const plan = $('plan');
+  function ouvrirPlan() {
+    let h = '', acte = '';
+    diapos.forEach((d, i) => {
+      if (d.dataset.acte !== acte) { acte = d.dataset.acte; h += `<p class="plan-acte">${ACTES[acte]}</p>`; }
+      h += `<button type="button" class="aller" data-i="${i}"${i === cur ? ' aria-current="true"' : ''}><span>${i + 1}</span><span>${titreDe(d)}</span></button>`;
+    });
+    $('plan-liste').innerHTML = h;
+    plan.hidden = false;
+    const courant = plan.querySelector('[aria-current="true"]') || $('plan-fermer');
+    courant.focus();
+  }
+  function fermerPlan() { plan.hidden = true; $('btn-plan').focus(); }
+  $('btn-plan').addEventListener('click', ouvrirPlan);
+  $('plan-fermer').addEventListener('click', fermerPlan);
+  plan.addEventListener('click', e => {
+    const b = e.target.closest('button.aller');
+    if (b) { plan.hidden = true; aller(+b.dataset.i); return; }
+    if (e.target === plan) fermerPlan();
+  });
+
+  document.addEventListener('keydown', e => {
+    if (!plan.hidden) { if (e.key === 'Escape') fermerPlan(); return; }
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.target.closest && e.target.closest('button, a') && (e.key === ' ' || e.key === 'Enter')) return;
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); suite(); }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); retour(); }
+    else if (e.key === 'Home') { e.preventDefault(); aller(0); }
+    else if (e.key === 'End') { e.preventDefault(); aller(N - 1, true); }
+  });
+
+  let minuterie = 0;
+  window.addEventListener('resize', () => {
+    clearTimeout(minuterie);
+    minuterie = setTimeout(() => { rendre(diapos[cur]); majChrome(); }, 150);
+  });
+
+  // reprendre là où on était
+  $('reprendre').addEventListener('click', e => { aller(+e.currentTarget.dataset.i); });
+
+  function demarrer(data) {
+    let n = 0, tout = false;
+    const m = /^#d(\d+)$/.exec(location.hash || '');
+    if (data && Number.isInteger(data.cur)) { n = data.cur; tout = true; }
+    else if (m) n = +m[1] - 1;
+    else {
+      let garde = null;
+      try { garde = localStorage.getItem(CLE); } catch (e) {}
+      const g = parseInt(garde, 10);
+      if (g > 0 && g < N) {
+        const b = $('reprendre');
+        b.dataset.i = g;
+        b.textContent = `Reprendre à la diapo ${g + 1} : ${titreDe(diapos[g])}`;
+        b.hidden = false;
+      }
+    }
+    aller(n, tout, false);
+  }
+
+  const hot = window.claude && window.claude.hot;
+  if (hot && typeof hot.snapshot === 'function') hot.snapshot(() => ({ cur }));
+  if (hot && typeof hot.ready === 'function') hot.ready(demarrer);
+  else demarrer((hot && hot.data) || {});
+})();
+</script>
+
+<!-- notes-survol:debut · Mes notes du Survol (3 nov. 2026) : source unique Guides/_commun/notes-survol.html, posée dans chaque diaporama par outils/notes_survol.py. Le groupe (Convergence) vit dans survol-groupe.js, chargé seulement à la demande. -->
+<style id="notes-survol-css">
+/* une colonne à droite qui prend sa place dès 1200 px (les diapos se redessinent dans les ≥ 860 px qui restent :
+   audit sans problème) ; de 900 à 1199 px, le même panneau passe par-dessus la droite de la diapo (à 900 px, une
+   colonne laissait 560 px et faisait déborder deux diapos) ; au téléphone, une feuille par-dessus le bas.
+   Réduite, elle se rouvre par « ✎ Notes » en haut. */
+:root { --ns-w: 340px; }
+body.ns-dock { padding-right: var(--ns-w); }
+.ns-bouton { min-height: 36px; padding: 0 12px; border-radius: 9px; border: 1px solid var(--trait); background: var(--fond-2); color: var(--encre); font: inherit; font-size: var(--t-s); font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; position: relative; }
+.ns-bouton[aria-expanded="true"] { background: var(--fond); box-shadow: inset 0 0 0 1px var(--encre); }
+.ns-bouton .ns-point { width: 7px; height: 7px; border-radius: 50%; background: var(--encre); }
+.ns-bouton .ns-point[hidden] { display: none; }
+.ns-bouton:focus-visible, .ns-panneau button:focus-visible, .ns-texte:focus-visible { outline: 3px solid var(--encre); outline-offset: 2px; }
+.ns-panneau { position: fixed; top: 0; right: 0; bottom: 0; width: var(--ns-w); z-index: 15; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px;
+  padding: calc(12px + env(safe-area-inset-top, 0px)) max(14px, env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) 14px;
+  background: var(--fond-2); color: var(--encre); border-left: 1px solid var(--trait); font: 400 var(--t-s)/1.45 var(--f-texte); }
+.ns-panneau[hidden] { display: none; }
+body:not(.ns-dock) .ns-panneau { box-shadow: -10px 0 30px rgba(0, 0, 0, .22); }
+.ns-tete { display: flex; align-items: center; gap: 8px; }
+.ns-titre { margin: 0; flex: 1; min-width: 0; font-size: var(--t-s); font-weight: 800; letter-spacing: .02em; }
+.ns-ou { margin: 0; font-size: var(--t-xs); color: var(--doux); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ns-texte { flex: 1; min-height: 120px; width: 100%; box-sizing: border-box; resize: none; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--trait); background: var(--fond); color: var(--encre); font: inherit; font-size: var(--t-s); line-height: 1.5; }
+.ns-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.ns-panneau button { min-height: 38px; padding: 0 12px; border-radius: 9px; border: 1px solid var(--trait); background: var(--fond); color: var(--encre); font: inherit; font-size: var(--t-s); font-weight: 700; cursor: pointer; }
+.ns-panneau .ns-reduire { min-width: 38px; padding: 0 10px; }
+.ns-etat { margin: 0; min-height: 1.3em; font-size: var(--t-xs); color: var(--doux); }
+/* Convergence : le bouton du haut, l'interrupteur « Notes du groupe », et la place des lignes (survol-groupe.js les dessine) */
+.ns-cv svg { width: 22px; height: 11px; flex: none; fill: currentColor; stroke: currentColor; stroke-width: 1.6; }
+.ns-panneau .ns-sw { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; min-height: 30px; padding: 0 2px; border: 0; background: none; font-size: var(--t-xs); }
+.ns-sw i { position: relative; flex: none; width: 32px; height: 18px; border-radius: 9px; background: var(--trait); }
+.ns-sw i::after { content: ''; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--fond-2); box-shadow: 0 0 0 1px var(--doux); }
+.ns-sw[aria-checked="true"] i { background: var(--encre); }
+.ns-sw[aria-checked="true"] i::after { transform: translateX(14px); box-shadow: none; }
+.ns-lignes { flex: 1; min-height: 120px; overflow: auto; display: flex; flex-direction: column; gap: 6px; }
+.ns-garde { margin: 0; flex: 1; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--trait); background: var(--fond); white-space: pre-wrap; overflow-wrap: anywhere; font-size: var(--t-s); line-height: 1.5; }
+/* le sablier seul : son bouton est ici, tout le reste dans survol-groupe.js, chargé au premier clic ou s'il est déjà allumé */
+.ns-sablier[hidden] { display: none; }
+.ns-sablier > svg { width: 12px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ns-sablier > svg.sablier-mini { width: 11px; stroke: none; }
+.ns-sablier .ns-temps { font-variant-numeric: tabular-nums; }
+.ns-sablier .ns-temps:empty { display: none; }
+.ns-sablier[aria-pressed="true"] .ns-mot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 899px) {
+  .ns-panneau { top: auto; left: 0; width: auto; height: min(52vh, 420px); border-left: 0; border-top: 1px solid var(--trait); border-radius: 14px 14px 0 0;
+    box-shadow: 0 -10px 30px rgba(0, 0, 0, .22); padding-left: max(14px, env(safe-area-inset-left, 0px)); }
+}
+/* au téléphone, le bouton Convergence prend sa place : le retour à l'atelier se coupe plutôt que de passer dessous */
+@media (max-width: 480px) {
+  .haut:has(.ns-cv:not([hidden])) .haut-gauche { flex: 1 1 0; }
+  .haut:has(.ns-cv:not([hidden])) .marque { display: none; }
+  .haut:has(.ns-cv:not([hidden])) .vers-banc { flex: 0 1 auto; min-width: 0; display: block; line-height: 34px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+}
+@media (max-width: 899px) {
+  .ns-cv .ns-mot, .ns-sablier .ns-mot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+@media (max-width: 600px) {
+  .ns-bouton { padding: 0 10px; }
+  .ns-bouton .ns-mot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+/* au plus petit téléphone, le décompte seul : le sablier ne pousse pas le retour à l'atelier hors de la barre */
+@media (max-width: 480px) { .ns-sablier[aria-pressed="true"] > svg { display: none; } }
+@media (max-width: 359px) { .haut-droite { gap: 6px; } .ns-bouton { padding: 0 8px; } }
+@media print { .ns-panneau, .ns-bouton { display: none !important; } body.ns-dock { padding-right: 0; } }
+</style>
+<script id="notes-survol">
+(() => {
+  'use strict';
+  const diapos = [...document.querySelectorAll('.diapo')];
+  if (!diapos.length || document.getElementById('ns-panneau')) return;
+  const fichier = (decodeURIComponent(location.pathname.split('/').pop() || '') || 'diapos').replace(/\.html?$/i, '') || 'diapos';
+  const CLE = 'survol-notes:' + fichier, CLE_OUVERT = 'survol-notes-ouvert';
+  const lire = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const ecrire = (k, v) => { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } };
+  const net = s => String(s || '').replace(/\s+/g, ' ').trim();
+  const titreDe = d => net((d.querySelector('h2, h1') || {}).textContent) || '';
+  const titreDiapo = net(document.title).replace(/^Survol\s*·\s*/i, '') || fichier;
+
+  /* une note par diapo, rangée sous le titre de la diapo (elle suit sa diapo si l'ordre change) ;
+     deux titres pareils : le second prend son numéro */
+  const vus = {};
+  const cles = diapos.map((d, i) => { let k = titreDe(d) || 'Diapo ' + (i + 1); if (vus[k]) k += ' (' + (i + 1) + ')'; vus[k] = 1; return k; });
+  let notes = {};
+  try { notes = JSON.parse(lire(CLE) || '{}') || {}; } catch (e) { notes = {}; }
+  const texteDe = i => (notes[cles[i]] && notes[cles[i]].x) || '';
+  const cur = () => Math.max(0, diapos.findIndex(d => !d.hidden));
+
+  /* le bouton, en haut à droite, à côté du plan */
+  const haut = document.querySelector('.haut-droite') || document.querySelector('.haut');
+  const bouton = document.createElement('button');
+  bouton.type = 'button'; bouton.className = 'ns-bouton'; bouton.id = 'ns-bouton';
+  bouton.setAttribute('aria-controls', 'ns-panneau'); bouton.setAttribute('aria-expanded', 'false');
+  bouton.title = 'Mes notes : une note par diapo, gardée sur cet appareil';
+  bouton.innerHTML = '<span aria-hidden="true">✎</span><span class="ns-mot">Notes</span><i class="ns-point" hidden></i>';
+  if (haut) haut.insertBefore(bouton, haut.firstChild); else document.body.appendChild(bouton);
+
+  const p = document.createElement('aside');
+  p.className = 'ns-panneau'; p.id = 'ns-panneau'; p.hidden = true; p.setAttribute('aria-labelledby', 'ns-titre');
+  p.innerHTML =
+    '<div class="ns-tete"><h2 class="ns-titre" id="ns-titre">✎ Mes notes</h2>' +
+    '<button type="button" class="ns-reduire" aria-label="Réduire les notes" title="Réduire (Échap)">—</button></div>' +
+    '<button type="button" class="ns-sw" id="ns-sw" role="switch" aria-checked="false" hidden><i></i><span>Notes du groupe</span></button>' +
+    '<p class="ns-ou" id="ns-ou"></p>' +
+    '<label class="ns-ou" for="ns-texte" hidden>Note de cette diapo</label>' +
+    '<textarea class="ns-texte" id="ns-texte" spellcheck="true" placeholder="Ta note sur cette diapo : ce que tu retiens, une question pour le cours…"></textarea>' +
+    '<div class="ns-lignes" id="ns-lignes" hidden></div>' +
+    '<div class="ns-actions"><button type="button" data-ns="une" title="Enregistre la note de cette diapo en fichier .txt sur ton appareil">Enregistrer</button>' +
+    '<button type="button" data-ns="toutes" title="Enregistre les notes de toutes les diapos en un seul fichier .txt">Tout enregistrer</button>' +
+    '<button type="button" data-ns="copier" title="Ajoute les notes du groupe de cette diapo à ta note à toi" hidden>Copier dans mes notes</button></div>' +
+    '<p class="ns-etat" id="ns-etat" aria-live="polite">Tes notes restent sur cet appareil.</p>';
+  document.body.appendChild(p);
+  const zone = p.querySelector('#ns-texte'), ou = p.querySelector('#ns-ou'), etat = p.querySelector('#ns-etat'), point = bouton.querySelector('.ns-point');
+  const lignes = p.querySelector('#ns-lignes'), sw = p.querySelector('#ns-sw'), titreP = p.querySelector('#ns-titre'), copier = p.querySelector('[data-ns="copier"]');
+
+  let ici = -1, tempo = 0;
+  const dire = t => { etat.textContent = t; };
+
+  /* la source des notes montrées : null, mes notes ; sinon le groupe en direct (vivant, survol-groupe.js) ou la dernière
+     copie gardée ici après une séance. Une source : {lignes(i) → textes, peindre(i), avant() : écrire ce qui attend, focus()} */
+  const CLE_G = 'survol-notes-groupe:' + fichier;
+  let source = null, vivant = null;
+  const texteG = i => source ? source.lignes(i).filter(x => x.trim()).join('\n') : '';
+  const majPoint = () => { point.hidden = !(source ? texteG(ici) : texteDe(ici)).trim(); };
+  function copieGardee() {
+    let c = null;
+    try { c = JSON.parse(lire(CLE_G) || 'null'); } catch (e) {}
+    if (!c || !c.n) return null;
+    return {
+      lignes: i => (c.n[cles[i]] && c.n[cles[i]].l) || [],
+      peindre(i) {
+        lignes.textContent = '';
+        const d = document.createElement('p'); d.className = 'ns-garde';
+        d.textContent = this.lignes(i).join('\n') || 'Aucune note du groupe sur cette diapo.';
+        lignes.appendChild(d);
+      }
+    };
+  }
+  /* hors d'un groupe, l'interrupteur n'apparaît que s'il reste une copie : les notes du groupe survivent à la séance */
+  function majInterrupteur() {
+    const c = !vivant && copieGardee(), dit = sw.querySelector('span');
+    sw.hidden = !vivant && !c;
+    dit.textContent = vivant ? 'Notes du groupe' : 'Copie des notes du groupe';
+    sw.title = vivant ? 'Les notes de tout le groupe sur cette diapo, ligne par ligne' : 'Les notes du groupe de ta dernière séance, gardées sur cet appareil';
+  }
+  function montrerSource(s) {
+    if (tempo) garder();
+    if (source && source.avant) source.avant();
+    source = s;
+    zone.hidden = !!s; lignes.hidden = !s; copier.hidden = !s;
+    sw.setAttribute('aria-checked', String(!!s));
+    titreP.textContent = s ? '✎ Notes du groupe' : '✎ Mes notes';
+    if (s) s.peindre(ici);
+    majPoint();
+    dire(s ? (s === vivant ? 'Tout le groupe voit ces lignes en direct.' : 'Une copie, gardée sur cet appareil.') : 'Tes notes restent sur cet appareil.');
+  }
+  function garder() {
+    clearTimeout(tempo); tempo = 0;
+    if (ici < 0) return;
+    const k = cles[ici], x = zone.value;
+    if (x.trim()) notes[k] = { i: ici + 1, x, m: new Date().toISOString() }; else delete notes[k];
+    dire(ecrire(CLE, JSON.stringify(notes)) ? 'Gardée sur cet appareil.' : 'Impossible de garder la note ici : enregistre-la en fichier.');
+    majPoint();
+  }
+  const surDiapo = [];
+  function suivre() {
+    const n = cur();
+    if (n === ici) return;
+    if (tempo) garder();
+    ici = n;
+    zone.value = texteDe(n);
+    ou.textContent = 'Diapo ' + (n + 1) + ' sur ' + diapos.length + ' · ' + (titreDe(diapos[n]) || '');
+    if (source) source.peindre(n);
+    majPoint();
+    surDiapo.forEach(f => f(n));
+  }
+  zone.addEventListener('input', () => { clearTimeout(tempo); tempo = setTimeout(garder, 400); });
+  zone.addEventListener('blur', () => { if (tempo) garder(); });
+
+  /* enregistrer en .txt : la diapo, ou toutes celles qui ont une note */
+  const dateLisible = () => new Date().toLocaleString('fr-CA', { dateStyle: 'long', timeStyle: 'short' });
+  function telecharger(nom, texte) {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['﻿' + texte.replace(/\r?\n/g, '\r\n')], { type: 'text/plain;charset=utf-8' }));
+    a.download = nom; a.style.display = 'none';
+    document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  }
+  function une() {
+    if (tempo) garder();
+    if (source && source.avant) source.avant();
+    const n = cur(), x = (source ? texteG(n) : zone.value).trim(), nom = (source ? 'notes-groupe-' : 'notes-') + fichier + '-diapo-' + (n + 1) + '.txt';
+    if (!x) { dire(source ? 'Cette diapo n’a pas encore de notes du groupe.' : 'Cette diapo n’a pas encore de note.'); return; }
+    telecharger(nom, 'Survol · ' + titreDiapo + '\n' + (source ? 'Notes du groupe · ' : '') + 'Diapo ' + (n + 1) + ' sur ' + diapos.length + ' · ' + titreDe(diapos[n]) + '\n' + dateLisible() + '\n\n' + x + '\n');
+    dire('Fichier enregistré : ' + nom);
+  }
+  function toutes() {
+    if (tempo) garder();
+    if (source && source.avant) source.avant();
+    const avec = diapos.map((d, i) => ({ i, x: (source ? texteG(i) : texteDe(i)).trim() })).filter(o => o.x), nom = (source ? 'notes-groupe-' : 'notes-') + fichier + '.txt';
+    if (!avec.length) { dire('Aucune note à enregistrer pour l’instant.'); return; }
+    const corps = avec.map(o => '── Diapo ' + (o.i + 1) + ' · ' + titreDe(diapos[o.i]) + '\n\n' + o.x).join('\n\n');
+    telecharger(nom, 'Survol · ' + titreDiapo + '\n' + (source ? 'Notes du groupe, ' : 'Mes notes, ') + avec.length + ' diapo' + (avec.length > 1 ? 's' : '') + ' sur ' + diapos.length + ' · ' + dateLisible() + '\n\n' + corps + '\n');
+    dire('Fichier enregistré : ' + nom + ' (' + avec.length + ' diapo' + (avec.length > 1 ? 's' : '') + ')');
+  }
+  /* « Copier dans mes notes » : les lignes du groupe de cette diapo, ajoutées à ma note */
+  function copierDansMes() {
+    if (source && source.avant) source.avant();
+    const n = cur(), x = texteG(n).trim(), a = texteDe(n).trim();
+    if (!x) { dire('Cette diapo n’a pas encore de notes du groupe.'); return; }
+    if (a.includes(x)) { dire('Ces lignes sont déjà dans tes notes.'); return; }
+    notes[cles[n]] = { i: n + 1, x: a ? a + '\n\n' + x : x, m: new Date().toISOString() };
+    zone.value = notes[cles[n]].x;
+    dire(ecrire(CLE, JSON.stringify(notes)) ? 'Copié dans tes notes de cette diapo.' : 'Impossible de garder la note ici : enregistre-la en fichier.');
+  }
+
+  /* ouvrir, réduire, et la place : en colonne dès 1200 px (les diapos se redessinent), par-dessus en dessous */
+  const large = matchMedia('(min-width: 1200px)');
+  const memo = lire(CLE_OUVERT);
+  let ouvert = memo === '1' ? true : memo === '0' ? false : large.matches;
+  function placer(focus) {
+    p.hidden = !ouvert;
+    bouton.setAttribute('aria-expanded', String(ouvert));
+    const dock = ouvert && large.matches;
+    document.body.classList.toggle('ns-ouvert', ouvert);
+    if (document.body.classList.contains('ns-dock') !== dock) {
+      document.body.classList.toggle('ns-dock', dock);
+      setTimeout(() => window.dispatchEvent(new Event('resize')), 0);      // le diaporama redessine ses figures à la nouvelle largeur
+    }
+    if (ouvert) { suivre(); if (focus) { if (source && source.focus) source.focus(); else zone.focus(); } }
+  }
+  function basculer(v, focus) { if (!v && tempo) garder(); ouvert = v; ecrire(CLE_OUVERT, v ? '1' : '0'); placer(focus); }
+  bouton.addEventListener('click', e => { e.stopPropagation(); basculer(!ouvert, !ouvert); });
+  p.querySelector('.ns-reduire').addEventListener('click', () => { basculer(false); bouton.focus(); });
+  p.querySelector('[data-ns="une"]').addEventListener('click', une);
+  p.querySelector('[data-ns="toutes"]').addEventListener('click', toutes);
+  copier.addEventListener('click', copierDansMes);
+  sw.addEventListener('click', () => {
+    const on = !source;
+    montrerSource(on ? vivant || copieGardee() : null);
+    if (vivant && vivant.memo) vivant.memo(on);
+    if (on && source && source.focus) source.focus();
+  });
+  /* les touches tapées dans les notes ne font pas avancer le diaporama */
+  p.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { e.preventDefault(); basculer(false); bouton.focus(); }
+    e.stopPropagation();
+  });
+  p.addEventListener('click', e => e.stopPropagation());
+  if (large.addEventListener) large.addEventListener('change', () => placer(false));
+  diapos.forEach(d => new MutationObserver(suivre).observe(d, { attributes: true, attributeFilter: ['hidden'] }));
+  window.addEventListener('pagehide', () => { if (tempo) garder(); });
+
+  ici = -1; suivre(); placer(false);
+  majInterrupteur();
+
+  /* Convergence : suivre le Survol à plusieurs. Tout le groupe vit dans survol-groupe.js, copié à la racine du site et chargé
+     seulement ici : seul·e, aucun appel au relais. Dans Claude il n'y a pas de relais, donc pas de bouton ; si le fichier ne se
+     charge pas, le bouton s'efface et les notes continuent. Un lien ?cv=<salle>, ou un rechargement en plein groupe, le charge. */
+  if (window.claude) return;
+  const cv = document.createElement('button');
+  cv.type = 'button'; cv.className = 'ns-bouton ns-cv'; cv.id = 'ns-cv';
+  cv.title = 'Convergence : suivre ce Survol à plusieurs, chacun sur son appareil';
+  cv.setAttribute('aria-label', cv.title);
+  cv.innerHTML = '<svg viewBox="0 0 26 12" aria-hidden="true"><circle cx="4" cy="6" r="3"/><circle cx="22" cy="6" r="3"/><path d="M7.5 6h11"/></svg><span class="ns-mot">Convergence</span>';
+  const sb = document.createElement('button');
+  sb.type = 'button'; sb.className = 'ns-bouton ns-sablier'; sb.id = 'ns-sablier';
+  sb.title = 'Sablier : des pauses entre les diapos';
+  sb.setAttribute('aria-label', sb.title); sb.setAttribute('aria-haspopup', 'dialog');
+  sb.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3v3c0 3 3.5 4.5 5 6-1.5 1.5-5 3-5 6v3M17 3v3c0 3-3.5 4.5-5 6 1.5 1.5 5 3 5 6v3"/></svg><span class="ns-mot">Sablier</span><span class="ns-temps"></span>';
+  if (haut) { haut.insertBefore(sb, bouton); haut.insertBefore(cv, bouton); } else { document.body.appendChild(sb); document.body.appendChild(cv); }
+  const API = {
+    fichier, diapos, cles, titreDe, titreDiapo, lignes, bouton: cv, sablier: sb, lire, ecrire, cur, dire, majPoint, CLE_G,
+    surDiapo: f => surDiapo.push(f),
+    /* le groupe arrive ou repart : o = sa source, ou null */
+    groupe(o) { vivant = o; if (!o && source && source.vivant) montrerSource(null); majInterrupteur(); },
+    montrer: montrerSource, source: () => source
+  };
+  let chargement = null;
+  function chargerGroupe() {
+    if (!chargement) chargement = new Promise((ok, non) => {
+      const sources = (/^https?:$/.test(location.protocol) ? ['survol-groupe.js'] : []).concat('https://zexonis.github.io/Lumiere/survol-groupe.js');
+      const essai = k => {
+        if (k >= sources.length) { chargement = null; non(new Error('groupe')); return; }
+        const s = document.createElement('script');
+        s.src = sources[k];
+        s.onload = () => { if (window.SurvolGroupe) ok(window.SurvolGroupe.brancher(API)); else essai(k + 1); };
+        s.onerror = () => { s.remove(); essai(k + 1); };
+        document.head.appendChild(s);
+      };
+      essai(0);
+    });
+    return chargement;
+  }
+  const rate = () => { cv.hidden = true; sb.hidden = true; };
+  cv.addEventListener('click', () => chargerGroupe().then(g => g.ouvrir(), rate));
+  sb.addEventListener('click', () => chargerGroupe().then(g => g.sablier(), rate));
+  let salle = '', repris = false;
+  try { salle = (new URLSearchParams(location.search).get('cv') || '').toLowerCase(); repris = !!sessionStorage.getItem('survol-cv:' + fichier); } catch (e) {}
+  let allume = false;
+  try { allume = !!(JSON.parse(lire('lumiere-sablier')) || {}).on; } catch (e) {}
+  if (/^[a-z0-9]{6}$/.test(salle) || repris) chargerGroupe().then(g => g.arriver(salle), rate);
+  else if (allume) chargerGroupe().catch(rate);
+})();
+</script>
+<!-- notes-survol:fin -->
+<script>
+(() => {
+  const ICI = '9c2452e700e2';
+  let montre = false;
+  const verifier = () => {
+    if(montre || location.protocol === 'file:') return;
+    fetch('version.json?_=' + Date.now(), {cache:'no-store'}).then(r => r.ok ? r.json() : null).then(v => {
+      if(!v || !v.version || v.version === ICI || montre) return;
+      montre = true;
+      const b = document.createElement('div');
+      b.setAttribute('role', 'status');
+      b.style.cssText = 'position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:400;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 24px);padding:9px 10px 9px 14px;border-radius:12px;background:#0B0F1A;color:#F3F5FB;border:1px solid #9BF25C;font:600 14.5px system-ui,sans-serif;box-shadow:0 12px 32px rgba(0,0,0,.4)';
+      const t = document.createElement('span'); t.textContent = 'Une nouvelle version de Lumière est prête.';
+      const k = document.createElement('button'); k.type = 'button'; k.textContent = 'Recharger';
+      k.style.cssText = 'border:0;border-radius:999px;padding:6px 14px;background:#9BF25C;color:#05070D;font:700 14px system-ui,sans-serif;cursor:pointer';
+      k.addEventListener('click', () => location.reload());
+      b.append(t, k); document.body.appendChild(b);
+    }).catch(() => {});
+  };
+  window.addEventListener('load', verifier);
+  document.addEventListener('visibilitychange', () => { if(!document.hidden) verifier(); });
+})();
+</script>
+</body></html>

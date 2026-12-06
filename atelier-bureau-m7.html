@@ -19924,6 +19924,9 @@ return {demarrer, qr:{charger:chargerQR, svg:svgQR}, etat:() => ({ordinateur:PC.
    ====================================================================== */
 const Nouveautes = (() => {
   const LISTE = [
+    {d:'2026-12-06', p:['anat-m6', 'opt-ua2', 'to-m56'], t:'Nouveau : le Survol de chaque module de l’UA3. Dans les exerciseurs d’Anatomie, d’Optique et de Tests ophtalmiques pour l’UA3, la rangée « Survol en diapos », sous le titre, a un bouton par module. Tout le module en 10 à 20 minutes, une idée par diapo, avec un dessin et des exemples résolus pas à pas. Anatomie : modules 11, 12 et le début du 13 (le diabète et la drépanocytose). Optique : modules 11 et 12. Tests ophtalmiques : modules 10 et 11. Commence par là si tu découvres un module ou si tu y reviens après une pause, puis entraîne-toi dans l’exerciseur.'},
+    {d:'2026-12-06', p:['to-m56'], t:'Survol des gouttes (Tests ophtalmiques, module 8) : dans quelques phrases « À retenir », les mots en couleur (parasympathique, sympathique, le nom des gouttes) sortaient de la phrase en petites lettres grises. Ils sont maintenant à leur place, en couleur.'},
+    {d:'2026-12-06', p:['anat-m6'], t:'Exerciseur d’Anatomie, le tableau « diabète ou drépanocytose » : sa légende disait que trois lignes les séparent. C’est quatre : l’origine, le mécanisme, l’œdème de la macula et l’atteinte de la périphérie. Les six autres lignes sont communes.'},
     {d:'2026-12-05', p:['anat-m6'], t:'Exerciseur d’Anatomie, « Le mystère de l’œil rouge » : deux nouvelles questions. Tu y décides si la petite bosse rouge sur le bord de la paupière et l’œil qui colle au réveil demandent une évaluation rapide. La réponse est non : la feuille dit « Non » quand aucun signe d’urgence n’est décrit. On les fait quand même voir : dans les 24 à 48 heures pour la bosse, chez le pharmacien ou l’optométriste pour l’œil qui colle.'},
     {d:'2026-12-05', p:['anat-m6'], t:'Exerciseur d’Anatomie pour l’UA3 : le cours du 4 décembre y est. Les pupilles et l’œil qui répond mal à la lumière, l’uvéite, la pression de l’œil et le glaucome à angle fermé (une urgence), la cataracte et sa chirurgie, les six muscles de l’œil et le strabisme. Tu compares aussi glaucome et cataracte, comme dans l’activité en classe. Le diabète et la drépanocytose, déjà publiés pour le 11 décembre, y sont aussi ; le nerf optique et la rétine s’ajouteront quand la prof les publiera. Un dessin après chaque réponse, et ta progression est gardée.'},
     {d:'2026-12-05', p:['anat-m6'], t:'Anatomie, module 6 : la prof a corrigé un point. L’orbiculaire, le muscle qui ferme les paupières, n’obéit pas au parasympathique : le nerf facial (VII) le commande par ses fibres motrices, même quand tu clignes sans y penser. Le VII est parasympathique seulement pour les larmes. L’atelier, le Survol et l’exerciseur le disent maintenant, avec deux nouvelles questions dans « Les nerfs de l’œil ».'},
@@ -20382,7 +20385,7 @@ if(document.readyState === 'loading') document.addEventListener('DOMContentLoade
 </script>
 <script>
 (() => {
-  const ICI = '04c543492bf8';
+  const ICI = '9c2452e700e2';
   let montre = false;
   const verifier = () => {
     if(montre || location.protocol === 'file:') return;

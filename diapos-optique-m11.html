@@ -1,0 +1,1687 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Survol · Optique, module 11</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<!--
+  Survol · Optique (SCI 23546), module 11 : les composantes d'une lentille, les types de verres, les matériaux, les
+  verres minces et épais, l'indice n = c / v, la dispersion et le nombre d'Abbe, les aberrations chromatiques axiale et
+  latérale, le choix d'un matériau (cours du 24 nov. 2026). Écrit le 6 déc. 2026.
+  Contenu : uniquement Guides/UA3-Optique/distilled/opt-m11_distilled.md (nombres recalculés par script là-bas, annexe
+  A9) et les cartes Guides/UA3-Optique/analyse/opt-m11_kc.md (les pièges sont des erreurs que les cartes nomment) ;
+  le registre opt-m11_ledger.md a servi à vérifier les citations. Codes des sources (jamais affichés, comme le veut le
+  format) : en commentaire au-dessus de chaque diapo. D = Module_11 Abérration chromatique.pdf ; C = Corrige_Module_11.pdf.
+  Liens déduits, signalés sur leur diapo (.note) : la courbure D / (n − 1) et ses deux valeurs, 8,03 et 5,41 m⁻¹
+  (diapo 8, valeurs de la distillation, marquées dérivées) ; le foyer jaune entre le bleu et le rouge (diapo 14) ; la
+  latérale nulle au centre, et même F, même V, même aberration quel que soit l'indice (diapo 18) ; le cas de l'enfant
+  (diapo 22), un cas d'entraînement de la distillation (sa valeur −0,10 D est dans ses réponses).
+  Écarté exprès (liste « à vérifier » de la distillation) : le nom de la règle de Prentice et « d × F » posé comme
+  effet prismatique (hors cours ; la latérale n'est donnée que par d × F / V) ; la règle d'arrondi attendue à l'examen
+  (la diapo 17 dit seulement ce que font le corrigé et les diapos) ; une valeur sans signe ; « monochromatiques » =
+  « achromatiques » ; le tableau indice / Abbe et les formules fournis ou non ; un calcul dans l'étude de cas ou non ;
+  le « minéral 1,90 (31) » n'apparaît que dans les deux exemples du cours qui l'emploient. Aussi : la formule du verre
+  épais (« ne sera pas à l'évaluation »), Newton, les lunettes de lecture de la D9, les doublets (une note, diapo 19).
+  Moteur, styles, navigation, notes : copiés tels quels de UA2-Tests-Ophtalmiques/diapos-to-m8.html ; .formule vient de
+  UA2-Optique/diapos-m8.html. Dessins à la manière de UA2-Optique/diapos-m8.html (lentilles de profil, rayons, axe) et
+  des dessins de l'exerciseur (build/drill/dessins.js : prisme, Abbe, axiale, latérale, types de verres, modèles,
+  composantes, tableau indice / Abbe), redessinés ici avec les couleurs du diaporama.
+  Règles du format : une idée par diapo; le schéma porte l'idée; exemples résolus, révélés pas à pas; une seule
+  phrase « À retenir »; au plus un piège; aucune citation de source ni point en attente; un seul bouton utile : Suite.
+  Code couleur constant : les trois lumières de la formule d'Abbe, plus l'écart entre elles (le jaune passe à l'ocre en
+  thème clair) :
+  bleu = la lumière bleue, n bleu   jaune = la lumière jaune, n jaune (la couleur de référence de l'indice)
+  rouge = la lumière rouge, n rouge   violet = l'écart entre les couleurs : la dispersion, l'aberration.
+  La lumière blanche et les verres sont neutres.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap">
+<style>
+/* Mise en page : un banc d'optique dans la pénombre. Une diapo = un écran; le schéma à gauche, le texte à droite
+   sur grand écran, empilés sur téléphone; barre de progression par chapitre en haut, Suite en bas. */
+:root {
+  --fond: #0c1727;
+  --fond-2: #13233a;
+  --trait: #2a3f5c;
+  --encre: #e9eff7;
+  --doux: #9aabc2;
+  --bleu: #6ea8ff;
+  --jaune: #f3d04e;
+  --rouge: #ff7b6b;
+  --ecart: #b8a4ff;
+  --voile: rgba(5, 10, 20, .74);
+  --f-titre: "Bricolage Grotesque", "Lexend", system-ui, sans-serif;
+  --f-texte: "Lexend", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-chiffre: "Lexend", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --t-xs: .76rem;
+  --t-s: .92rem;
+  --t-m: clamp(.98rem, .93rem + .28vw, 1.1rem);
+  --t-l: clamp(1.12rem, 1rem + .55vw, 1.42rem);
+  --t-xl: clamp(1.5rem, 1.08rem + 1.9vw, 2.55rem);
+  --t-xxl: clamp(2.1rem, 1.3rem + 3.8vw, 3.9rem);
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --fond: #f2f5f9; --fond-2: #ffffff; --trait: #cdd8e5; --encre: #10203a; --doux: #50617a;
+    --bleu: #1f55c9; --jaune: #8a6100; --rouge: #c0392b; --ecart: #6448c9;
+    --voile: rgba(226, 233, 242, .82); color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --fond: #f2f5f9; --fond-2: #ffffff; --trait: #cdd8e5; --encre: #10203a; --doux: #50617a;
+  --bleu: #1f55c9; --jaune: #8a6100; --rouge: #c0392b; --ecart: #6448c9;
+  --voile: rgba(226, 233, 242, .82); color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; }
+body {
+  margin: 0; overflow: hidden;
+  background: var(--fond); color: var(--encre);
+  font: 400 var(--t-m)/1.45 var(--f-texte);
+  font-variant-numeric: tabular-nums;
+}
+.app {
+  height: 100%; max-width: 1180px; margin: 0 auto;
+  display: flex; flex-direction: column;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible, .diapo:focus-visible { outline: 3px solid var(--encre); outline-offset: 2px; }
+b { font-weight: 700; }
+sub { font-size: .7em; }
+
+/* ---- barre du haut ---- */
+.haut { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 10px 6px; }
+.marque { margin: 0; font-size: var(--t-xs); font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--doux); min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.marque span { color: var(--encre); }
+.haut-droite { display: flex; align-items: center; gap: 10px; flex: none; }
+.haut-gauche { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.vers-banc { flex: none; display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; border-radius: 9px; border: 1px solid var(--trait); background: var(--fond-2); color: var(--encre); font-size: var(--t-s); font-weight: 700; text-decoration: none; }
+.vers-banc:focus-visible, .retiens a:focus-visible { outline: 3px solid var(--encre); outline-offset: 2px; }
+.retiens a { color: inherit; text-underline-offset: 4px; }
+.compteur { font-family: var(--f-chiffre); font-size: var(--t-s); color: var(--doux); font-variant-numeric: tabular-nums; }
+.btn-plan { min-height: 36px; padding: 0 12px; border-radius: 9px; border: 1px solid var(--trait); background: var(--fond-2); font-size: var(--t-s); font-weight: 700; }
+.progres { display: flex; gap: 4px; height: 4px; margin-bottom: 6px; }
+.progres span { flex: var(--n) 1 0; background: var(--trait); border-radius: 2px; position: relative; overflow: hidden; }
+.progres i { position: absolute; inset: 0 auto 0 0; width: calc(var(--f) * 100%); background: var(--encre); transition: width .25s ease; }
+
+/* ---- la scène et les diapos ---- */
+.scene { flex: 1; position: relative; min-height: 0; }
+.diapo { position: absolute; inset: 0; overflow-y: auto; display: flex; flex-direction: column; }
+.cadre { margin-block: auto; padding-block: 8px 18px; display: flex; flex-direction: column; gap: 14px; width: 100%; }
+.diapo.entre .cadre { animation: entre .3s ease both; }
+@keyframes entre { from { opacity: 0; transform: translateY(8px); } }
+.kicker { margin: 0; font-size: var(--t-xs); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--doux); }
+h1, h2, h3 { font-family: var(--f-titre); font-weight: 700; letter-spacing: -.01em; line-height: 1.06; margin: 0; text-wrap: balance; }
+h1 { font-size: var(--t-xxl); font-weight: 800; max-width: 15ch; }
+h2 { font-size: var(--t-xl); max-width: 26ch; }
+.corps { display: grid; gap: 16px 36px; align-items: center; }
+@media (min-width: 880px) { .corps { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); } .corps.plein { grid-template-columns: minmax(0, 1fr); } }
+.visuel { margin: 0; min-width: 0; }
+.visuel svg { display: block; width: 100%; height: auto; max-height: 56vh; }
+.texte { min-width: 0; display: flex; flex-direction: column; gap: 10px; max-width: 62ch; }
+.texte p { margin: 0; }
+.formule { font-family: var(--f-chiffre); font-size: var(--t-l); font-weight: 700; padding: 6px 12px; border: 1px solid var(--trait); border-radius: 8px; background: var(--fond-2); align-self: flex-start; max-width: 100%; overflow-x: auto; }
+.note { color: var(--doux); font-size: var(--t-s); }
+.sous { font-weight: 700; }
+.etapes { margin: 0; padding: 0; list-style: none; counter-reset: e; display: flex; flex-direction: column; gap: 8px; }
+.etapes li { counter-increment: e; display: grid; grid-template-columns: 1.8em minmax(0, 1fr); gap: 8px; align-items: baseline; }
+.etapes li::before { content: counter(e); font-family: var(--f-chiffre); font-weight: 700; font-size: .8em; width: 1.75em; height: 1.75em; display: inline-grid; place-items: center; border-radius: 50%; border: 1.5px solid var(--doux); color: var(--doux); }
+.points { margin: 0; padding-left: 1.15em; display: flex; flex-direction: column; gap: 8px; }
+.trois { margin: 0; padding-left: 1.4em; display: flex; flex-direction: column; gap: 6px; }
+.piege { font-size: var(--t-s); padding: 8px 12px; border: 1.5px dashed var(--trait); border-radius: 8px; }
+.piege b:first-child { font-size: var(--t-xs); text-transform: uppercase; letter-spacing: .08em; margin-right: 8px; color: var(--doux); }
+.retiens { margin: 0; font-weight: 700; font-size: var(--t-l); line-height: 1.3; text-wrap: balance; padding-top: 12px; border-top: 1px solid var(--trait); }
+.retiens > span:first-child { display: block; font-size: var(--t-xs); letter-spacing: .08em; text-transform: uppercase; color: var(--doux); margin-bottom: 4px; }
+.bleu { color: var(--bleu); }
+.jaune { color: var(--jaune); }
+.rouge { color: var(--rouge); }
+.ecart { color: var(--ecart); }
+
+/* pas à pas */
+[data-pas] { transition: opacity .28s ease; }
+[data-pas]:not(.vu) { opacity: 0; visibility: hidden; }
+
+/* ---- couverture ---- */
+.chapeau { margin: 0; font-size: var(--t-l); color: var(--doux); max-width: 38ch; }
+.meta { margin: 0; font-family: var(--f-chiffre); font-size: var(--t-s); color: var(--doux); }
+.code { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; font-size: var(--t-s); }
+.code li { display: flex; align-items: center; gap: 10px; }
+.code li::before { content: ""; width: 14px; height: 14px; border-radius: 4px; background: var(--c); flex: none; }
+.reprendre { align-self: flex-start; min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--trait); background: var(--fond-2); font-weight: 700; }
+.astuce { margin: 0; font-size: var(--t-s); color: var(--doux); }
+
+/* ---- la carte finale ---- */
+.carte-grille { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (min-width: 900px) { .carte-grille { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.fiche { padding: 12px; border: 1px solid var(--trait); border-radius: 12px; background: var(--fond-2); display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.fiche p { margin: 0; }
+.fiche-nom { font-size: var(--t-xs); text-transform: uppercase; letter-spacing: .08em; color: var(--doux); font-weight: 700; }
+.fiche-f { font-family: var(--f-chiffre); font-weight: 700; font-size: clamp(.92rem, .82rem + .5vw, 1.18rem); overflow-wrap: anywhere; }
+.fiche-n { font-size: var(--t-s); color: var(--doux); }
+
+/* ---- barre du bas ---- */
+.bas { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 8px 12px; border-top: 1px solid var(--trait); }
+.bas button { min-height: 48px; padding: 0 18px; border-radius: 12px; border: 1px solid var(--trait); background: var(--fond-2); font-weight: 700; }
+.bas button:disabled { opacity: .4; cursor: default; }
+.bas .suite { background: var(--encre); color: var(--fond); border-color: var(--encre); min-width: 8.5em; }
+.points-pas { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; min-width: 0; }
+.points-pas i { width: 8px; height: 8px; border-radius: 50%; background: var(--trait); }
+.points-pas i.vu { background: var(--encre); }
+
+/* ---- plan ---- */
+.plan { position: fixed; inset: 0; z-index: 20; background: var(--voile); display: flex; justify-content: center; align-items: flex-start;
+  padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+.plan-boite { background: var(--fond-2); border: 1px solid var(--trait); border-radius: 14px; width: 100%; max-width: 560px; max-height: 100%; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 6px; }
+.plan-tete { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 4px; }
+.plan-tete h2 { font-size: var(--t-l); }
+.plan-tete button { min-height: 40px; padding: 0 14px; border-radius: 9px; border: 1px solid var(--trait); background: var(--fond); font-weight: 700; }
+.plan-acte { margin: 10px 0 2px; font-size: var(--t-xs); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--doux); }
+.plan-boite button.aller { display: grid; grid-template-columns: 2em minmax(0, 1fr); gap: 8px; text-align: left; padding: 8px 10px; border-radius: 8px; border: 0; background: transparent; }
+.plan-boite button.aller:hover { background: var(--fond); }
+.plan-boite button.aller[aria-current="true"] { background: var(--fond); box-shadow: inset 0 0 0 1px var(--trait); }
+.plan-boite button.aller span:first-child { font-family: var(--f-chiffre); color: var(--doux); }
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---- schémas (SVG) ---- */
+.c-bleu { --c: var(--bleu); } .c-jaune { --c: var(--jaune); } .c-rouge { --c: var(--rouge); } .c-ecart { --c: var(--ecart); } .c-emm { --c: var(--encre); } .c-doux { --c: var(--doux); }
+svg text { font-family: var(--f-texte); font-size: 17px; fill: var(--encre); }
+svg .petit { font-size: 14px; }
+svg .mini { font-size: 12.5px; }
+svg .t-doux { fill: var(--doux); }
+svg .etiq { font-weight: 700; fill: var(--c, var(--encre)); }
+svg .valeur { font-family: var(--f-chiffre); font-size: 15px; font-weight: 700; fill: var(--c, var(--encre)); }
+svg .lettre { font-family: var(--f-chiffre); font-size: 13px; font-weight: 700; fill: var(--fond); }
+svg .f-bleu { fill: var(--bleu); } svg .f-jaune { fill: var(--jaune); } svg .f-rouge { fill: var(--rouge); } svg .f-ecart { fill: var(--ecart); }
+svg .base { stroke: var(--trait); stroke-width: 2; fill: none; }
+svg .axe { stroke: var(--doux); stroke-width: 1.4; stroke-dasharray: 6 5; fill: none; }
+svg .pointille { stroke: var(--doux); stroke-width: 1.5; stroke-dasharray: 5 5; fill: none; }
+svg .plan-l { stroke: var(--doux); stroke-width: 1.8; stroke-dasharray: 6 4; fill: none; }
+svg .fleche { fill: none; stroke: var(--c); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+svg .trait-c { fill: none; stroke: var(--c, var(--encre)); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+svg .plein-c { fill: var(--c, var(--encre)); }
+svg .pastille { fill: var(--c, var(--encre)); }
+svg .boite { fill: var(--fond-2); stroke: var(--c, var(--trait)); stroke-width: 2; }
+svg .verre { fill: var(--doux); fill-opacity: .16; stroke: var(--doux); stroke-width: 2; stroke-linejoin: round; }
+svg .vitre { fill: var(--doux); fill-opacity: .1; stroke: var(--doux); stroke-opacity: .6; stroke-width: 1.5; }
+svg .zone { fill: var(--c); fill-opacity: .24; stroke: var(--c); stroke-width: 1.5; }
+svg .barre { fill: var(--c); }
+/* la lumière blanche est neutre ; chaque couleur garde la sienne */
+svg .blanc { fill: none; stroke: var(--encre); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+svg .virtuel { stroke-dasharray: 4 5; stroke-width: 1.4; stroke-opacity: .7; }
+svg .lum { fill: none; stroke: var(--c); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+svg .anneau { fill: none; stroke: var(--c); stroke-width: 2.2; }
+svg .couche { fill: none; stroke: var(--encre); stroke-width: 2; stroke-dasharray: 2 3; }
+svg .globe { fill: var(--fond-2); stroke: var(--doux); stroke-width: 2; }
+svg .cornee { fill: none; stroke: var(--encre); stroke-width: 2.6; }
+svg .separe { stroke: var(--trait); stroke-width: 1; }
+
+/* au téléphone : moins d'air, pour qu'une diapo tienne dans un écran */
+@media (max-width: 600px) {
+  .cadre { gap: 10px; padding-block: 4px 12px; }
+  .corps { gap: 12px; }
+  h2 { font-size: clamp(1.3rem, 1rem + 1.6vw, 1.6rem); }
+  .texte { gap: 8px; }
+  .etapes, .points { gap: 6px; }
+  .retiens { padding-top: 8px; font-size: 1.02rem; }
+  .piege { padding: 6px 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-pas], .progres i { transition: none; }
+  .diapo.entre .cadre { animation: none; }
+}
+</style>
+
+<div class="app" lang="fr">
+  <header class="haut">
+    <div class="haut-gauche">
+      <a class="vers-banc" href="drill-optique-ua3.html" title="Retour à l'exerciseur d'Optique UA3">← Exerciseur</a>
+      <p class="marque">Optique M11 · <span id="acte">Le fil</span></p>
+    </div>
+    <div class="haut-droite">
+      <span class="compteur" id="compteur">1 / 23</span>
+      <button type="button" class="btn-plan" id="btn-plan" aria-haspopup="dialog">Plan</button>
+    </div>
+  </header>
+  <div class="progres" id="progres" aria-hidden="true"></div>
+
+  <main class="scene" id="scene" aria-roledescription="diaporama">
+
+    <!-- 1 · couverture · D1, D32-D33, D48 (le bleu fait son foyer le plus près du verre) -->
+    <section class="diapo" id="d1" data-acte="fil" tabindex="-1">
+      <div class="cadre">
+        <p class="kicker">Optique · SCI 23546 · module 11</p>
+        <div class="corps">
+          <div class="texte">
+            <h1>Le verre et ses couleurs</h1>
+            <p class="chapeau">L’indice, le nombre d’Abbe, les aberrations chromatiques et le choix d’un matériau&nbsp;: tout le module en 17&nbsp;minutes, une idée par diapo. Ensuite, l’exerciseur sert à t’entraîner.</p>
+            <p class="meta">23 diapos · ≈&nbsp;17&nbsp;min</p>
+            <ul class="code" aria-label="Code couleur">
+              <li class="c-bleu">bleu&nbsp;: la lumière bleue, et son indice, n bleu</li>
+              <li class="c-jaune">jaune&nbsp;: la lumière jaune, et son indice, n jaune</li>
+              <li class="c-rouge">rouge&nbsp;: la lumière rouge, et son indice, n rouge</li>
+              <li class="c-ecart">violet&nbsp;: l’écart entre les couleurs, la dispersion et l’aberration</li>
+            </ul>
+            <button type="button" class="reprendre" id="reprendre" hidden></button>
+            <p class="astuce">Touche la droite de l’écran, ou appuie sur →, pour avancer.</p>
+          </div>
+          <figure class="visuel" data-fig="couverture" aria-label="Une lentille convergente : la lumière blanche entre ; le bleu fait son foyer le plus près du verre, puis le jaune, puis le rouge"></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 · le fil · D62 (la question, le compromis), D37, D29, D39, D49, D53 ; examen : planificateur opt-m14 -->
+    <section class="diapo" id="d2" data-acte="fil" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">Le fil</p>
+        <h2>Un indice élevé amincit le verre, mais tout verre sépare les couleurs</h2>
+        <div class="corps">
+          <figure class="visuel" data-fig="fil" aria-label="Quatre étapes. L’indice, n = c / v : plus il est grand, plus le verre peut être mince. Chaque couleur a son indice : le nombre d’Abbe chiffre la dispersion. Deux aberrations chromatiques : l’axiale en D, la latérale en Δ. Le choix d’un matériau : un compromis"></figure>
+          <div class="texte">
+            <p>La question du module&nbsp;: comment choisir un indice&nbsp;?</p>
+            <ol class="etapes">
+              <li><span>L’indice dit combien la lumière ralentit dans le verre&nbsp;; plus il est grand, plus le verre peut être mince.</span></li>
+              <li data-pas="1"><span>Mais chaque couleur a son indice&nbsp;: le verre sépare les couleurs. Le nombre d’Abbe chiffre cette dispersion.</span></li>
+              <li data-pas="2"><span>Deux formules en tirent l’aberration d’un verre&nbsp;: <b class="ecart">l’axiale en D, la latérale en Δ</b>.</span></li>
+              <li data-pas="3"><span>Le choix pèse tout ensemble&nbsp;: l’épaisseur, l’Abbe, les impacts, la monture, le patient.</span></li>
+            </ol>
+            <p class="note" data-pas="3">L’évaluation du mardi 15&nbsp;décembre&nbsp;: une étude de cas sur le choix des lentilles, avec la calculatrice scientifique.</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span>L’indice fait l’épaisseur, l’Abbe fait les couleurs&nbsp;: choisir, c’est peser les deux.</p>
+      </div>
+    </section>
+
+    <!-- 3 · les composantes · D4, D5 ; piège : carte O11.1 (le positionnement compté parmi les composantes) -->
+    <section class="diapo" id="d3" data-acte="verres" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">Les verres</p>
+        <h2>Une lentille, c’est cinq composantes, et sa position compte aussi</h2>
+        <div class="corps">
+          <figure class="visuel" data-fig="composantes" aria-label="Une lentille en coupe et cinq numéros : 1 le matériel, 2 les courbures, 3 l’épaisseur, 4 un traitement de surface, 5 une teinte. À droite, la lentille inclinée devant l’œil : l’angle pantoscopique et la distance verre-œil"></figure>
+          <div class="texte">
+            <ol class="etapes">
+              <li><span>Le matériel&nbsp;: son type et son indice de réfraction.</span></li>
+              <li><span>Ses courbures et leurs designs, les types de corrections.</span></li>
+              <li><span>Son épaisseur.</span></li>
+              <li><span>Les traitements de surface.</span></li>
+              <li><span>Sa couleur ou ses filtres.</span></li>
+            </ol>
+            <p data-pas="1">Le positionnement «&nbsp;peut aussi affecter l’optique&nbsp;»&nbsp;: la distance verre-œil, l’angle pantoscopique, le galbe.</p>
+            <p class="piege" data-pas="1"><b>Piège</b>Le positionnement n’est pas une sixième composante&nbsp;: c’est la façon dont le verre est placé devant l’œil.</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span>Matériel, courbures, épaisseur, traitements, couleur&nbsp;; puis la position devant l’œil.</p>
+      </div>
+    </section>
+
+    <!-- 4 · les types de verres · D7, D8 ; piège : carte O11.2 (bifocal = toujours loin + près) -->
+    <section class="diapo" id="d4" data-acte="verres" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">Les verres</p>
+        <h2>Quatre types de verres&nbsp;: une, deux ou trois zones, ou une puissance qui varie</h2>
+        <div class="corps">
+          <figure class="visuel" data-fig="types" aria-label="Quatre verres vus de face. Vision simple : une seule zone. Bifocal : loin en haut, un segment pour près. Trifocal : loin, un segment intermédiaire, un segment près. Progressif : la puissance change de haut en bas sans ligne"></figure>
+          <div class="texte">
+            <ul class="points">
+              <li><b>Vision simple</b>&nbsp;: «&nbsp;Une seule puissance&nbsp;», pour une distance&nbsp;: loin, intermédiaire ou près.</li>
+              <li data-pas="1"><b>Bifocal</b>&nbsp;: «&nbsp;Deux zones de puissances distinctes&nbsp;».</li>
+              <li data-pas="2"><b>Trifocal</b>&nbsp;: trois zones, «&nbsp;Habituellement loin, intermédiaire et près.&nbsp;»</li>
+              <li data-pas="3"><b>Progressif</b>&nbsp;: une «&nbsp;Puissance qui varie progressivement&nbsp;», «&nbsp;sans segment visible&nbsp;».</li>
+            </ul>
+            <p class="piege" data-pas="3"><b>Piège</b>Un bifocal n’est pas toujours loin + près&nbsp;: il peut aussi être loin + intermédiaire, ou intermédiaire + près.</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span>Une zone, deux, trois, ou une puissance qui change sans ligne&nbsp;: simple vision, bifocal, trifocal, progressif.</p>
+      </div>
+    </section>
+
+    <!-- 5 · minéral ou organique · D13-D15 ; piège : carte O11.3 (l'organique cru inrayable) -->
+    <section class="diapo" id="d5" data-acte="verres" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">Les verres</p>
+        <h2>Minéral ou organique&nbsp;: dur et peu dispersif, ou léger et résistant à la cassure</h2>
+        <div class="corps">
+          <figure class="visuel" data-fig="materiaux" aria-label="Une règle des indices, de 1,5 à 1,9. Le minéral, la vitre, va de 1,523 à 1,90 : dur, peu dispersif, résiste à la chaleur. L’organique, le plastique, va de 1,498 à 1,74 : léger, résiste à la cassure, à durcir"></figure>
+          <div class="texte">
+            <ul class="points">
+              <li>Le <b>minéral</b> (vitre)&nbsp;: «&nbsp;Grande dureté de surface&nbsp;», «&nbsp;Faible dispersion, même en présence d’un indice de réfraction élevé&nbsp;», «&nbsp;Haute résistance à la chaleur&nbsp;».</li>
+              <li data-pas="1">L’<b>organique</b> (plastique)&nbsp;: «&nbsp;Faible densité&nbsp;», «&nbsp;Haute résistance à la cassure&nbsp;», «&nbsp;Lunettes appropriées au sport et aux enfants&nbsp;».</li>
+              <li data-pas="2">Les deux montent haut en indice&nbsp;: jusqu’à 1,9 pour le minéral, 1,74 pour l’organique.</li>
+            </ul>
+            <p class="piege" data-pas="2"><b>Piège</b>L’organique a une «&nbsp;Moindre dureté de surface&nbsp;»&nbsp;: «&nbsp;Un traitement durcissant s’impose&nbsp;».</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span>Le minéral est dur et peu dispersif&nbsp;; l’organique est léger et résiste à la cassure, mais il faut le durcir.</p>
+      </div>
+    </section>
+
+    <!-- 6 · verre mince, verre épais · D17-D20 ; à retenir : la phrase de la D19 -->
+    <section class="diapo" id="d6" data-acte="indice" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">Le modèle et l’indice</p>
+        <h2>Verre mince, verre épais&nbsp;: deux modèles de calcul</h2>
+        <div class="corps">
+          <figure class="visuel" data-fig="modeles" aria-label="À gauche, un verre mince : ses deux surfaces réduites à un seul plan, les rayons y dévient d’un coup. À droite, un verre épais : deux plans, H et H′, et l’épaisseur compte"></figure>
+          <div class="texte">
+            <ul class="points">
+              <li><b>Verre mince</b>&nbsp;: «&nbsp;la lumière est réfractée aux deux surfaces, mais on peut représenter leurs effets dans un même plan.&nbsp;» C’est le modèle de la formule du lunetier.</li>
+              <li data-pas="1"><b>Verre épais</b>&nbsp;: quand l’épaisseur «&nbsp;ne peut plus être négligée&nbsp;», la puissance dépend aussi de «&nbsp;la distance entre les deux surfaces&nbsp;».</li>
+              <li data-pas="2">La formule du verre épais «&nbsp;ne sera pas à l’évaluation&nbsp;».</li>
+            </ul>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span>«&nbsp;“Verre mince” et “verre épais” désignent ici des modèles de calcul, et non seulement l’apparence du verre.&nbsp;»</p>
+      </div>
+    </section>
+
+    <!-- 7 · n = c / v · D35, D36 (150 000 km/s → 2,00) ; piège : carte O11.7 (v / c, n < 1) -->
+    <section class="diapo" id="d7" data-acte="indice" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">Le modèle et l’indice · un exemple</p>
+        <h2>L’indice dit combien la lumière ralentit dans le matériau</h2>
+        <div class="corps">
+          <figure class="visuel" data-fig="indice" aria-label="Dans le vide, la lumière va à 300 000 km/s ; dans le verre, à 150 000 km/s, deux fois moins vite. n = 300 000 / 150 000 = 2,00"></figure>
+          <div class="texte">
+            <p class="formule">n = c / v</p>
+            <ol class="etapes">
+              <li><span>c = 300&nbsp;000&nbsp;km/s dans le vide&nbsp;; v = 150&nbsp;000&nbsp;km/s dans le matériau.</span></li>
+              <li data-pas="1"><span>n = 300&nbsp;000 / 150&nbsp;000.</span></li>
+              <li data-pas="2"><span>n = 2,00, sans unité&nbsp;: la lumière s’y propage «&nbsp;à environ la moitié de sa vitesse dans le vide&nbsp;».</span></li>
+            </ol>
+            <p class="piege" data-pas="2"><b>Piège</b>Un n plus petit que 1 veut dire que c et v sont inversés&nbsp;: c va en haut.</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span>Plus n est grand, plus la lumière est lente dans le matériau.</p>
+      </div>
+    </section>
+
+    <!-- 8 · plus plat, plus mince · D37 ; courbure D/(n − 1) : distillation, lien dérivé (8,03 et 5,41 m⁻¹) ; piège : carte O11.8 -->
+    <section class="diapo" id="d8" data-acte="indice" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">Le modèle et l’indice</p>
+        <h2>À puissance égale, un indice plus élevé donne un verre plus plat et plus mince</h2>
+        <div class="corps">
+          <figure class="visuel" data-fig="plusmince" aria-label="Deux verres de −4,00 D. En 1,498, des courbes plus prononcées et des bords plus épais ; en 1,74, des courbes plus plates et un verre plus mince"></figure>
+          <div class="texte">
+            <p>«&nbsp;Pour une même puissance, un indice de réfraction plus élevé permet généralement d’obtenir des courbures moins prononcées et donc une lentille plus mince&nbsp;».</p>
+            <ol class="etapes">
+              <li data-pas="1"><span>Un indice plus élevé dévie davantage à chaque surface&nbsp;: il faut moins de courbure pour la même puissance.</span></li>
+              <li data-pas="2"><span>La courbure nécessaire vaut D / (n − 1)&nbsp;: pour −4,00&nbsp;D, 8,03&nbsp;m⁻¹ en 1,498, mais 5,41&nbsp;m⁻¹ en 1,74.</span></li>
+            </ol>
+            <p class="note" data-pas="2">Déduit de la formule du lunetier, D = ± (n − 1)/r₁ ± (n − 1)/r₂&nbsp;; le cours le dit en mots.</p>
+            <p class="piege" data-pas="2"><b>Piège</b>Un indice plus élevé ne change pas la puissance&nbsp;: il change les courbures.</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span>Même puissance, indice plus élevé&nbsp;: des courbes plus plates, un verre plus mince.</p>
+      </div>
+    </section>
+
+    <!-- 9 · la dispersion · D28, D29, D38 (figure D28 : rouge, jaune, bleu) ; piège : carte O11.9 (l'indice, un seul nombre) -->
+    <section class="diapo" id="d9" data-acte="abbe" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">Les couleurs et l’Abbe</p>
+        <h2>Chaque couleur a sa vitesse dans le verre, donc son indice&nbsp;: le bleu dévie le plus</h2>
+        <div class="corps">
+          <figure class="visuel" data-fig="prisme" aria-label="La lumière blanche entre dans un prisme et ressort séparée : le rouge dévie le moins, puis le jaune ; le bleu dévie le plus"></figure>
+          <div class="texte">
+            <ol class="etapes">
+              <li><span>Dans un verre, «&nbsp;les différentes couleurs du spectre lumineux vont avoir des vitesses différentes&nbsp;».</span></li>
+              <li data-pas="1"><span>Chaque couleur a donc son indice, et n <b class="bleu">bleu</b> &gt; n <b class="rouge">rouge</b>&nbsp;: «&nbsp;La couleur bleue sera plus réfractée que le rouge&nbsp;».</span></li>
+              <li data-pas="2"><span>«&nbsp;L’indice varie légèrement selon la couleur&nbsp;: c’est la dispersion.&nbsp;»</span></li>
+            </ol>
+            <p class="piege" data-pas="2"><b>Piège</b>L’indice d’un verre n’est pas un seul nombre&nbsp;: celui qu’on annonce est mesuré à une couleur de référence, «&nbsp;souvent dans le jaune ou le vert&nbsp;».</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span>Le <b class="bleu">bleu</b> a l’indice le plus grand&nbsp;: c’est lui qui dévie le plus.</p>
+      </div>
+    </section>
+
+    <!-- 10 · toute lentille disperse · D31 (figures : base contre base, sommet contre sommet), D29, D21, D23 ; piège : carte O11.9 -->
+    <section class="diapo" id="d10" data-acte="abbe" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">Les couleurs et l’Abbe</p>
+        <h2>Une lentille est une série de prismes&nbsp;: toute lentille disperse</h2>
+        <div class="corps">
+          <figure class="visuel" data-fig="prismes" aria-label="Une lentille convergente dessinée comme deux prismes base contre base : les couleurs se croisent sur l’axe, le bleu le plus près du verre. Une divergente, deux prismes sommet contre sommet : les couleurs s’écartent, le bleu le plus"></figure>
+          <div class="texte">
+            <ol class="etapes">
+              <li><span>Une convergente, ce sont des prismes base contre base&nbsp;; une divergente, sommet contre sommet.</span></li>
+              <li data-pas="1"><span>Chaque prisme disperse&nbsp;: «&nbsp;Un certain montant de dispersion de lumière est produit par toutes les lentilles&nbsp;».</span></li>
+              <li data-pas="2"><span>«&nbsp;La dispersion de lumière d’une lentille ophtalmique s’appelle les aberrations chromatiques&nbsp;». Les autres aberrations, dues à «&nbsp;la géométrie, taille ou positionnement&nbsp;», viennent au module suivant.</span></li>
+            </ol>
+            <p class="piege" data-pas="2"><b>Piège</b>La dispersion n’est pas réservée au prisme&nbsp;: chaque verre de lunettes en produit.</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span>Toute lentille disperse la lumière&nbsp;: ce sont les aberrations chromatiques.</p>
+      </div>
+    </section>
+
+    <!-- 11 · le nombre d'Abbe · D39, D40 (1,5230 ; 1,5293 ; 1,5204 → 58,76, « soit environ 59 »), D41 (2 décimales) ; piège : carte O11.10 (le « − 1 » oublié) -->
+    <section class="diapo" id="d11" data-acte="abbe" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">Les couleurs et l’Abbe · un exemple</p>
+        <h2>Le nombre d’Abbe chiffre la dispersion d’un matériau</h2>
+        <div class="corps">
+          <figure class="visuel" data-fig="abbe" aria-label="Une règle des indices : n rouge 1,5204, n jaune 1,5230, n bleu 1,5293, et plus bas, 1. De 1 à n jaune : 0,5230. Du rouge au bleu : 0,0089. V = 0,5230 / 0,0089 ≈ 58,76"></figure>
+          <div class="texte">
+            <p class="formule">V = (n <span class="jaune">jaune</span> − 1) / (n <span class="bleu">bleu</span> − n <span class="rouge">rouge</span>)</p>
+            <ol class="etapes">
+              <li><span>n <b class="jaune">jaune</b> = 1,5230&nbsp;; n <b class="bleu">bleu</b> = 1,5293&nbsp;; n <b class="rouge">rouge</b> = 1,5204.</span></li>
+              <li data-pas="1"><span>En haut&nbsp;: 1,5230 − 1 = <b class="jaune">0,5230</b>.</span></li>
+              <li data-pas="2"><span>En bas&nbsp;: 1,5293 − 1,5204 = <b class="ecart">0,0089</b>, l’écart entre le bleu et le rouge.</span></li>
+              <li data-pas="3"><span>V = 0,5230 / 0,0089 ≈ 58,76, «&nbsp;soit environ 59&nbsp;».</span></li>
+            </ol>
+            <p class="piege" data-pas="3"><b>Piège</b>Le «&nbsp;− 1&nbsp;» ne touche que n jaune. Sans lui, V sort beaucoup trop grand.</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span>En haut n jaune − 1, en bas l’écart entre le bleu et le rouge&nbsp;; arrondi à 2&nbsp;décimales.</p>
+      </div>
+    </section>
+
+    <!-- 12 · lire un Abbe · D39, D44 ; C2 (29,03), C3 (27,03) ; D40 (pas de garantie) ; piège : carte O11.11 (le sens inversé) -->
+    <section class="diapo" id="d12" data-acte="abbe" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">Les couleurs et l’Abbe · deux exemples</p>
+        <h2>Plus le nombre d’Abbe est bas, plus les couleurs s’écartent</h2>
+        <div class="corps">
+          <figure class="visuel" data-fig="lire-abbe" aria-label="Trois matériaux. L’écart entre le bleu et le rouge vaut 0,0089, puis 0,0248, puis 0,0333 ; leur nombre d’Abbe, 58,76, puis 29,03, puis 27,03"></figure>
+          <div class="texte">
+            <p>«&nbsp;Plus il est élevé, moins la dispersion est importante.&nbsp;»</p>
+            <ol class="etapes">
+              <li data-pas="1"><span>Exercice 1a&nbsp;: 1,7200&nbsp;; 1,7378&nbsp;; 1,7130. V = 0,7200 / 0,0248 = 29,03&nbsp;: plus de dispersion qu’un Abbe d’environ 59.</span></li>
+              <li data-pas="2"><span>Exercice 1b&nbsp;: 1,9000&nbsp;; 1,9193&nbsp;; 1,8860. V = 0,9000 / 0,0333 = 27,03. Comme 27,03 &lt; 29,03, encore plus de dispersion.</span></li>
+            </ol>
+            <p class="note" data-pas="2">Un Abbe élevé ne garantit pas «&nbsp;à lui seul une meilleure qualité optique globale&nbsp;».</p>
+            <p class="piege" data-pas="2"><b>Piège</b>Un Abbe élevé, c’est <b>peu</b> de dispersion, pas beaucoup.</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span>Petit Abbe, beaucoup de dispersion&nbsp;; grand Abbe, peu.</p>
+      </div>
+    </section>
+
+    <!-- 13 · le tableau indice / Abbe · D42 (tableau), D43 (tendance), D34 (« pas systématiquement ») ; piège : carte O11.5 (1.802 → 35) -->
+    <section class="diapo" id="d13" data-acte="abbe" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">Les couleurs et l’Abbe</p>
+        <h2>Un indice plus élevé n’a pas toujours un Abbe plus bas</h2>
+        <div class="corps">
+          <figure class="visuel" data-fig="tableau" aria-label="Les verres du cours, par indice croissant, et leur nombre d’Abbe : 1,498 plastique régulier 58 ; 1,523 vitre minérale 58 ; 1,53 Trivex 45 ; 1,59 polycarbonate 30 ; 1,60 plastique mince 42 ; 1,67 plastique mince 32 ; 1,74 plastique très mince 32 ; 1,802 vitre minérale mince 35"></figure>
+          <div class="texte">
+            <ul class="points">
+              <li>La tendance descend&nbsp;: d’environ 58 vers 1,5 à environ 32 vers 1,7.</li>
+              <li data-pas="1">Mais le 1,67 et le 1,74 ont le même Abbe, 32&nbsp;; et la vitre minérale mince, 1,802, a 35.</li>
+              <li data-pas="2">Le polycarbonate, à 1,59, a le plus bas du tableau&nbsp;: 30.</li>
+            </ul>
+            <p class="piege" data-pas="2"><b>Piège</b>La vitre minérale mince n’a pas l’Abbe de la vitre minérale ordinaire&nbsp;: 35, pas 58.</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span>«&nbsp;Un indice plus élevé n’entraîne pas systématiquement un Abbe plus faible.&nbsp;»</p>
+      </div>
+    </section>
+
+    <!-- 14 · axiale et latérale · D44, D45, D55, C5 ; le jaune entre les deux : déduit des indices ; piège : carte O11.13 (unités croisées) -->
+    <section class="diapo" id="d14" data-acte="aberrations" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">Deux aberrations</p>
+        <h2>L’axiale se joue sur l’axe, en D&nbsp;; la latérale, hors du centre, en Δ</h2>
+        <div class="corps">
+          <figure class="visuel" data-fig="deux" aria-label="À gauche, l’axiale : sur l’axe, le bleu fait son foyer le plus près du verre, puis le jaune, puis le rouge ; l’écart se mesure en D. À droite, la latérale : un rayon à la distance d du centre optique se sépare en rouge et en bleu ; l’écart se mesure en Δ"></figure>
+          <div class="texte">
+            <ul class="points">
+              <li><b>Axiale</b> (longitudinale)&nbsp;: les couleurs «&nbsp;ne convergent pas exactement au même foyer&nbsp;». Une différence de puissance, <b class="ecart">en D</b>.</li>
+              <li data-pas="1"><b>Latérale</b> (transversale)&nbsp;: hors du centre optique, les couleurs n’ont pas exactement «&nbsp;la même déviation prismatique&nbsp;». <b class="ecart">En Δ</b>.</li>
+              <li data-pas="2">«&nbsp;Les deux phénomènes peuvent coexister et nuire à la qualité de l’image.&nbsp;»</li>
+            </ul>
+            <p class="note">Le jaune, dont l’indice est entre les deux, fait son foyer entre le bleu et le rouge&nbsp;: déduit des indices.</p>
+            <p class="piege" data-pas="2"><b>Piège</b>Ne croise pas les unités&nbsp;: l’axiale en dioptries (D), la latérale en dioptries prismatiques (Δ).</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span>Sur l’axe, une différence de puissance en D&nbsp;; hors du centre, une différence prismatique en Δ.</p>
+      </div>
+    </section>
+
+    <!-- 15 · l'axiale, un exemple · D49, D50, D51 (−10 / 58 ≈ −0,17 D ; −10 / 31 ≈ −0,32 D) ; piège : carte O11.14 (V / F) -->
+    <section class="diapo" id="d15" data-acte="aberrations" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">Deux aberrations · un exemple</p>
+        <h2>L’aberration axiale&nbsp;: la puissance divisée par l’Abbe, en dioptries</h2>
+        <div class="corps">
+          <figure class="visuel" data-fig="axiale" aria-label="Le même verre −10,00 D, deux matériaux. En plastique régulier, Abbe 58, les foyers du bleu et du rouge sont proches : −0,17 D. En minéral 1,90, Abbe 31, ils s’écartent presque deux fois plus : −0,32 D"></figure>
+          <div class="texte">
+            <p class="formule">A axiale ≈ F / V</p>
+            <ol class="etapes">
+              <li><span>Un verre −10,00&nbsp;D, en plastique régulier (Abbe 58) ou en minéral 1,90 (Abbe 31).</span></li>
+              <li data-pas="1"><span>Plastique régulier&nbsp;: −10 / 58 ≈ <b class="ecart">−0,17&nbsp;D</b>.</span></li>
+              <li data-pas="2"><span>Minéral 1,90&nbsp;: −10 / 31 ≈ <b class="ecart">−0,32&nbsp;D</b>.</span></li>
+              <li data-pas="3"><span>Le signe du verre reste&nbsp;; avec un Abbe presque deux fois plus bas, l’écart est presque deux fois plus grand.</span></li>
+            </ol>
+            <p class="piege" data-pas="3"><b>Piège</b>F / V, pas V / F&nbsp;: la puissance en haut, l’Abbe en bas.</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span>A axiale ≈ F / V, en D, avec le signe du verre.</p>
+      </div>
+    </section>
+
+    <!-- 16 · la latérale, un exemple · D53, D54 (5 mm = 0,5 cm ; −0,086 Δ ; −0,161 Δ) ; piège : carte O11.15 (d en mm) -->
+    <section class="diapo" id="d16" data-acte="aberrations" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">Deux aberrations · un exemple</p>
+        <h2>L’aberration latérale&nbsp;: la distance au centre fois la puissance, divisée par l’Abbe, en Δ</h2>
+        <div class="corps">
+          <figure class="visuel" data-fig="laterale" aria-label="Le même verre −10,00 D ; un rayon à 0,5 cm du centre optique se sépare en rouge et en bleu. En plastique régulier, Abbe 58 : −0,086 Δ. En minéral haut indice, Abbe 31 : −0,161 Δ"></figure>
+          <div class="texte">
+            <p class="formule">A latérale ≈ d × F / V&nbsp;&nbsp;(d en cm)</p>
+            <ol class="etapes">
+              <li><span>Le verre −10,00&nbsp;D, à 5&nbsp;mm du centre optique.</span></li>
+              <li data-pas="1"><span>D’abord les centimètres&nbsp;: 5&nbsp;mm = 0,5&nbsp;cm.</span></li>
+              <li data-pas="2"><span>Plastique régulier (58)&nbsp;: 0,5 × (−10) / 58 ≈ <b class="ecart">−0,086&nbsp;Δ</b>.</span></li>
+              <li data-pas="3"><span>Minéral haut indice (31)&nbsp;: 0,5 × (−10) / 31 ≈ <b class="ecart">−0,161&nbsp;Δ</b>.</span></li>
+            </ol>
+            <p class="piege" data-pas="3"><b>Piège</b>Laisser d en millimètres donne dix fois trop&nbsp;: convertis d’abord.</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span>A latérale ≈ d × F / V&nbsp;: d en cm, le résultat en Δ.</p>
+      </div>
+    </section>
+
+    <!-- 17 · un cas complet · D60, C6 (+5,75 D, Abbe 32, 15 mm : +0,1797 = +0,180 D ; +0,2695 ≈ +0,270 Δ) ; à retenir : la phrase de C5 ; note : arrondis du corrigé (3 décimales) et des diapos (2, D51) -->
+    <section class="diapo" id="d17" data-acte="aberrations" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">Deux aberrations · un cas</p>
+        <h2>Un verre +5,75&nbsp;D en 1,74, à 15&nbsp;mm du centre&nbsp;: les deux aberrations</h2>
+        <div class="corps">
+          <figure class="visuel" data-fig="cas-c6" aria-label="Le verre +5,75 D en 1,74, Abbe 32. Axiale : +0,180 D. Latérale à 1,5 cm du centre optique : +0,270 Δ"></figure>
+          <div class="texte">
+            <ol class="etapes">
+              <li><span>Verre +5,75&nbsp;D, Abbe 32, d = 15&nbsp;mm.</span></li>
+              <li data-pas="1"><span>15&nbsp;mm = 1,5&nbsp;cm.</span></li>
+              <li data-pas="2"><span>Axiale&nbsp;: +5,75 / 32 = +0,1797 = <b class="ecart">+0,180&nbsp;D</b>.</span></li>
+              <li data-pas="3"><span>Latérale&nbsp;: 1,5 × (+5,75) / 32 = +0,2695 ≈ <b class="ecart">+0,270&nbsp;Δ</b>.</span></li>
+            </ol>
+            <p class="note" data-pas="3">Le corrigé garde le signe du verre et 3&nbsp;décimales&nbsp;; les diapos du cours arrondissent l’axiale à 2 (−0,17&nbsp;D).</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span>«&nbsp;Axiale&nbsp;: différence de puissance (D) • Latérale&nbsp;: différence prismatique (Δ)&nbsp;»</p>
+      </div>
+    </section>
+
+    <!-- 18 · ce qui fait varier l'aberration · D34, D44 ; C5, C6, D51, D54 ; d = 0 et « quel que soit l'indice » : déduits (distillation) ; piège : carte O11.16 -->
+    <section class="diapo" id="d18" data-acte="aberrations" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">Deux aberrations</p>
+        <h2>Plus de puissance, moins d’Abbe, plus loin du centre&nbsp;: plus d’aberration</h2>
+        <div class="corps">
+          <figure class="visuel" data-fig="facteurs" aria-label="Trois paires de barres. Puissance, à Abbe 32 : −0,50 D donne −0,016 D, +5,75 D donne +0,180 D. Abbe, pour un verre −10,00 D : 58 donne −0,17 D, 31 donne −0,32 D. Distance au centre, −10,00 D en Abbe 58 : au centre, 0 Δ ; à 0,5 cm, −0,086 Δ"></figure>
+          <div class="texte">
+            <ul class="points">
+              <li><b>La puissance</b> (même Abbe, 32)&nbsp;: «&nbsp;une puissance plus élevée augmente généralement la dispersion chromatique&nbsp;».</li>
+              <li data-pas="1"><b>L’Abbe</b> (même verre −10,00&nbsp;D)&nbsp;: «&nbsp;Plus le nombre d’Abbe est faible, plus la dispersion chromatique est importante.&nbsp;»</li>
+              <li data-pas="2"><b>La distance au centre</b>, pour la latérale seulement&nbsp;: au centre optique, d = 0, elle est nulle.</li>
+            </ul>
+            <p class="note" data-pas="2">Déduit des formules&nbsp;: la latérale nulle au centre&nbsp;; et même F, même V, même aberration, quel que soit l’indice (le 1,67 et le 1,74 ont tous deux 32).</p>
+            <p class="piege" data-pas="2"><b>Piège</b>Un indice plus élevé n’augmente pas l’aberration par lui-même&nbsp;: c’est l’Abbe qui compte.</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span>F en haut, V en bas, et d en plus pour la latérale.</p>
+      </div>
+    </section>
+
+    <!-- 19 · ce que voit le patient · D61 (effets, adaptation), D56-D57 (le bureau frangé, en idée), D58-D59 (doublets), D51 ; piège : carte O11.17 -->
+    <section class="diapo" id="d19" data-acte="aberrations" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">Deux aberrations</p>
+        <h2>Le patient voit des franges en regardant de côté, et s’adapte par le centre</h2>
+        <div class="corps">
+          <figure class="visuel" data-fig="patient" aria-label="Un verre vu de face, semé de petits ronds : au centre, nets ; vers le bord, chacun se double d’une frange rouge et d’une frange bleue, de plus en plus large. Le regard passe par le centre"></figure>
+          <div class="texte">
+            <ul class="points">
+              <li>L’axiale «&nbsp;peut être perceptible par le manque de clarté&nbsp;».</li>
+              <li data-pas="1">La latérale se voit si le patient regarde «&nbsp;à gauche ou à droite du centre optique&nbsp;»&nbsp;: «&nbsp;des arcs en ciel autour des objets&nbsp;».</li>
+              <li data-pas="2">Les patients «&nbsp;peuvent généralement s’adapter&nbsp;»&nbsp;: ils ont «&nbsp;tendance à regarder vers le centre du verre&nbsp;».</li>
+            </ul>
+            <p class="note" data-pas="2">Les doublets achromatiques réunissent les couleurs dans les instruments, mais «&nbsp;ne sont pas couramment utilisés comme verres de lunettes ordinaires&nbsp;».</p>
+            <p class="piege" data-pas="2"><b>Piège</b>Les franges ne disent pas que la prescription est fausse&nbsp;: c’est un écart chromatique, «&nbsp;pas une surcorrection de la prescription&nbsp;».</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span>Les franges viennent de la latérale, hors du centre&nbsp;; le patient s’y fait en regardant par le centre.</p>
+      </div>
+    </section>
+
+    <!-- 20 · polycarbonate et Trivex · D16, D42 (30 et 45), D62 ; « moins de franges » : distillation (tableau de contrastes) ; piège : carte O11.4 -->
+    <section class="diapo" id="d20" data-acte="choix" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">Le choix d’un matériau</p>
+        <h2>Polycarbonate et Trivex résistent aux impacts&nbsp;; le Trivex garde un meilleur Abbe</h2>
+        <div class="corps">
+          <figure class="visuel" data-fig="poly-trivex" aria-label="Deux verres qui résistent aux impacts. Polycarbonate, 1,59, Abbe environ 30 : au bord, un rond se double de franges larges. Trivex, 1,53, Abbe 45 : des franges plus fines"></figure>
+          <div class="texte">
+            <ul class="points">
+              <li><b>Polycarbonate</b>, 1,59&nbsp;: «&nbsp;très résistant aux impacts&nbsp;», «&nbsp;Souvent choisi pour les enfants et la protection&nbsp;»&nbsp;; mais «&nbsp;un Abbe faible (environ 30)&nbsp;», et un montage sans «&nbsp;contraintes excessives&nbsp;».</li>
+              <li data-pas="1"><b>Trivex</b>, 1,53 (et Hivex, 1,56)&nbsp;: résistants aux impacts, avec un Abbe plus élevé&nbsp;: 45 pour le Trivex, qui «&nbsp;convient bien aux montures percées&nbsp;».</li>
+            </ul>
+            <p class="piege" data-pas="1"><b>Piège</b>Le polycarbonate n’est pas le meilleur partout&nbsp;: son Abbe est le plus bas du tableau.</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span>Contre les impacts, polycarbonate ou Trivex&nbsp;; moins de franges avec le Trivex.</p>
+      </div>
+    </section>
+
+    <!-- 21 · le compromis · D62 (les quatre règles ; à retenir : « Aucun seuil… ») ; piège : cartes O11.8, O11.19 (plus mince = meilleur) -->
+    <section class="diapo" id="d21" data-acte="choix" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">Le choix d’un matériau</p>
+        <h2>Choisir un matériau, c’est peser cinq critères ensemble</h2>
+        <div class="corps">
+          <figure class="visuel" data-fig="compromis" aria-label="Le choix, relié à cinq critères : la qualité optique, l’Abbe ; l’épaisseur, l’indice ; la résistance aux impacts ; la monture ; les besoins du patient"></figure>
+          <div class="texte">
+            <ul class="points">
+              <li>Faible puissance&nbsp;: «&nbsp;le CR-39 (1,50) est souvent un excellent choix si les impacts ne sont pas une priorité&nbsp;».</li>
+              <li data-pas="1">Pour amincir&nbsp;: «&nbsp;envisager 1,60, 1,67 ou 1,74 selon la prescription et la monture&nbsp;».</li>
+              <li data-pas="2">«&nbsp;Enfants, sport ou protection&nbsp;»&nbsp;: un matériau résistant aux impacts, polycarbonate ou Trivex.</li>
+              <li data-pas="3">Toujours&nbsp;: «&nbsp;Tenir compte du nombre d’Abbe, mais aussi du centrage, de la taille de la monture, du montage et du budget.&nbsp;»</li>
+            </ul>
+            <p class="piege" data-pas="3"><b>Piège</b>Plus mince n’est pas forcément meilleur&nbsp;: l’Abbe peut baisser.</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span>«&nbsp;Aucun seuil de puissance ne dicte automatiquement un indice.&nbsp;»</p>
+      </div>
+    </section>
+
+    <!-- 22 · un cas · distillation, annexe B, question 14 et sa réponse (D62, D16, D42 ; −3,00 / 30 = −0,10 D) ; D61 ; piège : carte O11.19 (le polycarbonate sans son Abbe) -->
+    <section class="diapo" id="d22" data-acte="choix" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">Le choix d’un matériau · un cas</p>
+        <h2>Un enfant de 8&nbsp;ans, −3,00&nbsp;D, qui joue au soccer&nbsp;: quel matériau&nbsp;?</h2>
+        <div class="corps">
+          <figure class="visuel" data-fig="cas-enfant" aria-label="Le patient : 8 ans, −3,00 D, soccer. Deux branches : polycarbonate, Abbe environ 30, ou Trivex, Abbe 45. En polycarbonate, l’axiale vaut −3,00 / 30 = −0,10 D ; des franges possibles de côté. Le Trivex, Abbe plus élevé : moins de franges"></figure>
+          <div class="texte">
+            <ol class="etapes">
+              <li><span>Le besoin d’abord&nbsp;: enfant et sport, donc «&nbsp;un matériau approprié résistant aux impacts&nbsp;».</span></li>
+              <li data-pas="1"><span>Deux candidats&nbsp;: le polycarbonate (Abbe ≈ 30) ou le Trivex (Abbe 45).</span></li>
+              <li data-pas="2"><span>En polycarbonate, l’axiale&nbsp;: −3,00 / 30 = <b class="ecart">−0,10&nbsp;D</b>. Elle reste petite.</span></li>
+              <li data-pas="3"><span>Ce qu’on annonce&nbsp;: en polycarbonate, des franges possibles en regardant de côté&nbsp;; le Trivex en donne moins.</span></li>
+            </ol>
+            <p class="note">Un cas d’entraînement, bâti sur les règles du cours.</p>
+            <p class="piege" data-pas="3"><b>Piège</b>Proposer le polycarbonate sans parler de son Abbe.</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span>Le besoin choisit la famille de matériaux&nbsp;; l’Abbe dit ce qu’on annonce au patient.</p>
+      </div>
+    </section>
+
+    <!-- 23 · la méthode · la carte du module ; « Et maintenant » : l'exerciseur, module 11 -->
+    <section class="diapo" id="d23" data-acte="route" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">La méthode</p>
+        <h2>Tout le module tient sur une carte</h2>
+        <div class="carte-grille">
+          <div class="fiche"><p class="fiche-nom">L’indice</p><p class="fiche-f">n = c / v</p><p class="fiche-n">c = 300&nbsp;000&nbsp;km/s&nbsp;; sans unité, plus grand que 1</p></div>
+          <div class="fiche"><p class="fiche-nom">Indice plus élevé</p><p class="fiche-f">plus plat, plus mince</p><p class="fiche-n">à puissance égale</p></div>
+          <div class="fiche"><p class="fiche-nom">La dispersion</p><p class="fiche-f">n <span class="bleu">bleu</span> &gt; n <span class="rouge">rouge</span></p><p class="fiche-n">le bleu dévie le plus&nbsp;; toute lentille disperse</p></div>
+          <div class="fiche"><p class="fiche-nom">Nombre d’Abbe</p><p class="fiche-f">V = (n <span class="jaune">jaune</span> − 1) / (n <span class="bleu">bleu</span> − n <span class="rouge">rouge</span>)</p><p class="fiche-n">grand V, peu de dispersion&nbsp;; 2&nbsp;décimales</p></div>
+          <div class="fiche"><p class="fiche-nom">Axiale</p><p class="fiche-f ecart">F / V</p><p class="fiche-n">sur l’axe, en D, avec le signe du verre</p></div>
+          <div class="fiche"><p class="fiche-nom">Latérale</p><p class="fiche-f ecart">d × F / V</p><p class="fiche-n">d en cm, en Δ&nbsp;; nulle au centre</p></div>
+          <div class="fiche"><p class="fiche-nom">Contre les impacts</p><p class="fiche-f">polycarbonate ou Trivex</p><p class="fiche-n">Abbe ≈ 30 contre 45</p></div>
+          <div class="fiche"><p class="fiche-nom">Le choix</p><p class="fiche-f">un compromis</p><p class="fiche-n">aucun seuil de puissance ne dicte un indice</p></div>
+        </div>
+        <p class="note">Le mardi 15&nbsp;décembre&nbsp;: l’étude de cas, avec la calculatrice scientifique.</p>
+        <p class="retiens"><span>Et maintenant</span><a href="drill-optique-ua3.html">L’exerciseur d’Optique UA3</a>, module 11&nbsp;: l’indice, le nombre d’Abbe et les deux aberrations, dans les deux sens, puis les matériaux et le choix. Avant, ferme les diapos et redis cette carte de mémoire.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bas">
+    <button type="button" id="btn-retour" aria-label="Revenir">←</button>
+    <div class="points-pas" id="points-pas" aria-hidden="true"></div>
+    <button type="button" class="suite" id="btn-suite">Suite →</button>
+  </footer>
+  <p class="sr" id="annonce" aria-live="polite"></p>
+</div>
+
+<div class="plan" id="plan" role="dialog" aria-modal="true" aria-labelledby="plan-titre" hidden>
+  <div class="plan-boite">
+    <div class="plan-tete"><h2 id="plan-titre">Plan</h2><button type="button" id="plan-fermer">Fermer</button></div>
+    <div id="plan-liste"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  /* ===================== schémas ===================== */
+  const svgW = (W, H, s, label) => `<svg viewBox="0 0 ${W} ${Math.round(H)}" role="img" aria-label="${label}">${s}</svg>`;
+  const n1 = v => v.toFixed(1);
+  const NB = ' ';
+  let uid = 0;
+  const nid = () => 'fx' + (++uid);
+  const pts = a => a.map(q => n1(q[0]) + ' ' + n1(q[1])).join(' L ');
+  // un groupe, révélé au pas k (0 : toujours là), coloré par sa classe
+  const G = (pas, s, cls) => `<g${cls ? ` class="${cls}"` : ''}${pas ? ` data-pas="${pas}"` : ''}>${s}</g>`;
+  const T = (x, y, t, cls, anc) => `<text x="${n1(x)}" y="${n1(y)}"${anc && anc !== 'start' ? ` text-anchor="${anc}"` : ''}${cls ? ` class="${cls}"` : ''}>${t}</text>`;
+  const ligne = (x1, y1, x2, y2, cls) => `<line x1="${n1(x1)}" y1="${n1(y1)}" x2="${n1(x2)}" y2="${n1(y2)}" class="${cls}"/>`;
+  const trace = (q, cls) => `<path d="M ${pts(q)}" class="${cls}"/>`;
+  const point = (x, y, c, r = 5) => `<circle cx="${n1(x)}" cy="${n1(y)}" r="${r}" class="pastille c-${c}"/>`;
+  const anneau = (x, y, c, r = 7) => `<circle cx="${n1(x)}" cy="${n1(y)}" r="${r}" class="anneau c-${c}"/>`;
+
+  // Flèche droite, colorée par sa classe (fleche c-…).
+  function fleche(x1, y1, x2, y2, cls) {
+    const a = Math.atan2(y2 - y1, x2 - x1), h = 9;
+    const p = da => `${n1(x2 - h * Math.cos(a + da))} ${n1(y2 - h * Math.sin(a + da))}`;
+    return `<path d="M ${n1(x1)} ${n1(y1)} L ${n1(x2)} ${n1(y2)} M ${p(.5)} L ${n1(x2)} ${n1(y2)} L ${p(-.5)}" class="${cls}"/>`;
+  }
+  // Une pastille numérotée, la même que le numéro de l'étape dans le texte.
+  const num = (x, y, n, c = 'emm') => `<g class="c-${c}"><circle cx="${n1(x)}" cy="${n1(y)}" r="10" class="pastille"/><text x="${n1(x)}" y="${n1(y + 4.5)}" text-anchor="middle" class="lettre">${n}</text></g>`;
+  // Une cote : un segment entre deux points, une petite barre à chaque bout.
+  function cote(x1, y1, x2, y2, c, t = 6) {
+    const a = Math.atan2(y2 - y1, x2 - x1), px = -Math.sin(a) * t, py = Math.cos(a) * t;
+    return `<path d="M ${n1(x1)} ${n1(y1)} L ${n1(x2)} ${n1(y2)} M ${n1(x1 + px)} ${n1(y1 + py)} L ${n1(x1 - px)} ${n1(y1 - py)} M ${n1(x2 + px)} ${n1(y2 + py)} L ${n1(x2 - px)} ${n1(y2 - py)}" class="trait-c c-${c}" style="stroke-width:2"/>`;
+  }
+  /* Une lentille mince vue de profil, neutre (comme les diapos d'optique de l'UA2) : convergente (bords minces,
+     épaisseur 2e au centre) ou divergente (bords de demi-épaisseur e, 3 au centre). */
+  function lentille(cx, cy, h, conv, e) {
+    if (conv) {
+      e = e || 12;
+      return `<path d="M ${n1(cx)} ${n1(cy - h)} Q ${n1(cx + 2 * e)} ${n1(cy)} ${n1(cx)} ${n1(cy + h)} Q ${n1(cx - 2 * e)} ${n1(cy)} ${n1(cx)} ${n1(cy - h)} Z" class="verre"/>`;
+    }
+    e = e || 13;
+    const c0 = 3;
+    return `<path d="M ${n1(cx - e)} ${n1(cy - h)} L ${n1(cx + e)} ${n1(cy - h)} Q ${n1(cx + 2 * c0 - e)} ${n1(cy)} ${n1(cx + e)} ${n1(cy + h)} L ${n1(cx - e)} ${n1(cy + h)} Q ${n1(cx - 2 * c0 + e)} ${n1(cy)} ${n1(cx - e)} ${n1(cy - h)} Z" class="verre"/>`;
+  }
+  const degrade = (id, haut, bas) => `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="${haut}" style="stop-color:var(--doux);stop-opacity:0"/><stop offset="1" style="stop-color:var(--doux);stop-opacity:${bas}"/></linearGradient></defs>`;
+
+  /* ---- les deux aberrations, un panneau chacune (x0 : bord gauche, P : largeur, cy : l'axe) ---- */
+  // L'axiale : une convergente, les foyers bleu, jaune, rouge sur l'axe ; l'écart entre le bleu et le rouge, en violet.
+  function panAxiale(x0, P, cy, o = {}) {
+    const xl = x0 + P * .2, y0 = 38, h = 54;
+    const F = [['bleu', x0 + P * .62], ['jaune', x0 + P * .74], ['rouge', x0 + P * .86]];
+    let s = T(x0 + P / 2, 20, o.titre || 'Axiale', 'etiq', 'middle') + ligne(x0 + 6, cy, x0 + P - 6, cy, 'axe') + lentille(xl, cy, h, true, 10);
+    for (const y of [cy - y0, cy + y0]) s += ligne(x0 + 6, y, xl, y, 'blanc');
+    F.forEach(([c, xf]) => { for (const y of [cy - y0, cy + y0]) s += ligne(xl, y, xf, cy, `lum c-${c}`); });
+    F.forEach(([c, xf]) => { s += point(xf, cy, c, 4.5); });
+    const xb = F[0][1], xr = F[2][1];
+    s += G(o.pas || 0, cote(xb, cy + 22, xr, cy + 22, 'ecart', 5)
+      + T((xb + xr) / 2, cy + 44, o.val || 'écart' + NB + ': en D', o.val ? 'valeur c-ecart' : 'petit etiq c-ecart', 'middle'));
+    return s;
+  }
+  // La latérale : un rayon à d du centre optique se sépare en rouge et en bleu ; au centre, rien ne se sépare.
+  function panLaterale(x0, P, cy, o = {}) {
+    const xl = x0 + P * .3, h = 54, yd = cy - 36, xe = x0 + P - 14;
+    let s = T(x0 + P / 2, 20, o.titre || 'Latérale', 'etiq', 'middle') + ligne(x0 + 6, cy, x0 + P - 6, cy, 'axe') + lentille(xl, cy, h, true, 10);
+    s += ligne(x0 + 6, cy, x0 + P - 6, cy, 'blanc') + point(xl, cy, 'emm', 3.5);
+    s += ligne(x0 + 6, yd, xl, yd, 'blanc') + ligne(xl, yd, xe, yd + 26, 'lum c-rouge') + ligne(xl, yd, xe, yd + 44, 'lum c-bleu');
+    s += cote(xl - 14, yd, xl - 14, cy, 'emm', 5) + T(xl - 22, (yd + cy) / 2 + 6, 'd', 'etiq', 'end');
+    if (o.dNote) s += G(o.dPas || 0, T(x0 + 8, cy + 72, o.dNote, 'petit etiq'));
+    s += G(o.pas || 0, cote(xe + 7, yd + 26, xe + 7, yd + 44, 'ecart', 4)
+      + T(x0 + P - 6, cy + 30, o.val || 'écart' + NB + ': en Δ', o.val ? 'valeur c-ecart' : 'petit etiq c-ecart', 'end'));
+    return s;
+  }
+
+  /* ===================== une figure par diapo ===================== */
+  // Couverture : une convergente sépare les foyers des couleurs.
+  function couverture(W) {
+    const cy = 92, xl = W * .34, h = 60, y0 = 40;
+    const F = [['bleu', W * .58], ['jaune', W * .71], ['rouge', W * .84]];
+    let s = ligne(8, cy, W - 8, cy, 'axe') + T(8, cy - y0 - 12, 'lumière blanche', 'petit t-doux');
+    for (const y of [cy - y0, cy + y0]) s += ligne(8, y, xl, y, 'blanc');
+    s += lentille(xl, cy, h, true);
+    F.forEach(([c, xf]) => { for (const y of [cy - y0, cy + y0]) s += ligne(xl, y, xf + (xf - xl) * .2, cy + (cy - y) * .2, `lum c-${c}`); });
+    F.forEach(([c, xf]) => { s += point(xf, cy, c) + T(xf, cy + 64, c, `petit etiq c-${c}`, 'middle'); });
+    return svgW(W, 166, s, 'Une lentille convergente sépare les foyers du bleu, du jaune et du rouge');
+  }
+
+  // Le fil : quatre boîtes, de l'indice au choix.
+  function fil(W) {
+    const bh = 56, gap = 22, x0 = 4, x1 = W - 4, xi = x0 + 34, xt = x0 + 70;
+    const B = [
+      ['L’indice' + NB + ': n = c / v', 'n grand' + NB + ': un verre plus mince'],
+      ['Chaque couleur a son indice', 'le nombre d’Abbe chiffre la dispersion'],
+      ['Deux aberrations chromatiques', 'l’axiale en D, la latérale en Δ'],
+      ['Le choix d’un matériau', 'un compromis, sans seuil de puissance']];
+    const icone = (i, yc) => {
+      if (i === 0) return fleche(xi - 22, yc - 8, xi + 22, yc - 8, 'fleche c-emm') + fleche(xi - 22, yc + 9, xi, yc + 9, 'fleche c-doux');
+      if (i === 1) return ligne(xi - 24, yc, xi - 8, yc, 'blanc') + ligne(xi - 8, yc, xi + 22, yc - 12, 'lum c-rouge') + ligne(xi - 8, yc, xi + 22, yc, 'lum c-jaune') + ligne(xi - 8, yc, xi + 22, yc + 12, 'lum c-bleu');
+      if (i === 2) return point(xi - 14, yc - 5, 'bleu', 4.5) + point(xi, yc - 5, 'jaune', 4.5) + point(xi + 14, yc - 5, 'rouge', 4.5) + cote(xi - 14, yc + 9, xi + 14, yc + 9, 'ecart', 4);
+      return ligne(xi, yc - 15, xi, yc + 14, 'trait-c c-doux') + ligne(xi - 12, yc + 14, xi + 12, yc + 14, 'trait-c c-doux') + ligne(xi - 22, yc - 11, xi + 22, yc - 11, 'trait-c c-doux')
+        + trace([[xi - 22, yc - 11], [xi - 28, yc + 2], [xi - 16, yc + 2], [xi - 22, yc - 11]], 'trait-c c-doux') + trace([[xi + 22, yc - 11], [xi + 16, yc + 2], [xi + 28, yc + 2], [xi + 22, yc - 11]], 'trait-c c-doux');
+    };
+    let s = '';
+    B.forEach(([t, u], i) => {
+      const y = 4 + i * (bh + gap);
+      let g = i ? fleche(xi, y - gap + 2, xi, y - 3, 'fleche c-doux') : '';
+      g += `<rect x="${x0}" y="${y}" width="${n1(x1 - x0)}" height="${bh}" rx="10" class="boite"/>` + icone(i, y + bh / 2);
+      g += T(xt, y + 24, t, 'etiq') + T(xt, y + 44, u, i === 2 ? 'petit etiq c-ecart' : 'petit t-doux');
+      s += G(i, g);
+    });
+    return svgW(W, 8 + 4 * bh + 3 * gap, s, 'Le fil du module, de l’indice au choix d’un matériau');
+  }
+
+  // Les composantes : une lentille en coupe, cinq numéros ; à droite, le positionnement devant l'œil.
+  function composantes(W) {
+    const cy = 120, h = 88, e = 20, cx = Math.max(84, W * .2), id = nid();
+    const corps = `M ${n1(cx)} ${cy - h} Q ${n1(cx + 2 * e)} ${cy} ${n1(cx)} ${cy + h} Q ${n1(cx - 2 * e)} ${cy} ${n1(cx)} ${cy - h} Z`;
+    let s = degrade(id, .55, .6) + `<path d="${corps}" class="verre"/><path d="${corps}" fill="url(#${id})" stroke="none"/>`;
+    s += `<path d="M ${n1(cx + 4)} ${cy - h + 6} Q ${n1(cx + 2 * e + 4)} ${cy} ${n1(cx + 4)} ${cy + h - 6}" class="couche"/>`;
+    s += cote(cx - e, cy, cx + e, cy, 'emm', 5);
+    s += num(cx, cy - 34, 1);
+    s += ligne(cx - 41, cy - 61, cx - 15, cy - 51, 'pointille') + num(cx - 50, cy - 66, 2);
+    s += ligne(cx + e + 6, cy, cx + e + 20, cy, 'pointille') + num(cx + e + 30, cy, 3);
+    s += ligne(cx + 37, cy - 61, cx + 19, cy - 52, 'pointille') + num(cx + 46, cy - 66, 4);
+    s += ligne(cx - 41, cy + 61, cx - 8, cy + 58, 'pointille') + num(cx - 50, cy + 66, 5);
+    // le positionnement : la lentille inclinée (angle pantoscopique), la distance verre-œil
+    const xe = W - 48, x2 = W - 156, a = 12 * Math.PI / 180;
+    // l'œil : le globe, la cornée bombée en avant (une seule forme, comme les coupes de l'œil des diapos d'optique)
+    const cx0 = xe - 40 * Math.cos(40 * Math.PI / 180), cyo = 40 * Math.sin(40 * Math.PI / 180);
+    let p = `<path d="M ${n1(cx0)} ${n1(cy - cyo)} A 40 40 0 1 1 ${n1(cx0)} ${n1(cy + cyo)} Q ${n1(xe - 58)} ${cy} ${n1(cx0)} ${n1(cy - cyo)} Z" class="globe"/>`
+      + `<path d="M ${n1(cx0)} ${n1(cy - cyo)} Q ${n1(xe - 58)} ${cy} ${n1(cx0)} ${n1(cy + cyo)}" class="cornee"/>`;
+    p += ligne(x2, cy - 70, x2, cy + 70, 'pointille');
+    p += `<g transform="rotate(-12 ${n1(x2)} ${cy})">${lentille(x2, cy, 56, true, 8)}</g>`;
+    p += `<path d="M ${n1(x2)} ${cy - 50} A 50 50 0 0 0 ${n1(x2 - 50 * Math.sin(a))} ${n1(cy - 50 * Math.cos(a))}" class="trait-c c-doux" style="stroke-width:2"/>`;
+    p += T(x2 - 6, cy - 80, 'angle pantoscopique', 'petit', 'middle');
+    p += cote(x2, cy + 76, xe - 44, cy + 76, 'emm', 5) + T((x2 + xe - 44) / 2, cy + 98, 'distance verre-œil', 'petit', 'middle');
+    s += G(1, p);
+    return svgW(W, cy + 106, s, 'Les cinq composantes d’une lentille et son positionnement devant l’œil');
+  }
+
+  // Les quatre types de verres, vus de face (deux colonnes sur un écran étroit, quatre sur un large).
+  function types(W) {
+    const cols = W >= 640 ? 4 : 2, sw = W / cols, rx = 62, ry = 46, lh = 2 * ry + 64, id = nid();
+    const N = [['Vision simple', 'une puissance'], ['Bifocal', 'deux zones'], ['Trifocal', 'trois zones'], ['Progressif', 'sans segment visible']];
+    let s = degrade(id, 0, .55);
+    N.forEach(([nom, sous], i) => {
+      const cx = sw * (i % cols + .5), cy = 6 + ry + Math.floor(i / cols) * lh;
+      let g = `<ellipse cx="${n1(cx)}" cy="${n1(cy)}" rx="${rx}" ry="${ry}" class="verre"/>`;
+      if (i === 1) {
+        g += `<path d="M ${n1(cx - 30)} ${n1(cy + 8)} L ${n1(cx + 30)} ${n1(cy + 8)} Q ${n1(cx + 30)} ${n1(cy + 36)} ${n1(cx)} ${n1(cy + 36)} Q ${n1(cx - 30)} ${n1(cy + 36)} ${n1(cx - 30)} ${n1(cy + 8)} Z" class="zone c-doux"/>`;
+        g += T(cx, cy - 14, 'loin', 'petit', 'middle') + T(cx, cy + 27, 'près', 'mini', 'middle');
+      } else if (i === 2) {
+        g += `<rect x="${n1(cx - 34)}" y="${n1(cy + 2)}" width="68" height="15" class="zone c-doux"/><rect x="${n1(cx - 34)}" y="${n1(cy + 17)}" width="68" height="20" class="zone c-doux"/>`;
+        g += T(cx, cy - 16, 'loin', 'petit', 'middle') + T(cx, cy + 14, 'interm.', 'mini', 'middle') + T(cx, cy + 32, 'près', 'mini', 'middle');
+      } else if (i === 3) {
+        g += `<path d="M ${n1(cx - 10)} ${n1(cy - 8)} L ${n1(cx + 10)} ${n1(cy - 8)} L ${n1(cx + 28)} ${n1(cy + 38)} L ${n1(cx - 28)} ${n1(cy + 38)} Z" fill="url(#${id})"/>`;
+        g += T(cx, cy - 18, 'loin', 'petit', 'middle') + T(cx, cy + 30, 'près', 'mini', 'middle');
+      }
+      g += T(cx, cy + ry + 24, nom, 'etiq', 'middle') + T(cx, cy + ry + 44, sous, 'petit t-doux', 'middle');
+      s += G(i, g);
+    });
+    return svgW(W, Math.ceil(N.length / cols) * lh + 2, s, 'Les quatre types de verres correctifs, vus de face');
+  }
+
+  // Minéral et organique sur une règle des indices.
+  function materiaux(W) {
+    const x0 = 14, x1 = W - 14, X = n => x0 + (n - 1.45) / .5 * (x1 - x0), yb = 206;
+    const R = [['Minéral (vitre)', 1.523, 1.90, '1,523 à 1,90', 'dur · peu dispersif · résiste à la chaleur', 'emm'],
+      ['Organique (plastique)', 1.498, 1.74, '1,498 à 1,74', 'léger · résiste à la cassure · à durcir', 'doux']];
+    let s = '';
+    R.forEach(([nom, a, b, plage, props, c], i) => {
+      const y = 26 + i * 96;
+      s += G(i, T(x0, y, nom, 'etiq') + T(x1, y, plage, 'petit t-doux', 'end')
+        + `<rect x="${n1(X(a))}" y="${y + 10}" width="${n1(X(b) - X(a))}" height="18" rx="9" class="zone c-${c}"/>` + T(x0, y + 50, props, 'petit'));
+    });
+    s += ligne(x0, yb, x1, yb, 'base');
+    [1.5, 1.6, 1.7, 1.8, 1.9].forEach(n => { s += ligne(X(n), yb - 5, X(n), yb + 5, 'base') + T(X(n), yb + 22, String(n).replace('.', ','), 'petit t-doux', 'middle'); });
+    return svgW(W, yb + 30, s, 'Les indices du minéral et de l’organique');
+  }
+
+  // Verre mince (un plan) et verre épais (deux plans, H et H′).
+  function modeles(W) {
+    const P = W / 2, cy = 126;
+    const xl = P * .36, xf = P * .84;
+    let a = T(P / 2, 22, 'Verre mince', 'etiq', 'middle') + ligne(8, cy, P - 8, cy, 'axe') + lentille(xl, cy, 62, true) + ligne(xl, cy - 74, xl, cy + 74, 'plan-l');
+    [-40, 0, 40].forEach(dy => { a += trace([[8, cy + dy], [xl, cy + dy], [xf, cy]], 'blanc'); });
+    a += point(xf, cy, 'emm', 4) + T(P / 2, cy + 100, 'un seul plan', 'petit t-doux', 'middle');
+    const xe = P + P * .36, xf2 = P + P * .88;
+    let b = T(P + P / 2, 22, 'Verre épais', 'etiq', 'middle') + ligne(P + 8, cy, W - 8, cy, 'axe');
+    b += `<path d="M ${n1(xe - 16)} ${cy - 62} Q ${n1(xe - 48)} ${cy} ${n1(xe - 16)} ${cy + 62} L ${n1(xe + 16)} ${cy + 62} Q ${n1(xe + 48)} ${cy} ${n1(xe + 16)} ${cy - 62} Z" class="verre"/>`;
+    b += ligne(xe - 10, cy - 74, xe - 10, cy + 74, 'plan-l') + ligne(xe + 10, cy - 74, xe + 10, cy + 74, 'plan-l');
+    b += T(xe - 14, cy - 80, 'H', 'etiq', 'middle') + T(xe + 16, cy - 80, 'H′', 'etiq', 'middle');
+    [-40, 0, 40].forEach(dy => { b += trace([[P + 8, cy + dy], [xe + 10, cy + dy], [xf2, cy]], 'blanc'); });
+    b += point(xf2, cy, 'emm', 4) + T(P + P / 2, cy + 100, 'deux plans, H et H′', 'petit t-doux', 'middle');
+    return svgW(W, cy + 110, a + ligne(P, 30, P, cy + 80, 'separe') + G(1, b), 'Verre mince et verre épais');
+  }
+
+  // n = c / v : la même lumière, deux fois moins vite dans le verre.
+  function indice(W) {
+    const x0 = 124, Lc = W - x0 - 20, Lv = Lc / 2, y1 = 50, y2 = 128;
+    let s = T(8, y1 + 5, 'dans le vide', 'petit t-doux') + fleche(x0, y1, x0 + Lc, y1, 'fleche c-emm') + T(x0 + Lc / 2, y1 - 14, 'c = 300' + NB + '000' + NB + 'km/s', 'valeur', 'middle');
+    s += `<rect x="${x0 - 10}" y="${y2 - 34}" width="${n1(Lc + 20)}" height="58" rx="8" class="vitre"/>`;
+    s += T(8, y2 + 5, 'dans le verre', 'petit t-doux') + fleche(x0, y2, x0 + Lv, y2, 'fleche c-doux') + T(x0 + Lv / 2, y2 - 14, 'v = 150' + NB + '000' + NB + 'km/s', 'valeur', 'middle');
+    s += G(1, T(W / 2, 190, 'n = 300' + NB + '000 / 150' + NB + '000', 'valeur', 'middle'), '');
+    s += G(2, T(W / 2, 214, '= 2,00, sans unité', 'valeur', 'middle'));
+    return svgW(W, 224, s, 'n = c / v : 300 000 / 150 000 = 2,00');
+  }
+
+  // Même puissance (−4,00 D), deux indices : la courbure suit D / (n − 1).
+  function plusmince(W) {
+    const cy = 108, h = 72, xa = W * .24, xb = W * .76, c0 = 3;
+    const verreN = (cx, k) => {
+      const e = c0 + 3.2 * k;
+      return `<path d="M ${n1(cx - e)} ${cy - h} L ${n1(cx + e)} ${cy - h} Q ${n1(cx + 2 * c0 - e)} ${cy} ${n1(cx + e)} ${cy + h} L ${n1(cx - e)} ${cy + h} Q ${n1(cx - 2 * c0 + e)} ${cy} ${n1(cx - e)} ${cy - h} Z" class="verre"/>`;
+    };
+    let s = T(xa, 22, 'n = 1,498', 'etiq', 'middle') + verreN(xa, 8.03) + T(xa, cy + h + 26, 'plus courbe, plus épais', 'petit t-doux', 'middle');
+    s += T(xb, 22, 'n = 1,74', 'etiq', 'middle') + verreN(xb, 5.41) + T(xb, cy + h + 26, 'plus plat, plus mince', 'petit t-doux', 'middle');
+    s += T(W / 2, cy - 6, 'même puissance', 'petit t-doux', 'middle') + T(W / 2, cy + 16, '−4,00' + NB + 'D', 'valeur', 'middle');
+    return svgW(W, cy + h + 38, s, 'Deux verres de −4,00 D : 1,498 et 1,74');
+  }
+
+  // Le prisme : le rouge dévie le moins, le bleu le plus.
+  function prisme(W) {
+    const A = [W * .40, 26], B = [W * .26, 196], C = [W * .54, 196];
+    const sur = (P, Q, t) => [P[0] + (Q[0] - P[0]) * t, P[1] + (Q[1] - P[1]) * t];
+    const e = sur(A, B, .62), o = sur(A, C, .6), xe = W - 66;
+    let s = `<path d="M ${pts([A, B, C])} Z" class="verre"/>` + trace([[8, 168], e], 'blanc') + trace([e, o], 'blanc');
+    [['rouge', 116], ['jaune', 146], ['bleu', 178]].forEach(([c, y]) => { s += trace([o, [xe, y]], `lum c-${c}`) + T(xe + 8, y + 5, c, `petit etiq c-${c}`); });
+    s += T(8, 192, 'lumière', 'petit t-doux') + T(8, 208, 'blanche', 'petit t-doux');
+    return svgW(W, 216, s, 'Un prisme sépare la lumière blanche en rouge, jaune et bleu');
+  }
+
+  // Une lentille, des prismes : convergente base contre base, divergente sommet contre sommet.
+  function prismes(W) {
+    const P = W / 2, cy = 104, h = 66;
+    const xl = P * .26, F = [['bleu', P * .66], ['jaune', P * .78], ['rouge', P * .9]];
+    let a = T(P / 2, 20, 'Convergente', 'etiq', 'middle') + ligne(6, cy, P - 6, cy, 'axe');
+    a += trace([[xl, cy - h], [xl - 18, cy - 3], [xl + 18, cy - 3], [xl, cy - h]], 'verre') + trace([[xl, cy + h], [xl - 18, cy + 3], [xl + 18, cy + 3], [xl, cy + h]], 'verre');
+    for (const y of [cy - 34, cy + 34]) {
+      a += ligne(6, y, xl, y, 'blanc');
+      F.forEach(([c, xf]) => { a += ligne(xl, y, xf, cy, `lum c-${c}`); });
+    }
+    F.forEach(([c, xf]) => { a += point(xf, cy, c, 4.5); });
+    a += T(P / 2, cy + h + 26, 'base contre base', 'petit t-doux', 'middle');
+    const x2 = P + P * .26, xe = W - 6;
+    let b = T(P + P / 2, 20, 'Divergente', 'etiq', 'middle') + ligne(P + 6, cy, W - 6, cy, 'axe');
+    b += trace([[x2, cy - 3], [x2 - 18, cy - h], [x2 + 18, cy - h], [x2, cy - 3]], 'verre') + trace([[x2, cy + 3], [x2 - 18, cy + h], [x2 + 18, cy + h], [x2, cy + 3]], 'verre');
+    for (const sg of [-1, 1]) {
+      const y = cy + sg * 30;
+      b += ligne(P + 6, y, x2, y, 'blanc');
+      [['rouge', 22], ['jaune', 30], ['bleu', 40]].forEach(([c, d]) => { b += ligne(x2, y, xe, y + sg * d, `lum c-${c}`); });
+    }
+    b += T(P + P / 2, cy + h + 26, 'sommet contre sommet', 'petit t-doux', 'middle');
+    return svgW(W, cy + h + 36, a + ligne(P, 30, P, cy + h, 'separe') + G(1, b), 'Une lentille est une série de prismes');
+  }
+
+  // Le nombre d'Abbe : une règle des indices, coupée entre 1 et 1,52 ; en haut n jaune − 1, en bas l'écart bleu − rouge.
+  function abbe(W) {
+    const xa = Math.round(W * .36), k = 130 / .012, Y = n => 40 + (1.531 - n) * k, y1 = 232;
+    const I = [['bleu', 1.5293, '1,5293'], ['jaune', 1.5230, '1,5230'], ['rouge', 1.5204, '1,5204']];
+    let s = ligne(xa, 28, xa, 180, 'base') + `<path d="M ${xa} 180 L ${xa - 6} 185 L ${xa + 6} 191 L ${xa} 196" class="base"/>` + ligne(xa, 196, xa, y1 + 8, 'base');
+    I.forEach(([c, n, t]) => { s += ligne(xa - 7, Y(n), xa + 7, Y(n), `trait-c c-${c}`) + T(xa + 14, Y(n) + 5, 'n ' + c + ' = ' + t, `petit etiq c-${c}`); });
+    s += ligne(xa - 7, y1, xa + 7, y1, 'trait-c c-doux') + T(xa + 14, y1 + 5, '1', 'petit t-doux');
+    s += G(1, cote(xa - 44, Y(1.5230), xa - 44, y1, 'jaune', 5) + T(xa - 52, (Y(1.5230) + y1) / 2 + 5, '0,5230', 'valeur c-jaune', 'end'));
+    s += G(2, cote(xa - 18, Y(1.5293), xa - 18, Y(1.5204), 'ecart', 5) + T(xa - 26, (Y(1.5293) + Y(1.5204)) / 2 + 5, '0,0089', 'valeur c-ecart', 'end'));
+    s += G(3, T(W / 2, 274, 'V = <tspan class="f-jaune">0,5230</tspan> / <tspan class="f-ecart">0,0089</tspan> ≈ 58,76', 'valeur', 'middle'));
+    return svgW(W, 286, s, 'Le nombre d’Abbe de l’exemple du cours : 58,76');
+  }
+
+  // Lire un Abbe : trois éventails, l'écart bleu − rouge grandit quand V baisse.
+  function lireAbbe(W) {
+    const R = [['l’exemple du cours', .0089, '0,0089', '≈ 58,76'], ['exercice 1a', .0248, '0,0248', '= 29,03'], ['exercice 1b', .0333, '0,0333', '= 27,03']];
+    const xs = 44, xe = W - 178, rh = 76;
+    let s = '';
+    R.forEach(([t, dn, dt, V], i) => {
+      const yt = 6 + i * rh, yc = yt + 44, sp = 700 * dn;
+      let g = T(8, yt + 14, t, 'petit t-doux') + ligne(8, yc, xs, yc, 'blanc');
+      [['rouge', -sp], ['jaune', 0], ['bleu', sp]].forEach(([c, d]) => { g += ligne(xs, yc, xe, yc + d, `lum c-${c}`); });
+      g += cote(xe + 10, yc - sp, xe + 10, yc + sp, 'ecart', 5) + T(xe + 20, yc + 5, dt, 'valeur c-ecart') + T(W - 8, yc + 5, 'V ' + V, 'valeur', 'end');
+      s += G(i, g);
+    });
+    return svgW(W, 8 + 3 * rh, s, 'Trois nombres d’Abbe et leur écart entre le bleu et le rouge');
+  }
+
+  // Le tableau du cours, par indice croissant : la barre est le nombre d'Abbe.
+  function tableau(W) {
+    const L8 = [['1,498', 'plastique régulier', 58], ['1,523', 'vitre minérale', 58], ['1,53', 'Trivex', 45], ['1,59', 'polycarbonate', 30],
+      ['1,60', 'plastique mince', 42], ['1,67', 'plastique mince', 32], ['1,74', 'plastique très mince', 32], ['1,802', 'vitre minérale mince', 35]];
+    const top = 34, rh = 27, xb = Math.max(218, W * .44), xmax = W - 40, L = V => (xmax - xb) * V / 60;
+    let s = T(48, 20, 'indice', 'petit t-doux', 'end') + T(xb, 20, 'nombre d’Abbe', 'petit t-doux');
+    L8.forEach(([n, nom, V], i) => {
+      const y = top + i * rh, fort = i >= 5;
+      s += T(48, y + 15, n, 'valeur', 'end') + T(56, y + 15, nom, 'petit' + (fort ? '' : ' t-doux'));
+      s += `<rect x="${n1(xb)}" y="${y + 4}" width="${n1(L(V))}" height="${rh - 10}" rx="3" class="barre ${fort ? 'c-emm' : 'c-doux'}"/>` + T(xb + L(V) + 6, y + 15, String(V), 'valeur');
+    });
+    return svgW(W, top + 8 * rh + 6, s, 'Le tableau indice et nombre d’Abbe du cours');
+  }
+
+  // Les deux aberrations, côte à côte.
+  function deux(W) {
+    const P = W / 2, cy = 92;
+    return svgW(W, cy + 60, panAxiale(0, P, cy) + ligne(P, 30, P, cy + 50, 'separe') + G(1, panLaterale(P, P, cy)), 'L’aberration axiale et l’aberration latérale');
+  }
+
+  // L'axiale du verre −10,00 D : deux matériaux, deux écarts entre les foyers (virtuels, devant le verre).
+  function axialeEx(W) {
+    const R = [['Plastique régulier · Abbe 58', '−0,17' + NB + 'D', .17], ['Minéral 1,90 · Abbe 31', '−0,32' + NB + 'D', .32]];
+    const rh = 112, xl = W * .66, xj = W * .36, h = 30, y0 = 14, k = (W - 8 - xl) / (xl - xj);
+    let s = '';
+    R.forEach(([t, v, A], i) => {
+      const yt = 4 + i * rh, cy = yt + 56, g = A * 220;
+      let q = T(8, yt + 16, t, 'etiq') + ligne(8, cy, W - 8, cy, 'axe') + lentille(xl, cy, h, false, 11);
+      for (const sg of [-1, 1]) {
+        const y = cy + sg * y0;
+        q += ligne(8, y, xl, y, 'blanc') + ligne(xl, y, W - 8, y + sg * y0 * k, 'blanc') + ligne(xl, y, xj, cy, 'blanc virtuel');
+      }
+      q += point(xj - g / 2, cy, 'rouge', 4.5) + point(xj, cy, 'jaune', 4.5) + point(xj + g / 2, cy, 'bleu', 4.5);
+      q += G(1 + i, cote(xj - g / 2, cy + 24, xj + g / 2, cy + 24, 'ecart', 5) + T(xj, cy + 46, v, 'valeur c-ecart', 'middle'));
+      s += q;
+    });
+    return svgW(W, 2 * rh + 4, s, 'L’aberration axiale d’un verre −10,00 D en Abbe 58 et en Abbe 31');
+  }
+
+  // La latérale du verre −10,00 D à 0,5 cm du centre : deux matériaux, deux écarts.
+  function lateraleEx(W) {
+    const R = [['Plastique régulier · Abbe 58', '−0,086' + NB + 'Δ', .086], ['Minéral haut indice · Abbe 31', '−0,161' + NB + 'Δ', .161]];
+    const rh = 132, xl = W * .36, h = 38, xe = W - 104;
+    let s = '';
+    R.forEach(([t, v, A], i) => {
+      const yt = 4 + i * rh, cy = yt + 88, yd = cy - 24, r = 12, g = A * 180;
+      let q = T(8, yt + 16, t, 'etiq') + ligne(8, cy, W - 8, cy, 'axe') + lentille(xl, cy, h, false, 12) + point(xl, cy, 'emm', 3.5);
+      if (!i) q += T(xl + 10, cy + 22, 'centre optique', 'petit t-doux');
+      q += ligne(8, yd, xl, yd, 'blanc') + ligne(xl, yd, xe, yd - r, 'lum c-rouge') + ligne(xl, yd, xe, yd - r - g, 'lum c-bleu');
+      q += G(1, cote(xl - 16, yd, xl - 16, cy, 'emm', 4) + T(xl - 24, cy - 6, 'd' + NB + '=' + NB + '0,5' + NB + 'cm', 'petit etiq', 'end'));
+      q += G(2 + i, cote(xe + 8, yd - r - g, xe + 8, yd - r, 'ecart', 4) + T(xe + 16, yd - r - g / 2 + 5, v, 'valeur c-ecart'));
+      s += q;
+    });
+    return svgW(W, 2 * rh + 4, s, 'L’aberration latérale d’un verre −10,00 D à 0,5 cm du centre, en Abbe 58 et en Abbe 31');
+  }
+
+  // Le cas +5,75 D en Abbe 32 : les deux panneaux, avec leurs valeurs.
+  function casC6(W) {
+    const P = W / 2, cy = 92;
+    return svgW(W, cy + 80, panAxiale(0, P, cy, { val: '+0,180' + NB + 'D', pas: 2 }) + ligne(P, 30, P, cy + 60, 'separe')
+      + panLaterale(P, P, cy, { val: '+0,270' + NB + 'Δ', pas: 3, dNote: 'd = 15' + NB + 'mm = 1,5' + NB + 'cm', dPas: 1 }), 'Verre +5,75 D, Abbe 32 : +0,180 D et +0,270 Δ');
+  }
+
+  // Ce qui fait varier l'aberration : trois paires de barres, les valeurs du cours (les deux paires en D à la même
+  // échelle ; la paire en Δ à la sienne).
+  function facteurs(W) {
+    const cw = W / 3, base = 196, hmax = 120, echelle = [.32, .32, .086];
+    const C = [['Puissance ↑', [['−0,50' + NB + 'D', .016, '−0,016' + NB + 'D'], ['+5,75' + NB + 'D', .180, '+0,180' + NB + 'D']]],
+      ['Abbe ↓', [['Abbe 58', .17, '−0,17' + NB + 'D'], ['Abbe 31', .32, '−0,32' + NB + 'D']]],
+      ['Distance ↑', [['0' + NB + 'cm', 0, '0' + NB + 'Δ'], ['0,5' + NB + 'cm', .086, '−0,086' + NB + 'Δ']]]];
+    let s = '';
+    C.forEach(([t, barres], i) => {
+      const cx = cw * (i + .5), max = echelle[i];
+      let g = T(cx, 22, t, 'etiq', 'middle') + ligne(cx - 62, base, cx + 62, base, 'base');
+      barres.forEach(([cas, v, val], j) => {
+        const x = cx + (j ? 34 : -34), hb = Math.max(2, v / max * hmax);
+        g += `<rect x="${n1(x - 13)}" y="${n1(base - hb)}" width="26" height="${n1(hb)}" rx="3" class="barre c-ecart"/>`;
+        g += T(x, base - hb - 8, val, 'petit etiq c-ecart', 'middle') + T(x, base + 20, cas, 'petit t-doux', 'middle');
+      });
+      s += G(i, g);
+    });
+    return svgW(W, base + 30, s, 'Ce qui fait varier l’aberration : la puissance, l’Abbe, la distance au centre');
+  }
+
+  // Ce que voit le patient : un verre de face ; au centre net, vers le bord des franges rouges et bleues.
+  function patient(W) {
+    const cy = 116, R = Math.min(104, W * .25), cx = Math.max(R + 10, W * .3), xt = cx + R + 22;
+    let s = `<circle cx="${n1(cx)}" cy="${cy}" r="${n1(R)}" class="verre"/>`, fr = '', ob = '';
+    for (let i = -2; i <= 2; i++) for (let j = -1; j <= 1; j++) {
+      const dx = i * R * .36, dy = j * R * .44, d = Math.hypot(dx, dy);
+      const x = cx + dx, y = cy + dy, k = d / R * 9, ux = d ? dx / d : 0, uy = d ? dy / d : 0;
+      if (d) fr += anneau(x + ux * k, y + uy * k, 'rouge') + anneau(x - ux * k, y - uy * k, 'bleu');
+      ob += anneau(x, y, 'emm');
+    }
+    s += G(1, fr) + ob;
+    s += T(xt, cy - 50, 'de côté' + NB + ':', 'petit etiq') + T(xt, cy - 32, 'des franges', 'petit');
+    s += T(xt, cy + 4, 'au centre' + NB + ':', 'petit etiq') + T(xt, cy + 22, 'net', 'petit');
+    s += G(2, `<circle cx="${n1(cx)}" cy="${cy}" r="18" class="pointille"/>` + T(xt, cy + 62, 'il regarde', 'petit etiq') + T(xt, cy + 80, 'par le centre', 'petit'));
+    return svgW(W, cy + R + 10, s, 'Ce que voit le patient : des franges hors du centre');
+  }
+
+  // Polycarbonate et Trivex : les deux résistent aux impacts ; au bord, les franges suivent 1 / V.
+  function polyTrivex(W) {
+    const cw = W / 2, cy = 124, R = Math.min(66, cw * .34);
+    const M = [['Polycarbonate', '1,59 · Abbe ≈' + NB + '30', 30], ['Trivex', '1,53 · Abbe 45', 45]];
+    let s = '';
+    M.forEach(([nom, sous, V], i) => {
+      const cx = cw * (i + .5), k = 270 / V, xo = cx + R * .62;
+      let g = T(cx, 22, nom, 'etiq', 'middle') + T(cx, 42, sous, 'petit t-doux', 'middle');
+      g += `<circle cx="${n1(cx)}" cy="${cy}" r="${n1(R)}" class="verre"/>` + anneau(cx, cy, 'emm');
+      g += anneau(xo + k, cy, 'rouge') + anneau(xo - k, cy, 'bleu') + anneau(xo, cy, 'emm');
+      g += T(cx, cy + R + 24, 'résiste aux impacts', 'petit', 'middle');
+      s += G(i, g);
+    });
+    return svgW(W, cy + R + 34, s, 'Polycarbonate et Trivex');
+  }
+
+  // Le compromis : cinq critères autour du choix.
+  function compromis(W) {
+    const C = ['la qualité optique' + NB + ': l’Abbe', 'l’épaisseur' + NB + ': l’indice', 'la résistance aux impacts', 'la monture', 'les besoins du patient'];
+    const rh = 44, xb = 112, yc = 8 + 2 * rh + 17;
+    let s = `<rect x="4" y="${yc - 20}" width="84" height="40" rx="10" class="boite"/>` + T(46, yc + 5, 'le choix', 'petit etiq', 'middle');
+    C.forEach((t, i) => {
+      const y = 8 + i * rh;
+      s += trace([[88, yc], [xb, y + 17]], 'trait-c c-doux') + `<rect x="${xb}" y="${y}" width="${n1(W - xb - 4)}" height="34" rx="8" class="boite"/>` + T(xb + 12, y + 22, t, 'petit');
+    });
+    return svgW(W, 8 + 5 * rh, s, 'Le choix d’un matériau : cinq critères');
+  }
+
+  // Le cas de l'enfant : le besoin, deux candidats, ce qu'on calcule et ce qu'on annonce.
+  function casEnfant(W) {
+    const bw = Math.min(300, W - 20), xm = W / 2, xa = W / 4, xb = 3 * W / 4;
+    let s = `<rect x="${n1(xm - bw / 2)}" y="6" width="${n1(bw)}" height="40" rx="10" class="boite"/>` + T(xm, 32, '8 ans · −3,00' + NB + 'D · soccer', 'etiq', 'middle');
+    let b = trace([[xm, 46], [xa, 88]], 'trait-c c-doux') + trace([[xm, 46], [xb, 88]], 'trait-c c-doux');
+    b += `<rect x="6" y="88" width="${n1(xm - 14)}" height="50" rx="10" class="boite"/>` + T(xa, 110, 'Polycarbonate', 'etiq', 'middle') + T(xa, 129, 'Abbe ≈' + NB + '30', 'petit t-doux', 'middle');
+    b += `<rect x="${n1(xm + 8)}" y="88" width="${n1(xm - 14)}" height="50" rx="10" class="boite"/>` + T(xb, 110, 'Trivex', 'etiq', 'middle') + T(xb, 129, 'Abbe 45', 'petit t-doux', 'middle');
+    s += G(1, b);
+    s += G(2, T(xa, 166, '−3,00 / 30 = −0,10' + NB + 'D', 'valeur c-ecart', 'middle'));
+    s += G(3, T(xa, 188, 'franges de côté possibles', 'petit', 'middle') + T(xb, 166, 'Abbe plus élevé' + NB + ':', 'petit', 'middle') + T(xb, 188, 'moins de franges', 'petit', 'middle'));
+    return svgW(W, 198, s, 'Le cas : un enfant de 8 ans, −3,00 D, au soccer');
+  }
+
+  const FIG = {
+    couverture, fil, composantes, types, materiaux, modeles, indice, plusmince, prisme, prismes, abbe, 'lire-abbe': lireAbbe,
+    tableau, deux, axiale: axialeEx, laterale: lateraleEx, 'cas-c6': casC6, facteurs, patient, 'poly-trivex': polyTrivex,
+    compromis, 'cas-enfant': casEnfant
+  };
+
+  /* ===================== le diaporama ===================== */
+  const diapos = [...document.querySelectorAll('.diapo')];
+  const N = diapos.length;
+  const ACTES = { fil: 'Le fil', verres: 'Les verres', indice: 'Le modèle et l’indice', abbe: 'Les couleurs et l’Abbe', aberrations: 'Deux aberrations', choix: 'Le choix d’un matériau', route: 'La méthode' };
+  const CLE = 'diapos-optique-m11';
+  const $ = id => document.getElementById(id);
+  const titreDe = d => (d.querySelector('h2, h1').textContent || '').replace(/\s+/g, ' ').trim();
+  let cur = 0, rev = 0;
+
+  const maxPas = d => Math.max(0, ...[...d.querySelectorAll('[data-pas]')].map(e => +e.dataset.pas));
+
+  function rendre(d) {
+    d.querySelectorAll('[data-fig]').forEach(f => {
+      const cw = f.clientWidth || 360;
+      const W = Math.round(Math.min(760, Math.max(420, cw * 1.12)));
+      if (f._w === W) return;
+      f._w = W;
+      f.innerHTML = FIG[f.dataset.fig](W);
+    });
+  }
+
+  // progression : un segment par chapitre
+  const actes = [];
+  diapos.forEach((d, i) => {
+    const a = d.dataset.acte;
+    if (!actes.length || actes[actes.length - 1].cle !== a) actes.push({ cle: a, de: i, n: 0 });
+    actes[actes.length - 1].n++;
+  });
+  $('progres').innerHTML = actes.map(a => `<span style="--n:${a.n}" title="${ACTES[a.cle]}"><i style="--f:0"></i></span>`).join('');
+
+  function majChrome() {
+    const d = diapos[cur], m = maxPas(d);
+    d.querySelectorAll('[data-pas]').forEach(e => e.classList.toggle('vu', +e.dataset.pas <= rev));
+    $('compteur').textContent = `${cur + 1} / ${N}`;
+    $('acte').textContent = ACTES[d.dataset.acte];
+    [...$('progres').children].forEach((seg, j) => {
+      const a = actes[j], f = Math.max(0, Math.min(1, (cur - a.de + 1) / a.n));
+      seg.firstChild.style.setProperty('--f', f);
+    });
+    $('points-pas').innerHTML = m ? Array.from({ length: m }, (_, j) => `<i class="${j < rev ? 'vu' : ''}"></i>`).join('') : '';
+    $('btn-retour').disabled = cur === 0 && rev === 0;
+    $('btn-suite').textContent = cur === N - 1 && rev >= m ? 'Recommencer' : 'Suite →';
+  }
+
+  function memoriser() {
+    try { localStorage.setItem(CLE, String(cur)); } catch (e) {}
+    try { history.replaceState(null, '', '#d' + (cur + 1)); } catch (e) {}
+  }
+
+  function aller(n, tout, anime = true) {
+    n = Math.max(0, Math.min(N - 1, n));
+    diapos[cur].hidden = true;
+    cur = n;
+    const d = diapos[cur];
+    d.hidden = false;
+    d.scrollTop = 0;
+    rendre(d);
+    rev = tout ? maxPas(d) : 0;
+    majChrome();
+    d.classList.remove('entre');
+    if (anime) { void d.offsetWidth; d.classList.add('entre'); }
+    $('annonce').textContent = `Diapo ${cur + 1} sur ${N} : ${titreDe(d)}`;
+    memoriser();
+  }
+
+  // l'étape qui vient d'apparaître : si elle tombe sous le bas de la diapo, on la fait remonter, sans cacher son haut
+  function montrerPas() {
+    const d = diapos[cur], vue = d.getBoundingClientRect(), marge = 16;
+    let haut = Infinity, bas = -Infinity;
+    d.querySelectorAll(`[data-pas="${rev}"]`).forEach(e => {
+      const r = e.getBoundingClientRect();
+      if (r.height) { haut = Math.min(haut, r.top); bas = Math.max(bas, r.bottom); }
+    });
+    if (bas < 0 || bas <= vue.bottom - marge) return;
+    const dy = Math.max(0, Math.min(bas - vue.bottom + marge, haut - vue.top - marge));
+    if (dy) d.scrollBy({ top: dy, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
+
+  function suite() {
+    const m = maxPas(diapos[cur]);
+    if (rev < m) { rev++; majChrome(); montrerPas(); }
+    else if (cur < N - 1) aller(cur + 1);
+    else aller(0);
+  }
+  function retour() {
+    if (rev > 0) { rev--; majChrome(); }
+    else if (cur > 0) aller(cur - 1, true);
+  }
+
+  $('btn-suite').addEventListener('click', suite);
+  $('btn-retour').addEventListener('click', retour);
+
+  // toucher : à droite = suite, à gauche = retour; glisser aussi
+  const scene = $('scene');
+  let tx = 0, ty = 0, dernierGlisse = 0;
+  scene.addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+  scene.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy)) { dernierGlisse = Date.now(); dx < 0 ? suite() : retour(); }
+  }, { passive: true });
+  scene.addEventListener('click', e => {
+    if (e.target.closest('button, a')) return;
+    if (Date.now() - dernierGlisse < 450) return;
+    const sel = window.getSelection && window.getSelection();
+    if (sel && String(sel).length) return;
+    const r = scene.getBoundingClientRect();
+    (e.clientX - r.left) < r.width * 0.3 ? retour() : suite();
+  });
+
+  // plan
+  const plan = $('plan');
+  function ouvrirPlan() {
+    let h = '', acte = '';
+    diapos.forEach((d, i) => {
+      if (d.dataset.acte !== acte) { acte = d.dataset.acte; h += `<p class="plan-acte">${ACTES[acte]}</p>`; }
+      h += `<button type="button" class="aller" data-i="${i}"${i === cur ? ' aria-current="true"' : ''}><span>${i + 1}</span><span>${titreDe(d)}</span></button>`;
+    });
+    $('plan-liste').innerHTML = h;
+    plan.hidden = false;
+    const courant = plan.querySelector('[aria-current="true"]') || $('plan-fermer');
+    courant.focus();
+  }
+  function fermerPlan() { plan.hidden = true; $('btn-plan').focus(); }
+  $('btn-plan').addEventListener('click', ouvrirPlan);
+  $('plan-fermer').addEventListener('click', fermerPlan);
+  plan.addEventListener('click', e => {
+    const b = e.target.closest('button.aller');
+    if (b) { plan.hidden = true; aller(+b.dataset.i); return; }
+    if (e.target === plan) fermerPlan();
+  });
+
+  document.addEventListener('keydown', e => {
+    if (!plan.hidden) { if (e.key === 'Escape') fermerPlan(); return; }
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.target.closest && e.target.closest('button, a') && (e.key === ' ' || e.key === 'Enter')) return;
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); suite(); }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); retour(); }
+    else if (e.key === 'Home') { e.preventDefault(); aller(0); }
+    else if (e.key === 'End') { e.preventDefault(); aller(N - 1, true); }
+  });
+
+  let minuterie = 0;
+  window.addEventListener('resize', () => {
+    clearTimeout(minuterie);
+    minuterie = setTimeout(() => { rendre(diapos[cur]); majChrome(); }, 150);
+  });
+
+  // reprendre là où on était
+  $('reprendre').addEventListener('click', e => { aller(+e.currentTarget.dataset.i); });
+
+  function demarrer(data) {
+    let n = 0, tout = false;
+    const m = /^#d(\d+)$/.exec(location.hash || '');
+    if (data && Number.isInteger(data.cur)) { n = data.cur; tout = true; }
+    else if (m) n = +m[1] - 1;
+    else {
+      let garde = null;
+      try { garde = localStorage.getItem(CLE); } catch (e) {}
+      const g = parseInt(garde, 10);
+      if (g > 0 && g < N) {
+        const b = $('reprendre');
+        b.dataset.i = g;
+        b.textContent = `Reprendre à la diapo ${g + 1} : ${titreDe(diapos[g])}`;
+        b.hidden = false;
+      }
+    }
+    aller(n, tout, false);
+  }
+
+  const hot = window.claude && window.claude.hot;
+  if (hot && typeof hot.snapshot === 'function') hot.snapshot(() => ({ cur }));
+  if (hot && typeof hot.ready === 'function') hot.ready(demarrer);
+  else demarrer((hot && hot.data) || {});
+})();
+</script>
+
+<!-- notes-survol:debut · Mes notes du Survol (3 nov. 2026) : source unique Guides/_commun/notes-survol.html, posée dans chaque diaporama par outils/notes_survol.py. Le groupe (Convergence) vit dans survol-groupe.js, chargé seulement à la demande. -->
+<style id="notes-survol-css">
+/* une colonne à droite qui prend sa place dès 1200 px (les diapos se redessinent dans les ≥ 860 px qui restent :
+   audit sans problème) ; de 900 à 1199 px, le même panneau passe par-dessus la droite de la diapo (à 900 px, une
+   colonne laissait 560 px et faisait déborder deux diapos) ; au téléphone, une feuille par-dessus le bas.
+   Réduite, elle se rouvre par « ✎ Notes » en haut. */
+:root { --ns-w: 340px; }
+body.ns-dock { padding-right: var(--ns-w); }
+.ns-bouton { min-height: 36px; padding: 0 12px; border-radius: 9px; border: 1px solid var(--trait); background: var(--fond-2); color: var(--encre); font: inherit; font-size: var(--t-s); font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; position: relative; }
+.ns-bouton[aria-expanded="true"] { background: var(--fond); box-shadow: inset 0 0 0 1px var(--encre); }
+.ns-bouton .ns-point { width: 7px; height: 7px; border-radius: 50%; background: var(--encre); }
+.ns-bouton .ns-point[hidden] { display: none; }
+.ns-bouton:focus-visible, .ns-panneau button:focus-visible, .ns-texte:focus-visible { outline: 3px solid var(--encre); outline-offset: 2px; }
+.ns-panneau { position: fixed; top: 0; right: 0; bottom: 0; width: var(--ns-w); z-index: 15; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px;
+  padding: calc(12px + env(safe-area-inset-top, 0px)) max(14px, env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) 14px;
+  background: var(--fond-2); color: var(--encre); border-left: 1px solid var(--trait); font: 400 var(--t-s)/1.45 var(--f-texte); }
+.ns-panneau[hidden] { display: none; }
+body:not(.ns-dock) .ns-panneau { box-shadow: -10px 0 30px rgba(0, 0, 0, .22); }
+.ns-tete { display: flex; align-items: center; gap: 8px; }
+.ns-titre { margin: 0; flex: 1; min-width: 0; font-size: var(--t-s); font-weight: 800; letter-spacing: .02em; }
+.ns-ou { margin: 0; font-size: var(--t-xs); color: var(--doux); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ns-texte { flex: 1; min-height: 120px; width: 100%; box-sizing: border-box; resize: none; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--trait); background: var(--fond); color: var(--encre); font: inherit; font-size: var(--t-s); line-height: 1.5; }
+.ns-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.ns-panneau button { min-height: 38px; padding: 0 12px; border-radius: 9px; border: 1px solid var(--trait); background: var(--fond); color: var(--encre); font: inherit; font-size: var(--t-s); font-weight: 700; cursor: pointer; }
+.ns-panneau .ns-reduire { min-width: 38px; padding: 0 10px; }
+.ns-etat { margin: 0; min-height: 1.3em; font-size: var(--t-xs); color: var(--doux); }
+/* Convergence : le bouton du haut, l'interrupteur « Notes du groupe », et la place des lignes (survol-groupe.js les dessine) */
+.ns-cv svg { width: 22px; height: 11px; flex: none; fill: currentColor; stroke: currentColor; stroke-width: 1.6; }
+.ns-panneau .ns-sw { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; min-height: 30px; padding: 0 2px; border: 0; background: none; font-size: var(--t-xs); }
+.ns-sw i { position: relative; flex: none; width: 32px; height: 18px; border-radius: 9px; background: var(--trait); }
+.ns-sw i::after { content: ''; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--fond-2); box-shadow: 0 0 0 1px var(--doux); }
+.ns-sw[aria-checked="true"] i { background: var(--encre); }
+.ns-sw[aria-checked="true"] i::after { transform: translateX(14px); box-shadow: none; }
+.ns-lignes { flex: 1; min-height: 120px; overflow: auto; display: flex; flex-direction: column; gap: 6px; }
+.ns-garde { margin: 0; flex: 1; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--trait); background: var(--fond); white-space: pre-wrap; overflow-wrap: anywhere; font-size: var(--t-s); line-height: 1.5; }
+/* le sablier seul : son bouton est ici, tout le reste dans survol-groupe.js, chargé au premier clic ou s'il est déjà allumé */
+.ns-sablier[hidden] { display: none; }
+.ns-sablier > svg { width: 12px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ns-sablier > svg.sablier-mini { width: 11px; stroke: none; }
+.ns-sablier .ns-temps { font-variant-numeric: tabular-nums; }
+.ns-sablier .ns-temps:empty { display: none; }
+.ns-sablier[aria-pressed="true"] .ns-mot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 899px) {
+  .ns-panneau { top: auto; left: 0; width: auto; height: min(52vh, 420px); border-left: 0; border-top: 1px solid var(--trait); border-radius: 14px 14px 0 0;
+    box-shadow: 0 -10px 30px rgba(0, 0, 0, .22); padding-left: max(14px, env(safe-area-inset-left, 0px)); }
+}
+/* au téléphone, le bouton Convergence prend sa place : le retour à l'atelier se coupe plutôt que de passer dessous */
+@media (max-width: 480px) {
+  .haut:has(.ns-cv:not([hidden])) .haut-gauche { flex: 1 1 0; }
+  .haut:has(.ns-cv:not([hidden])) .marque { display: none; }
+  .haut:has(.ns-cv:not([hidden])) .vers-banc { flex: 0 1 auto; min-width: 0; display: block; line-height: 34px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+}
+@media (max-width: 899px) {
+  .ns-cv .ns-mot, .ns-sablier .ns-mot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+@media (max-width: 600px) {
+  .ns-bouton { padding: 0 10px; }
+  .ns-bouton .ns-mot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+/* au plus petit téléphone, le décompte seul : le sablier ne pousse pas le retour à l'atelier hors de la barre */
+@media (max-width: 480px) { .ns-sablier[aria-pressed="true"] > svg { display: none; } }
+@media (max-width: 359px) { .haut-droite { gap: 6px; } .ns-bouton { padding: 0 8px; } }
+@media print { .ns-panneau, .ns-bouton { display: none !important; } body.ns-dock { padding-right: 0; } }
+</style>
+<script id="notes-survol">
+(() => {
+  'use strict';
+  const diapos = [...document.querySelectorAll('.diapo')];
+  if (!diapos.length || document.getElementById('ns-panneau')) return;
+  const fichier = (decodeURIComponent(location.pathname.split('/').pop() || '') || 'diapos').replace(/\.html?$/i, '') || 'diapos';
+  const CLE = 'survol-notes:' + fichier, CLE_OUVERT = 'survol-notes-ouvert';
+  const lire = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const ecrire = (k, v) => { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } };
+  const net = s => String(s || '').replace(/\s+/g, ' ').trim();
+  const titreDe = d => net((d.querySelector('h2, h1') || {}).textContent) || '';
+  const titreDiapo = net(document.title).replace(/^Survol\s*·\s*/i, '') || fichier;
+
+  /* une note par diapo, rangée sous le titre de la diapo (elle suit sa diapo si l'ordre change) ;
+     deux titres pareils : le second prend son numéro */
+  const vus = {};
+  const cles = diapos.map((d, i) => { let k = titreDe(d) || 'Diapo ' + (i + 1); if (vus[k]) k += ' (' + (i + 1) + ')'; vus[k] = 1; return k; });
+  let notes = {};
+  try { notes = JSON.parse(lire(CLE) || '{}') || {}; } catch (e) { notes = {}; }
+  const texteDe = i => (notes[cles[i]] && notes[cles[i]].x) || '';
+  const cur = () => Math.max(0, diapos.findIndex(d => !d.hidden));
+
+  /* le bouton, en haut à droite, à côté du plan */
+  const haut = document.querySelector('.haut-droite') || document.querySelector('.haut');
+  const bouton = document.createElement('button');
+  bouton.type = 'button'; bouton.className = 'ns-bouton'; bouton.id = 'ns-bouton';
+  bouton.setAttribute('aria-controls', 'ns-panneau'); bouton.setAttribute('aria-expanded', 'false');
+  bouton.title = 'Mes notes : une note par diapo, gardée sur cet appareil';
+  bouton.innerHTML = '<span aria-hidden="true">✎</span><span class="ns-mot">Notes</span><i class="ns-point" hidden></i>';
+  if (haut) haut.insertBefore(bouton, haut.firstChild); else document.body.appendChild(bouton);
+
+  const p = document.createElement('aside');
+  p.className = 'ns-panneau'; p.id = 'ns-panneau'; p.hidden = true; p.setAttribute('aria-labelledby', 'ns-titre');
+  p.innerHTML =
+    '<div class="ns-tete"><h2 class="ns-titre" id="ns-titre">✎ Mes notes</h2>' +
+    '<button type="button" class="ns-reduire" aria-label="Réduire les notes" title="Réduire (Échap)">—</button></div>' +
+    '<button type="button" class="ns-sw" id="ns-sw" role="switch" aria-checked="false" hidden><i></i><span>Notes du groupe</span></button>' +
+    '<p class="ns-ou" id="ns-ou"></p>' +
+    '<label class="ns-ou" for="ns-texte" hidden>Note de cette diapo</label>' +
+    '<textarea class="ns-texte" id="ns-texte" spellcheck="true" placeholder="Ta note sur cette diapo : ce que tu retiens, une question pour le cours…"></textarea>' +
+    '<div class="ns-lignes" id="ns-lignes" hidden></div>' +
+    '<div class="ns-actions"><button type="button" data-ns="une" title="Enregistre la note de cette diapo en fichier .txt sur ton appareil">Enregistrer</button>' +
+    '<button type="button" data-ns="toutes" title="Enregistre les notes de toutes les diapos en un seul fichier .txt">Tout enregistrer</button>' +
+    '<button type="button" data-ns="copier" title="Ajoute les notes du groupe de cette diapo à ta note à toi" hidden>Copier dans mes notes</button></div>' +
+    '<p class="ns-etat" id="ns-etat" aria-live="polite">Tes notes restent sur cet appareil.</p>';
+  document.body.appendChild(p);
+  const zone = p.querySelector('#ns-texte'), ou = p.querySelector('#ns-ou'), etat = p.querySelector('#ns-etat'), point = bouton.querySelector('.ns-point');
+  const lignes = p.querySelector('#ns-lignes'), sw = p.querySelector('#ns-sw'), titreP = p.querySelector('#ns-titre'), copier = p.querySelector('[data-ns="copier"]');
+
+  let ici = -1, tempo = 0;
+  const dire = t => { etat.textContent = t; };
+
+  /* la source des notes montrées : null, mes notes ; sinon le groupe en direct (vivant, survol-groupe.js) ou la dernière
+     copie gardée ici après une séance. Une source : {lignes(i) → textes, peindre(i), avant() : écrire ce qui attend, focus()} */
+  const CLE_G = 'survol-notes-groupe:' + fichier;
+  let source = null, vivant = null;
+  const texteG = i => source ? source.lignes(i).filter(x => x.trim()).join('\n') : '';
+  const majPoint = () => { point.hidden = !(source ? texteG(ici) : texteDe(ici)).trim(); };
+  function copieGardee() {
+    let c = null;
+    try { c = JSON.parse(lire(CLE_G) || 'null'); } catch (e) {}
+    if (!c || !c.n) return null;
+    return {
+      lignes: i => (c.n[cles[i]] && c.n[cles[i]].l) || [],
+      peindre(i) {
+        lignes.textContent = '';
+        const d = document.createElement('p'); d.className = 'ns-garde';
+        d.textContent = this.lignes(i).join('\n') || 'Aucune note du groupe sur cette diapo.';
+        lignes.appendChild(d);
+      }
+    };
+  }
+  /* hors d'un groupe, l'interrupteur n'apparaît que s'il reste une copie : les notes du groupe survivent à la séance */
+  function majInterrupteur() {
+    const c = !vivant && copieGardee(), dit = sw.querySelector('span');
+    sw.hidden = !vivant && !c;
+    dit.textContent = vivant ? 'Notes du groupe' : 'Copie des notes du groupe';
+    sw.title = vivant ? 'Les notes de tout le groupe sur cette diapo, ligne par ligne' : 'Les notes du groupe de ta dernière séance, gardées sur cet appareil';
+  }
+  function montrerSource(s) {
+    if (tempo) garder();
+    if (source && source.avant) source.avant();
+    source = s;
+    zone.hidden = !!s; lignes.hidden = !s; copier.hidden = !s;
+    sw.setAttribute('aria-checked', String(!!s));
+    titreP.textContent = s ? '✎ Notes du groupe' : '✎ Mes notes';
+    if (s) s.peindre(ici);
+    majPoint();
+    dire(s ? (s === vivant ? 'Tout le groupe voit ces lignes en direct.' : 'Une copie, gardée sur cet appareil.') : 'Tes notes restent sur cet appareil.');
+  }
+  function garder() {
+    clearTimeout(tempo); tempo = 0;
+    if (ici < 0) return;
+    const k = cles[ici], x = zone.value;
+    if (x.trim()) notes[k] = { i: ici + 1, x, m: new Date().toISOString() }; else delete notes[k];
+    dire(ecrire(CLE, JSON.stringify(notes)) ? 'Gardée sur cet appareil.' : 'Impossible de garder la note ici : enregistre-la en fichier.');
+    majPoint();
+  }
+  const surDiapo = [];
+  function suivre() {
+    const n = cur();
+    if (n === ici) return;
+    if (tempo) garder();
+    ici = n;
+    zone.value = texteDe(n);
+    ou.textContent = 'Diapo ' + (n + 1) + ' sur ' + diapos.length + ' · ' + (titreDe(diapos[n]) || '');
+    if (source) source.peindre(n);
+    majPoint();
+    surDiapo.forEach(f => f(n));
+  }
+  zone.addEventListener('input', () => { clearTimeout(tempo); tempo = setTimeout(garder, 400); });
+  zone.addEventListener('blur', () => { if (tempo) garder(); });
+
+  /* enregistrer en .txt : la diapo, ou toutes celles qui ont une note */
+  const dateLisible = () => new Date().toLocaleString('fr-CA', { dateStyle: 'long', timeStyle: 'short' });
+  function telecharger(nom, texte) {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['﻿' + texte.replace(/\r?\n/g, '\r\n')], { type: 'text/plain;charset=utf-8' }));
+    a.download = nom; a.style.display = 'none';
+    document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  }
+  function une() {
+    if (tempo) garder();
+    if (source && source.avant) source.avant();
+    const n = cur(), x = (source ? texteG(n) : zone.value).trim(), nom = (source ? 'notes-groupe-' : 'notes-') + fichier + '-diapo-' + (n + 1) + '.txt';
+    if (!x) { dire(source ? 'Cette diapo n’a pas encore de notes du groupe.' : 'Cette diapo n’a pas encore de note.'); return; }
+    telecharger(nom, 'Survol · ' + titreDiapo + '\n' + (source ? 'Notes du groupe · ' : '') + 'Diapo ' + (n + 1) + ' sur ' + diapos.length + ' · ' + titreDe(diapos[n]) + '\n' + dateLisible() + '\n\n' + x + '\n');
+    dire('Fichier enregistré : ' + nom);
+  }
+  function toutes() {
+    if (tempo) garder();
+    if (source && source.avant) source.avant();
+    const avec = diapos.map((d, i) => ({ i, x: (source ? texteG(i) : texteDe(i)).trim() })).filter(o => o.x), nom = (source ? 'notes-groupe-' : 'notes-') + fichier + '.txt';
+    if (!avec.length) { dire('Aucune note à enregistrer pour l’instant.'); return; }
+    const corps = avec.map(o => '── Diapo ' + (o.i + 1) + ' · ' + titreDe(diapos[o.i]) + '\n\n' + o.x).join('\n\n');
+    telecharger(nom, 'Survol · ' + titreDiapo + '\n' + (source ? 'Notes du groupe, ' : 'Mes notes, ') + avec.length + ' diapo' + (avec.length > 1 ? 's' : '') + ' sur ' + diapos.length + ' · ' + dateLisible() + '\n\n' + corps + '\n');
+    dire('Fichier enregistré : ' + nom + ' (' + avec.length + ' diapo' + (avec.length > 1 ? 's' : '') + ')');
+  }
+  /* « Copier dans mes notes » : les lignes du groupe de cette diapo, ajoutées à ma note */
+  function copierDansMes() {
+    if (source && source.avant) source.avant();
+    const n = cur(), x = texteG(n).trim(), a = texteDe(n).trim();
+    if (!x) { dire('Cette diapo n’a pas encore de notes du groupe.'); return; }
+    if (a.includes(x)) { dire('Ces lignes sont déjà dans tes notes.'); return; }
+    notes[cles[n]] = { i: n + 1, x: a ? a + '\n\n' + x : x, m: new Date().toISOString() };
+    zone.value = notes[cles[n]].x;
+    dire(ecrire(CLE, JSON.stringify(notes)) ? 'Copié dans tes notes de cette diapo.' : 'Impossible de garder la note ici : enregistre-la en fichier.');
+  }
+
+  /* ouvrir, réduire, et la place : en colonne dès 1200 px (les diapos se redessinent), par-dessus en dessous */
+  const large = matchMedia('(min-width: 1200px)');
+  const memo = lire(CLE_OUVERT);
+  let ouvert = memo === '1' ? true : memo === '0' ? false : large.matches;
+  function placer(focus) {
+    p.hidden = !ouvert;
+    bouton.setAttribute('aria-expanded', String(ouvert));
+    const dock = ouvert && large.matches;
+    document.body.classList.toggle('ns-ouvert', ouvert);
+    if (document.body.classList.contains('ns-dock') !== dock) {
+      document.body.classList.toggle('ns-dock', dock);
+      setTimeout(() => window.dispatchEvent(new Event('resize')), 0);      // le diaporama redessine ses figures à la nouvelle largeur
+    }
+    if (ouvert) { suivre(); if (focus) { if (source && source.focus) source.focus(); else zone.focus(); } }
+  }
+  function basculer(v, focus) { if (!v && tempo) garder(); ouvert = v; ecrire(CLE_OUVERT, v ? '1' : '0'); placer(focus); }
+  bouton.addEventListener('click', e => { e.stopPropagation(); basculer(!ouvert, !ouvert); });
+  p.querySelector('.ns-reduire').addEventListener('click', () => { basculer(false); bouton.focus(); });
+  p.querySelector('[data-ns="une"]').addEventListener('click', une);
+  p.querySelector('[data-ns="toutes"]').addEventListener('click', toutes);
+  copier.addEventListener('click', copierDansMes);
+  sw.addEventListener('click', () => {
+    const on = !source;
+    montrerSource(on ? vivant || copieGardee() : null);
+    if (vivant && vivant.memo) vivant.memo(on);
+    if (on && source && source.focus) source.focus();
+  });
+  /* les touches tapées dans les notes ne font pas avancer le diaporama */
+  p.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { e.preventDefault(); basculer(false); bouton.focus(); }
+    e.stopPropagation();
+  });
+  p.addEventListener('click', e => e.stopPropagation());
+  if (large.addEventListener) large.addEventListener('change', () => placer(false));
+  diapos.forEach(d => new MutationObserver(suivre).observe(d, { attributes: true, attributeFilter: ['hidden'] }));
+  window.addEventListener('pagehide', () => { if (tempo) garder(); });
+
+  ici = -1; suivre(); placer(false);
+  majInterrupteur();
+
+  /* Convergence : suivre le Survol à plusieurs. Tout le groupe vit dans survol-groupe.js, copié à la racine du site et chargé
+     seulement ici : seul·e, aucun appel au relais. Dans Claude il n'y a pas de relais, donc pas de bouton ; si le fichier ne se
+     charge pas, le bouton s'efface et les notes continuent. Un lien ?cv=<salle>, ou un rechargement en plein groupe, le charge. */
+  if (window.claude) return;
+  const cv = document.createElement('button');
+  cv.type = 'button'; cv.className = 'ns-bouton ns-cv'; cv.id = 'ns-cv';
+  cv.title = 'Convergence : suivre ce Survol à plusieurs, chacun sur son appareil';
+  cv.setAttribute('aria-label', cv.title);
+  cv.innerHTML = '<svg viewBox="0 0 26 12" aria-hidden="true"><circle cx="4" cy="6" r="3"/><circle cx="22" cy="6" r="3"/><path d="M7.5 6h11"/></svg><span class="ns-mot">Convergence</span>';
+  const sb = document.createElement('button');
+  sb.type = 'button'; sb.className = 'ns-bouton ns-sablier'; sb.id = 'ns-sablier';
+  sb.title = 'Sablier : des pauses entre les diapos';
+  sb.setAttribute('aria-label', sb.title); sb.setAttribute('aria-haspopup', 'dialog');
+  sb.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3v3c0 3 3.5 4.5 5 6-1.5 1.5-5 3-5 6v3M17 3v3c0 3-3.5 4.5-5 6 1.5 1.5 5 3 5 6v3"/></svg><span class="ns-mot">Sablier</span><span class="ns-temps"></span>';
+  if (haut) { haut.insertBefore(sb, bouton); haut.insertBefore(cv, bouton); } else { document.body.appendChild(sb); document.body.appendChild(cv); }
+  const API = {
+    fichier, diapos, cles, titreDe, titreDiapo, lignes, bouton: cv, sablier: sb, lire, ecrire, cur, dire, majPoint, CLE_G,
+    surDiapo: f => surDiapo.push(f),
+    /* le groupe arrive ou repart : o = sa source, ou null */
+    groupe(o) { vivant = o; if (!o && source && source.vivant) montrerSource(null); majInterrupteur(); },
+    montrer: montrerSource, source: () => source
+  };
+  let chargement = null;
+  function chargerGroupe() {
+    if (!chargement) chargement = new Promise((ok, non) => {
+      const sources = (/^https?:$/.test(location.protocol) ? ['survol-groupe.js'] : []).concat('https://zexonis.github.io/Lumiere/survol-groupe.js');
+      const essai = k => {
+        if (k >= sources.length) { chargement = null; non(new Error('groupe')); return; }
+        const s = document.createElement('script');
+        s.src = sources[k];
+        s.onload = () => { if (window.SurvolGroupe) ok(window.SurvolGroupe.brancher(API)); else essai(k + 1); };
+        s.onerror = () => { s.remove(); essai(k + 1); };
+        document.head.appendChild(s);
+      };
+      essai(0);
+    });
+    return chargement;
+  }
+  const rate = () => { cv.hidden = true; sb.hidden = true; };
+  cv.addEventListener('click', () => chargerGroupe().then(g => g.ouvrir(), rate));
+  sb.addEventListener('click', () => chargerGroupe().then(g => g.sablier(), rate));
+  let salle = '', repris = false;
+  try { salle = (new URLSearchParams(location.search).get('cv') || '').toLowerCase(); repris = !!sessionStorage.getItem('survol-cv:' + fichier); } catch (e) {}
+  let allume = false;
+  try { allume = !!(JSON.parse(lire('lumiere-sablier')) || {}).on; } catch (e) {}
+  if (/^[a-z0-9]{6}$/.test(salle) || repris) chargerGroupe().then(g => g.arriver(salle), rate);
+  else if (allume) chargerGroupe().catch(rate);
+})();
+</script>
+<!-- notes-survol:fin -->
+<script>
+(() => {
+  const ICI = '9c2452e700e2';
+  let montre = false;
+  const verifier = () => {
+    if(montre || location.protocol === 'file:') return;
+    fetch('version.json?_=' + Date.now(), {cache:'no-store'}).then(r => r.ok ? r.json() : null).then(v => {
+      if(!v || !v.version || v.version === ICI || montre) return;
+      montre = true;
+      const b = document.createElement('div');
+      b.setAttribute('role', 'status');
+      b.style.cssText = 'position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:400;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 24px);padding:9px 10px 9px 14px;border-radius:12px;background:#0B0F1A;color:#F3F5FB;border:1px solid #9BF25C;font:600 14.5px system-ui,sans-serif;box-shadow:0 12px 32px rgba(0,0,0,.4)';
+      const t = document.createElement('span'); t.textContent = 'Une nouvelle version de Lumière est prête.';
+      const k = document.createElement('button'); k.type = 'button'; k.textContent = 'Recharger';
+      k.style.cssText = 'border:0;border-radius:999px;padding:6px 14px;background:#9BF25C;color:#05070D;font:700 14px system-ui,sans-serif;cursor:pointer';
+      k.addEventListener('click', () => location.reload());
+      b.append(t, k); document.body.appendChild(b);
+    }).catch(() => {});
+  };
+  window.addEventListener('load', verifier);
+  document.addEventListener('visibilitychange', () => { if(!document.hidden) verifier(); });
+})();
+</script>
+</body></html>
