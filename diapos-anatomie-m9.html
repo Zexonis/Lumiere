@@ -1,0 +1,1581 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Survol · Anatomie, champ visuel</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<!--
+  Survol · Anatomie et physiologie oculaires (SCI 23545), module 9 : le champ visuel, et les voies visuelles avec leurs déficits à
+  différents niveaux. Écrit le 6 déc. 2026.
+  Pourquoi ce fichier est dans UA3-Anatomie alors que le module porte le numéro 9 : la prof a retiré cette matière de l'examen de l'UA2
+  (« seront remis à une autre évaluation », « Je vais évaluer ceci en UA3 »). Le Survol vit donc à côté de l'exerciseur d'Anatomie UA3
+  (drill-anatomie-ua3.html, section « Voies visuelles et champ visuel »), qui reprend les familles de l'UA2 sur ce sujet.
+  Contenu : uniquement Guides/UA2-Anatomie/distilled/anat-m09_distilled.md (moteur I1, I2; coffre CF1 à CF5) et analyse/anat-m09_kc.md
+  (méprises nommées); le rappel des voies (diapos 7 à 9) vient de anat-m08_distilled.md, partie voies visuelles seulement, et la méprise
+  « le tractus gauche serait l'œil gauche » de anat-m08_kc.md. Les registres anat-m09_ledger.md et anat-m08_ledger.md ont seulement servi
+  à vérifier un fait. Aucun fait nouveau; un trou du cours reste un trou.
+  Codes des sources (jamais affichés, comme le veut le format) : en commentaire au-dessus de chaque diapo.
+  Valeurs et liens déduits, signalés sur leur diapo (.note) : la papille du côté du nez, lue sur les figures 9A2 et 9A12 (diapo 3);
+  la réponse de 9A10, que la diapo n'écrit pas, et « un seul œil » (diapo 11); l'ordre des relevés du glaucome lu comme une évolution
+  (diapo 12); « en altitude », non défini, le dessin reprend le relevé (diapo 13); le côté droit de la lésion des anomalies 3 et 4, lu sur
+  la figure et sur M8 B4 (diapo 16); la différence entre 3 et 4, lue sur la figure (diapo 17); la démarche à rebours en trois questions
+  (diapo 18); les deux inversions à la fois (diapo 20). Aucune valeur calculée : il n'y a pas de nombre au module.
+  Dessins : les pertes des relevés aux anomalies 3 et 4 suivent la lecture du registre (« bord vertical en haut, oblique en bas »);
+  l'arc du glaucome est la forme de l'exerciseur et du Survol de TO, module 10 (une illustration, pas un relevé de la prof).
+  Laissés de côté, exprès : CF6 (le projet de l'UA2) et CF7 (le format de l'examen de l'UA2); les neuf noms des relevés du glaucome
+  (non définis, à vérifier n° 5); le lien entre l'ordre des fibres et les pertes en arc (déduit, à vérifier n° 5); la tache aveugle du
+  champ normal (sans étiquette, à vérifier n° 8); le nom des deux lentilles (à vérifier n° 12); la colline de l'île (hors cours, n° 13);
+  qui a écrit 9B1 et le 2e rang de sa barre (n° 10); les muscles oculo-moteurs et la triade (n° 14); les questions q5 et q9 du projet;
+  la gaine du nerf optique et le liquide céphalo-rachidien (étiquettes anglaises de 9A11); les colliculus du module 8.
+  Moteur, styles et navigation : copiés tels quels de UA2-Tests-Ophtalmiques/diapos-to-m8.html; seuls changent ACTES, CLE, les couleurs,
+  les diapos et les schémas. Les voies vues du dessus, les relevés et les bandes reprennent le Survol de TO, module 10, et l'exerciseur;
+  le vocabulaire suit l'anatomie.
+  Règles du format : une idée par diapo; le schéma porte l'idée; exemples résolus, révélés pas à pas; une seule phrase « À retenir »;
+  au plus un piège, et seulement une méprise des cartes KC; aucune citation de source ni point en attente; un seul bouton utile : Suite.
+  Code couleur constant, celui de l'anatomie, module 8, plus les relevés :
+  jaune pâle = la lumière   vert = la rétine temporale de OS, reste à gauche   orange = la rétine temporale de OD, reste à droite
+  bleu = la rétine nasale des deux yeux, croise au chiasma   blanc = le champ conservé   noir = le champ perdu (la légende de la prof)
+  rose = la lésion, l'endroit atteint. Le tissu, le cortex, les yeux et la papille sont neutres.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap">
+<style>
+/* Mise en page : une salle d'examen dans la pénombre. Une diapo = un écran; le schéma à gauche, le texte à droite
+   sur grand écran, empilés sur téléphone; barre de progression par chapitre en haut, Suite en bas. */
+:root {
+  --fond: #0c1727;
+  --fond-2: #13233a;
+  --trait: #2a3f5c;
+  --encre: #e9eff7;
+  --doux: #9aabc2;
+  --vert: #76d68f;
+  --ora: #f4a640;
+  --bleu: #58b8f6;
+  --rayon: #f3e2a0;
+  --lesion: #ff5c9d;
+  --tissu: #1c2d46;
+  --vu: #d3dce8;
+  --perte: #060b14;
+  --axe: #7d8ea4;
+  --voile: rgba(5, 10, 20, .74);
+  --f-titre: "Bricolage Grotesque", "Lexend", system-ui, sans-serif;
+  --f-texte: "Lexend", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-chiffre: "Lexend", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --t-xs: .76rem;
+  --t-s: .92rem;
+  --t-m: clamp(.98rem, .93rem + .28vw, 1.1rem);
+  --t-l: clamp(1.12rem, 1rem + .55vw, 1.42rem);
+  --t-xl: clamp(1.5rem, 1.08rem + 1.9vw, 2.55rem);
+  --t-xxl: clamp(2.1rem, 1.3rem + 3.8vw, 3.9rem);
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --fond: #f2f5f9; --fond-2: #ffffff; --trait: #cdd8e5; --encre: #10203a; --doux: #50617a;
+    --vert: #1c7a3e; --ora: #b25a00; --bleu: #0b6cb3; --rayon: #9a7400; --lesion: #b8145f; --tissu: #dde4ee;
+    --vu: #ffffff; --perte: #1f242c; --axe: #8a99ab;
+    --voile: rgba(226, 233, 242, .82); color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --fond: #f2f5f9; --fond-2: #ffffff; --trait: #cdd8e5; --encre: #10203a; --doux: #50617a;
+  --vert: #1c7a3e; --ora: #b25a00; --bleu: #0b6cb3; --rayon: #9a7400; --lesion: #b8145f; --tissu: #dde4ee;
+  --vu: #ffffff; --perte: #1f242c; --axe: #8a99ab;
+  --voile: rgba(226, 233, 242, .82); color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; }
+body {
+  margin: 0; overflow: hidden;
+  background: var(--fond); color: var(--encre);
+  font: 400 var(--t-m)/1.45 var(--f-texte);
+  font-variant-numeric: tabular-nums;
+}
+.app {
+  height: 100%; max-width: 1180px; margin: 0 auto;
+  display: flex; flex-direction: column;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible, .diapo:focus-visible { outline: 3px solid var(--encre); outline-offset: 2px; }
+b { font-weight: 700; }
+sub { font-size: .7em; }
+
+/* ---- barre du haut ---- */
+.haut { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 10px 6px; }
+.marque { margin: 0; font-size: var(--t-xs); font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--doux); min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.marque span { color: var(--encre); }
+.haut-droite { display: flex; align-items: center; gap: 10px; flex: none; }
+.haut-gauche { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.vers-banc { flex: none; display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; border-radius: 9px; border: 1px solid var(--trait); background: var(--fond-2); color: var(--encre); font-size: var(--t-s); font-weight: 700; text-decoration: none; }
+.vers-banc:focus-visible, .retiens a:focus-visible { outline: 3px solid var(--encre); outline-offset: 2px; }
+.retiens a { color: inherit; text-underline-offset: 4px; }
+.compteur { font-family: var(--f-chiffre); font-size: var(--t-s); color: var(--doux); font-variant-numeric: tabular-nums; }
+.btn-plan { min-height: 36px; padding: 0 12px; border-radius: 9px; border: 1px solid var(--trait); background: var(--fond-2); font-size: var(--t-s); font-weight: 700; }
+.progres { display: flex; gap: 4px; height: 4px; margin-bottom: 6px; }
+.progres span { flex: var(--n) 1 0; background: var(--trait); border-radius: 2px; position: relative; overflow: hidden; }
+.progres i { position: absolute; inset: 0 auto 0 0; width: calc(var(--f) * 100%); background: var(--encre); transition: width .25s ease; }
+
+/* ---- la scène et les diapos ---- */
+.scene { flex: 1; position: relative; min-height: 0; }
+.diapo { position: absolute; inset: 0; overflow-y: auto; display: flex; flex-direction: column; }
+.cadre { margin-block: auto; padding-block: 8px 18px; display: flex; flex-direction: column; gap: 14px; width: 100%; }
+.diapo.entre .cadre { animation: entre .3s ease both; }
+@keyframes entre { from { opacity: 0; transform: translateY(8px); } }
+.kicker { margin: 0; font-size: var(--t-xs); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--doux); }
+h1, h2, h3 { font-family: var(--f-titre); font-weight: 700; letter-spacing: -.01em; line-height: 1.06; margin: 0; text-wrap: balance; }
+h1 { font-size: var(--t-xxl); font-weight: 800; max-width: 15ch; }
+h2 { font-size: var(--t-xl); max-width: 26ch; }
+.corps { display: grid; gap: 16px 36px; align-items: center; }
+@media (min-width: 880px) { .corps { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); } .corps.plein { grid-template-columns: minmax(0, 1fr); } }
+.visuel { margin: 0; min-width: 0; }
+.visuel svg { display: block; width: 100%; height: auto; max-height: 56vh; }
+.texte { min-width: 0; display: flex; flex-direction: column; gap: 10px; max-width: 62ch; }
+.texte p { margin: 0; }
+.note { color: var(--doux); font-size: var(--t-s); }
+.sous { font-weight: 700; }
+.etapes { margin: 0; padding: 0; list-style: none; counter-reset: e; display: flex; flex-direction: column; gap: 8px; }
+.etapes li { counter-increment: e; display: grid; grid-template-columns: 1.8em minmax(0, 1fr); gap: 8px; align-items: baseline; }
+.etapes li::before { content: counter(e); font-family: var(--f-chiffre); font-weight: 700; font-size: .8em; width: 1.75em; height: 1.75em; display: inline-grid; place-items: center; border-radius: 50%; border: 1.5px solid var(--doux); color: var(--doux); }
+.points { margin: 0; padding-left: 1.15em; display: flex; flex-direction: column; gap: 8px; }
+.piege { font-size: var(--t-s); padding: 8px 12px; border: 1.5px dashed var(--trait); border-radius: 8px; }
+.piege b:first-child { font-size: var(--t-xs); text-transform: uppercase; letter-spacing: .08em; margin-right: 8px; color: var(--doux); }
+.retiens { margin: 0; font-weight: 700; font-size: var(--t-l); line-height: 1.3; text-wrap: balance; padding-top: 12px; border-top: 1px solid var(--trait); }
+.retiens > span:first-child { display: block; font-size: var(--t-xs); letter-spacing: .08em; text-transform: uppercase; color: var(--doux); margin-bottom: 4px; }
+/* les mots colorés : une couleur, un sens (voir la couverture) */
+.k-vert { color: var(--vert); } .k-ora { color: var(--ora); } .k-bleu { color: var(--bleu); } .k-lum { color: var(--rayon); } .k-lesion { color: var(--lesion); }
+
+/* pas à pas */
+[data-pas] { transition: opacity .28s ease; }
+[data-pas]:not(.vu) { opacity: 0; visibility: hidden; }
+
+/* ---- couverture ---- */
+.chapeau { margin: 0; font-size: var(--t-l); color: var(--doux); max-width: 38ch; }
+.meta { margin: 0; font-family: var(--f-chiffre); font-size: var(--t-s); color: var(--doux); }
+.code { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; font-size: var(--t-s); }
+.code li { display: flex; align-items: center; gap: 10px; }
+.code li::before { content: ""; width: 14px; height: 14px; border-radius: 4px; background: var(--c); flex: none; }
+.code li.c-vu::before, .code li.c-perte::before { box-shadow: inset 0 0 0 1.5px var(--doux); }
+.reprendre { align-self: flex-start; min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--trait); background: var(--fond-2); font-weight: 700; }
+.astuce { margin: 0; font-size: var(--t-s); color: var(--doux); }
+
+/* ---- la carte finale ---- */
+.carte-grille { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (min-width: 900px) { .carte-grille { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.fiche { padding: 12px; border: 1px solid var(--trait); border-radius: 12px; background: var(--fond-2); display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.fiche p { margin: 0; }
+.fiche-nom { font-size: var(--t-xs); text-transform: uppercase; letter-spacing: .08em; color: var(--doux); font-weight: 700; }
+.fiche-f { font-family: var(--f-chiffre); font-weight: 700; font-size: clamp(.92rem, .82rem + .5vw, 1.18rem); overflow-wrap: anywhere; }
+.fiche-n { font-size: var(--t-s); color: var(--doux); }
+
+/* ---- barre du bas ---- */
+.bas { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 8px 12px; border-top: 1px solid var(--trait); }
+.bas button { min-height: 48px; padding: 0 18px; border-radius: 12px; border: 1px solid var(--trait); background: var(--fond-2); font-weight: 700; }
+.bas button:disabled { opacity: .4; cursor: default; }
+.bas .suite { background: var(--encre); color: var(--fond); border-color: var(--encre); min-width: 8.5em; }
+.points-pas { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; min-width: 0; }
+.points-pas i { width: 8px; height: 8px; border-radius: 50%; background: var(--trait); }
+.points-pas i.vu { background: var(--encre); }
+
+/* ---- plan ---- */
+.plan { position: fixed; inset: 0; z-index: 20; background: var(--voile); display: flex; justify-content: center; align-items: flex-start;
+  padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+.plan-boite { background: var(--fond-2); border: 1px solid var(--trait); border-radius: 14px; width: 100%; max-width: 560px; max-height: 100%; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 6px; }
+.plan-tete { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 4px; }
+.plan-tete h2 { font-size: var(--t-l); }
+.plan-tete button { min-height: 40px; padding: 0 14px; border-radius: 9px; border: 1px solid var(--trait); background: var(--fond); font-weight: 700; }
+.plan-acte { margin: 10px 0 2px; font-size: var(--t-xs); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--doux); }
+.plan-boite button.aller { display: grid; grid-template-columns: 2em minmax(0, 1fr); gap: 8px; text-align: left; padding: 8px 10px; border-radius: 8px; border: 0; background: transparent; }
+.plan-boite button.aller:hover { background: var(--fond); }
+.plan-boite button.aller[aria-current="true"] { background: var(--fond); box-shadow: inset 0 0 0 1px var(--trait); }
+.plan-boite button.aller span:first-child { font-family: var(--f-chiffre); color: var(--doux); }
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---- schémas (SVG) ---- */
+.c-vert { --c: var(--vert); } .c-ora { --c: var(--ora); } .c-bleu { --c: var(--bleu); } .c-lum { --c: var(--rayon); } .c-lesion { --c: var(--lesion); }
+.c-vu { --c: var(--vu); } .c-perte { --c: var(--perte); } .c-emm { --c: var(--encre); } .c-doux { --c: var(--doux); }
+svg text { font-family: var(--f-texte); font-size: 17px; fill: var(--encre); }
+svg .petit { font-size: 14px; }
+svg .t-doux { fill: var(--doux); }
+svg .etiq { font-weight: 700; fill: var(--c, var(--encre)); }
+svg .lettre { font-family: var(--f-chiffre); font-size: 13px; font-weight: 700; fill: var(--fond); }
+svg .pointille { stroke: var(--doux); stroke-width: 1.5; stroke-dasharray: 5 5; fill: none; }
+svg .accolade { fill: none; stroke: var(--doux); stroke-width: 2; stroke-linejoin: round; }
+svg .fleche { fill: none; stroke: var(--c); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+svg .pastille { fill: var(--c, var(--encre)); }
+svg .point-c { fill: var(--c, var(--encre)); }
+svg .boite { fill: var(--fond-2); stroke: var(--c, var(--trait)); stroke-width: 2; }
+svg .case { fill: var(--fond-2); stroke: var(--trait); stroke-width: 1.5; }
+svg .globe { fill: var(--fond-2); stroke: var(--doux); stroke-width: 2; }
+svg .cornee { fill: none; stroke: var(--encre); stroke-width: 2.6; }
+svg .cristallin { fill: var(--fond); stroke: var(--encre); stroke-width: 2; }
+svg .rayon { fill: none; stroke: var(--rayon); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+svg .nez { fill: none; stroke: var(--doux); stroke-width: 2; stroke-linejoin: round; }
+/* un relevé, comme dans les figures de la prof : blanc = conservé, noir = perdu */
+svg .conserve { fill: var(--vu); }
+svg .perte { fill: var(--perte); }
+svg .axe { stroke: var(--axe); stroke-width: 1.2; }
+svg .fixe { fill: var(--axe); }
+svg .bord { fill: none; stroke: var(--doux); stroke-width: 2; }
+svg .bord-f { fill: none; stroke: var(--doux); stroke-width: 1.5; }
+svg .bande { fill: none; stroke: var(--c); stroke-width: 5; stroke-linecap: round; }
+svg .contour { fill: none; stroke: var(--encre); stroke-width: 2.4; stroke-dasharray: 6 4; stroke-linejoin: round; }
+svg .limite { fill: none; stroke: var(--encre); stroke-width: 2; stroke-dasharray: 6 5; }
+svg .limite-f { stroke: var(--encre); stroke-width: 1.6; stroke-dasharray: 3 2; }
+/* le fond d'œil, vu de face */
+svg .fond-oeil { fill: var(--tissu); stroke: var(--doux); stroke-width: 2; }
+svg .moitie { fill: var(--c); fill-opacity: .22; }
+svg .zone-l { fill: var(--lesion); fill-opacity: .55; }
+svg .ligne-q { stroke: var(--doux); stroke-width: 1.6; }
+svg .papille { fill: var(--doux); fill-opacity: .5; stroke: var(--doux); stroke-width: 1.5; }
+svg .macula { fill: var(--encre); fill-opacity: .1; stroke: var(--doux); stroke-width: 1.4; stroke-dasharray: 4 3; }
+svg .ret { fill: none; stroke: var(--doux); stroke-width: 5; stroke-linecap: round; }
+svg .ret-c { fill: none; stroke: var(--c, var(--doux)); stroke-width: 5; stroke-linecap: round; }
+/* les voies, vues du dessus */
+svg .tissu-v { fill: none; stroke: var(--tissu); stroke-width: 18; stroke-linecap: round; }
+svg .tissu-e { fill: var(--tissu); }
+svg .fibre-c { fill: none; stroke: var(--c, var(--encre)); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+svg .fibre-c.fin { stroke-width: 2.4; }
+svg .halo { fill: none; stroke: var(--tissu); stroke-width: 8; }
+svg .eteint { fill: none; stroke: var(--tissu); stroke-opacity: .82; stroke-width: 5; stroke-linecap: round; }
+svg .eteint-f { fill: none; stroke: var(--fond); stroke-opacity: .82; stroke-width: 4; stroke-linecap: round; }
+svg .cgl { fill: var(--fond-2); stroke: var(--doux); stroke-width: 1.6; }
+svg .cortex { fill: none; stroke: var(--doux); stroke-width: 7; stroke-linecap: round; }
+svg .coupure { stroke: var(--lesion); stroke-width: 5; stroke-linecap: round; }
+svg .pale { opacity: .22; }
+
+/* au téléphone : moins d'air, pour qu'une diapo tienne dans un écran;
+   le schéma d'un exemple résolu reste à l'écran pendant que ses étapes défilent dessous */
+@media (max-width: 600px) {
+  .cadre { gap: 10px; padding-block: 4px 12px; }
+  .corps { gap: 12px; }
+  h2 { font-size: clamp(1.3rem, 1rem + 1.6vw, 1.6rem); }
+  .texte { gap: 8px; }
+  .etapes, .points { gap: 6px; }
+  .retiens { padding-top: 8px; font-size: 1.02rem; }
+  .piege { padding: 6px 10px; }
+  .corps.colle .visuel { position: sticky; top: 0; z-index: 1; background: var(--fond); }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-pas], .progres i { transition: none; }
+  .diapo.entre .cadre { animation: none; }
+}
+</style>
+
+<div class="app" lang="fr">
+  <header class="haut">
+    <div class="haut-gauche">
+      <a class="vers-banc" href="drill-anatomie-ua3.html" title="Retour à l'exerciseur d'Anatomie UA3">← Exerciseur</a>
+      <p class="marque">Anatomie · champ visuel · <span id="acte">Le fil</span></p>
+    </div>
+    <div class="haut-droite">
+      <span class="compteur" id="compteur">1 / 21</span>
+      <button type="button" class="btn-plan" id="btn-plan" aria-haspopup="dialog">Plan</button>
+    </div>
+  </header>
+  <div class="progres" id="progres" aria-hidden="true"></div>
+
+  <main class="scene" id="scene" aria-roledescription="diaporama">
+
+    <!-- 1 · couverture (9A16 Anomalie 2; légende CF4; code de M8) -->
+    <section class="diapo" id="d1" data-acte="fil" tabindex="-1">
+      <div class="cadre">
+        <p class="kicker">Anatomie et physiologie oculaires · SCI 23545 · module 9, reporté à l’UA3</p>
+        <div class="corps">
+          <div class="texte">
+            <h1>Le champ visuel et ses défauts</h1>
+            <p class="chapeau">Tout le module en 16&nbsp;minutes, une idée par diapo. Les couleurs sont celles de l’anatomie, module&nbsp;8.</p>
+            <p class="meta">21 diapos · ≈&nbsp;16&nbsp;min</p>
+            <ul class="code" aria-label="Code couleur">
+              <li class="c-lum">la lumière</li>
+              <li class="c-vert">la rétine temporale de OS&nbsp;: reste à gauche</li>
+              <li class="c-ora">la rétine temporale de OD&nbsp;: reste à droite</li>
+              <li class="c-bleu">la rétine nasale des deux yeux&nbsp;: croise au chiasma</li>
+              <li class="c-vu">sur un relevé&nbsp;: le champ conservé</li>
+              <li class="c-perte">sur un relevé&nbsp;: le champ perdu</li>
+              <li class="c-lesion">la lésion, l’endroit atteint</li>
+            </ul>
+            <button type="button" class="reprendre" id="reprendre" hidden></button>
+            <p class="astuce">Touche la droite de l’écran, ou appuie sur →, pour avancer.</p>
+          </div>
+          <figure class="visuel" data-fig="couverture" aria-label="Les voies visuelles vues du dessus, un relevé au-dessus de chaque œil. Une lésion au milieu du chiasma : chaque œil perd la moitié temporale de son champ"></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 · le fil (I1 9A6; I2 9A7, 9A17) -->
+    <section class="diapo" id="d2" data-acte="fil" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">Le fil</p>
+        <h2>Un trou dans le champ visuel&nbsp;: où est l’atteinte&nbsp;?</h2>
+        <div class="corps">
+          <figure class="visuel" data-fig="fil" aria-label="Le trajet en quatre cases : rétine (zone 1), nerf optique (zone 2), chiasma, après le chiasma (zone 3). Sous la rétine : Œil inversé! Les deux premières cases : un seul œil ; les deux dernières : les deux yeux"></figure>
+          <div class="texte">
+            <p>Tout le module tient en deux idées.</p>
+            <ol class="etapes">
+              <li data-pas="1"><span>«&nbsp;Œil inversé!&nbsp;»&nbsp;: chaque moitié de rétine voit la moitié opposée du champ.</span></li>
+              <li data-pas="2"><span>L’endroit atteint décide du défaut&nbsp;: avant le chiasma, un seul œil&nbsp;; au chiasma et après, les deux yeux.</span></li>
+            </ol>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span>Inverse pour trouver la rétine&nbsp;; compte les yeux pour trouver la zone.</p>
+      </div>
+    </section>
+
+    <!-- 3 · les repères (I1; CF1 9A1, 9A2; Anatomie 4.2 diapo 3; piège A9.2) -->
+    <section class="diapo" id="d3" data-acte="inverse" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">Œil inversé! · les repères</p>
+        <h2>La macula au centre, quatre quadrants autour de la fovéa</h2>
+        <div class="corps">
+          <figure class="visuel" data-fig="quadrants" aria-label="Le fond d’un œil droit vu de face : la macula au centre, la fovéa au centre de la macula ; deux lignes par la fovéa font quatre quadrants, supérieur et inférieur, temporal et nasal ; la moitié temporale à gauche, la moitié nasale à droite, avec la papille"></figure>
+          <div class="texte">
+            <p>Le fond d’un œil droit, vu de face.</p>
+            <ol class="etapes">
+              <li data-pas="1"><span>«&nbsp;la zone la plus sensible est la macula au centre. Elle détecte détails et les couleurs&nbsp;». La fovéa est le centre de la macula.</span></li>
+              <li data-pas="2"><span>«&nbsp;On divise l’œil en quadrants avec la fovéa au centre&nbsp;: supérieur temporal, supérieur nasal, inférieur temporal et inférieur nasal&nbsp;».</span></li>
+              <li data-pas="3"><span>Une moitié <b class="k-ora">temporale</b>, du côté de la tempe, et une moitié <b class="k-bleu">nasale</b>, du côté du nez.</span></li>
+            </ol>
+            <p class="note">La papille, du côté du nez, se lit sur les figures du cours.</p>
+            <p class="piege"><b>Piège</b>Les quadrants se comptent autour de la fovéa, pas autour de la papille.</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span>Quatre quadrants autour de la fovéa&nbsp;: supérieur ou inférieur, temporal ou nasal.</p>
+      </div>
+    </section>
+
+    <!-- 4 · pourquoi l'inversion (I1 9A4, 9A3, 9A5; piège A9.4) -->
+    <section class="diapo" id="d4" data-acte="inverse" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">Œil inversé! · pourquoi</p>
+        <h2>Deux lentilles convexes&nbsp;: le haut du champ tombe en bas de la rétine</h2>
+        <div class="corps">
+          <figure class="visuel" data-fig="inverse-cote" aria-label="Un œil vu de côté, qui regarde à gauche ; devant lui, une flèche vers le haut. La lumière du haut de la flèche passe la pupille et tombe en bas de la rétine ; celle du bas tombe en haut"></figure>
+          <div class="texte">
+            <p>«&nbsp;L’oeil a 2 lentilles convexes qui créent une image inversée&nbsp;»&nbsp;: tu l’as vu en optique géométrique.</p>
+            <ol class="etapes">
+              <li data-pas="1"><span>La lumière du haut du champ passe la pupille et tombe en bas&nbsp;: sur la rétine inférieure.</span></li>
+              <li data-pas="2"><span>Celle du bas tombe en haut&nbsp;: sur la rétine supérieure.</span></li>
+            </ol>
+            <p class="piege"><b>Piège</b>Aucune image ne voyage jusqu’au cerveau. La prof appelle l’image une «&nbsp;Simplification&nbsp;»&nbsp;: sur la rétine, la lumière devient un signal électrique.</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span>Ce qui est en haut dans le champ tombe en bas sur la rétine.</p>
+      </div>
+    </section>
+
+    <!-- 5 · œil inversé (I1 9A6; piège A9.3) -->
+    <section class="diapo" id="d5" data-acte="inverse" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">Œil inversé! · la règle</p>
+        <h2>Chaque moitié de rétine voit la moitié opposée du champ</h2>
+        <div class="corps colle">
+          <figure class="visuel" data-fig="inverse-dessus" aria-label="Un œil gauche vu du dessus, la tempe à gauche, le nez à droite. La lumière du champ temporal tombe sur la rétine nasale, en bleu ; celle du champ nasal tombe sur la rétine temporale, en vert"></figure>
+          <div class="texte">
+            <p>Un OS vu du dessus&nbsp;: sa tempe à gauche, son nez à droite.</p>
+            <ol class="etapes">
+              <li data-pas="1"><span>«&nbsp;La rétine nasale est responsable du champ visuel temporal.&nbsp;»</span></li>
+              <li data-pas="2"><span>«&nbsp;La rétine temporale est responsable du champ visuel nasal.&nbsp;»</span></li>
+              <li data-pas="3"><span>Et en hauteur&nbsp;: «&nbsp;La rétine supérieure est responsable du champ visuel inférieur&nbsp;», «&nbsp;La rétine inférieure est responsable du champ visuel supérieur&nbsp;».</span></li>
+            </ol>
+            <p class="piege"><b>Piège</b>«&nbsp;Nasal&nbsp;» se dit de la rétine et du champ&nbsp;: dis toujours lequel. La rétine nasale voit le champ temporal.</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span>«&nbsp;Le champ visuel inverse l’anatomie de l’oeil.&nbsp;»</p>
+      </div>
+    </section>
+
+    <!-- 6 · un cas : la rétine nasale de l'œil gauche (I1 exemple résolu, PROJ q10; piège A9.5) -->
+    <section class="diapo" id="d6" data-acte="inverse" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">Œil inversé! · un cas</p>
+        <h2>La rétine nasale de l’œil gauche voit le côté gauche du champ</h2>
+        <div class="corps colle">
+          <figure class="visuel" data-fig="q10" aria-label="Les deux yeux vus du dessus, le nez entre eux. La rétine nasale de l’œil gauche, en bleu, reçoit la lumière d’un point du champ temporal, à gauche ; une ligne verticale sépare le côté gauche du côté droit du champ"></figure>
+          <div class="texte">
+            <p>Une question de révision de la prof&nbsp;: de quelle partie du champ visuel la rétine nasale de l’œil gauche est-elle responsable&nbsp;?</p>
+            <ol class="etapes">
+              <li data-pas="1"><span>La rétine nasale de l’œil gauche&nbsp;: du côté du nez, en <b class="k-bleu">bleu</b>.</span></li>
+              <li data-pas="2"><span>Œil inversé&nbsp;: rétine nasale → champ temporal.</span></li>
+              <li data-pas="3"><span>La tempe de l’œil gauche est à gauche&nbsp;: son champ temporal, c’est le côté gauche.</span></li>
+            </ol>
+            <p class="piege"><b>Piège</b>L’inversion change nasal en temporal, pas l’œil&nbsp;: œil gauche ne veut pas dire côté droit.</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span>Rétine nasale de l’œil gauche&nbsp;: le champ temporal, à gauche.</p>
+      </div>
+    </section>
+
+    <!-- 7 · la feuille, A à G (CF5 9B1; M8 I2 : relais, thalamus, lobe occipital; à vérifier n° 9 en note) -->
+    <section class="diapo" id="d7" data-acte="trajet" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">Le trajet · rappel du module 8</p>
+        <h2>De la rétine au cortex, sept stations de A à G</h2>
+        <div class="corps">
+          <figure class="visuel" data-fig="voies-feuille" aria-label="Les voies visuelles vues du dessus, OS à gauche, OD à droite, avec sept lettres : A la rétine, B le nerf optique, C le chiasma, D le tractus, E le corps genouillé latéral, F les radiations, G le cortex"></figure>
+          <div class="texte">
+            <p>La feuille des voies visuelles de la prof nomme sept stations, de l’œil à l’arrière du cerveau.</p>
+            <ol class="etapes">
+              <li data-pas="1"><span>A «&nbsp;rétine&nbsp;», B «&nbsp;nerf optique&nbsp;», C «&nbsp;chiasma optique&nbsp;»&nbsp;: l’œil, puis le croisement.</span></li>
+              <li data-pas="2"><span>D «&nbsp;tractus optique&nbsp;», E «&nbsp;corps genouillé latéral&nbsp;»&nbsp;: le relais, dans le thalamus.</span></li>
+              <li data-pas="3"><span>F «&nbsp;radiations optiques&nbsp;», G «&nbsp;cortex visuel primaire&nbsp;»&nbsp;: «&nbsp;en arrière du cerveau dans le lobe occipital&nbsp;».</span></li>
+            </ol>
+            <p class="note">Sur la feuille de la prof, les couleurs disent autre chose (vert = champ visuel gauche, rouge = champ visuel droit). Ici, on garde celles du module&nbsp;8.</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span>De A à G&nbsp;: rétine, nerf optique, chiasma, tractus, corps genouillé latéral, radiations, cortex.</p>
+      </div>
+    </section>
+
+    <!-- 8 · la croix du chiasma (M8 I2, C12; M9 R1; piège : M8 KC « le tractus gauche serait l'œil gauche ») -->
+    <section class="diapo" id="d8" data-acte="trajet" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">Le trajet · la croix</p>
+        <h2>Au chiasma, le bleu croise&nbsp;; le vert et l’orange restent</h2>
+        <div class="corps colle">
+          <figure class="visuel" data-fig="voies-croix" aria-label="Les voies vues du dessus. Le vert de l’OS reste à gauche, l’orange de l’OD reste à droite ; le bleu des deux yeux croise au chiasma. Le tractus gauche porte le vert de l’OS et le bleu de l’OD ; le tractus droit, le bleu de l’OS et l’orange de l’OD"></figure>
+          <div class="texte">
+            <p>Au chiasma, les fibres de la rétine nasale croisent&nbsp;: les «&nbsp;fibres nasales&nbsp;».</p>
+            <ol class="etapes">
+              <li data-pas="1"><span>La rétine temporale de l’OS, en <b class="k-vert">vert</b>, reste à gauche.</span></li>
+              <li data-pas="2"><span>La rétine temporale de l’OD, en <b class="k-ora">orange</b>, reste à droite.</span></li>
+              <li data-pas="3"><span>La rétine nasale des deux yeux, en <b class="k-bleu">bleu</b>, croise.</span></li>
+              <li data-pas="4"><span>Après le chiasma, chaque tractus porte une moitié de chaque œil.</span></li>
+            </ol>
+            <p class="piege"><b>Piège</b>Le tractus gauche n’est pas l’œil gauche&nbsp;: il porte les deux yeux.</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span>Un nerf optique porte un œil&nbsp;; un tractus porte une moitié de chaque œil.</p>
+      </div>
+    </section>
+
+    <!-- 9 · le champ gauche va au cerveau droit (M8 B4; I2 contrainte) -->
+    <section class="diapo" id="d9" data-acte="trajet" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">Le trajet · un côté du champ</p>
+        <h2>Le champ gauche, vu par les deux yeux, va au cerveau droit</h2>
+        <div class="corps colle">
+          <figure class="visuel" data-fig="voies-champ-gauche" aria-label="Les voies vues du dessus. La moitié gauche de chaque relevé est entourée ; sous elle, le bleu pour l’OS et l’orange pour l’OD. Ces deux fibres finissent du côté droit du cerveau"></figure>
+          <div class="texte">
+            <p>Suis le côté gauche du champ, dans les deux yeux.</p>
+            <ol class="etapes">
+              <li data-pas="1"><span>Œil inversé&nbsp;: il tombe sur la rétine nasale de l’OS (<b class="k-bleu">bleu</b>) et sur la rétine temporale de l’OD (<b class="k-ora">orange</b>).</span></li>
+              <li data-pas="2"><span>Le bleu croise, l’orange reste&nbsp;: les deux finissent à droite. «&nbsp;Cerveau droit traite l’information du champ visuel gauche&nbsp;».</span></li>
+            </ol>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span>Le cerveau droit traite le champ gauche&nbsp;; le cerveau gauche, le champ droit.</p>
+      </div>
+    </section>
+
+    <!-- 10 · les trois zones (I2 9A7; CF2; à vérifier n° 4; piège A9.6) -->
+    <section class="diapo" id="d10" data-acte="avant" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">Un œil · les trois zones</p>
+        <h2>Trois zones&nbsp;: la rétine, le nerf optique, après le chiasma</h2>
+        <div class="corps">
+          <figure class="visuel" data-fig="voies-zones" aria-label="Les voies vues du dessus, avec trois numéros : 1 la rétine, 2 le nerf optique, 3 tout ce qui vient après le chiasma. Le chiasma est entre 2 et 3"></figure>
+          <div class="texte">
+            <p>La prof range les défauts du champ selon l’endroit atteint&nbsp;:</p>
+            <ol class="etapes">
+              <li data-pas="1"><span>«&nbsp;Rétine&nbsp;»</span></li>
+              <li data-pas="2"><span>«&nbsp;Nerf optique&nbsp;»</span></li>
+              <li data-pas="3"><span>«&nbsp;Parcours visuel dans le cerveau après le chiasma&nbsp;»</span></li>
+            </ol>
+            <p data-pas="4">Le chiasma, entre 2 et 3, a son propre défaut (diapo&nbsp;15).</p>
+            <p class="piege"><b>Piège</b>Le chiasma n’est pas la zone&nbsp;3&nbsp;: la zone&nbsp;3 commence après lui.</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span>Trois zones&nbsp;: la rétine, le nerf optique, le cerveau après le chiasma.</p>
+      </div>
+    </section>
+
+    <!-- 11 · zone 1, un cas (I2 tableau; 9A10, réponse non écrite : à vérifier n° 2; 9A6; piège A9.7) -->
+    <section class="diapo" id="d11" data-acte="avant" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">Zone 1 · un cas</p>
+        <h2>La rétine du haut ne fonctionne plus&nbsp;: le champ du bas disparaît</h2>
+        <div class="corps colle">
+          <figure class="visuel" data-fig="zone1" aria-label="Un œil vu de côté, la rétine du haut en rose ; une flèche vers le relevé de cet œil, dont la moitié du bas devient noire"></figure>
+          <div class="texte">
+            <p>La prof demande&nbsp;: la rétine supérieure ne fonctionne plus, où serait le défaut dans le champ visuel&nbsp;? Sur sa photo, la rétine du haut est décollée.</p>
+            <ol class="etapes">
+              <li data-pas="1"><span>La rétine supérieure, <b class="k-lesion">atteinte</b>, ne fonctionne plus.</span></li>
+              <li data-pas="2"><span>«&nbsp;La rétine supérieure est responsable du champ visuel inférieur&nbsp;»&nbsp;: le défaut est en bas.</span></li>
+              <li data-pas="3"><span>La rétine est avant le chiasma&nbsp;: seul cet œil est touché.</span></li>
+            </ol>
+            <p class="note">La diapo pose la question sans écrire la réponse&nbsp;: elle vient de l’œil inversé. Que seul cet œil soit touché est déduit aussi.</p>
+            <p class="piege"><b>Piège</b>Le défaut n’est pas du côté de la rétine atteinte&nbsp;: il est à l’opposé.</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span>Zone&nbsp;1&nbsp;: la rétine atteinte, le défaut à l’opposé, dans cet œil.</p>
+      </div>
+    </section>
+
+    <!-- 12 · zone 2, le glaucome (I2; CF3 9A13; à vérifier n° 5; piège A9.8) -->
+    <section class="diapo" id="d12" data-acte="avant" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">Zone 2 · le nerf optique</p>
+        <h2>Le glaucome&nbsp;: des pertes souvent en arc, jusqu’à tout le champ</h2>
+        <div class="corps">
+          <figure class="visuel" data-fig="glaucome" aria-label="Quatre relevés côte à côte : normal ; un arc noir en haut ; tout le haut noir ; tout noir"></figure>
+          <div class="texte">
+            <p>Le glaucome est une «&nbsp;maladie du nerf optique&nbsp;»&nbsp;: zone&nbsp;2, un seul œil. La prof montre ses relevés dans cet ordre&nbsp;:</p>
+            <ol class="etapes">
+              <li data-pas="1"><span>une perte en arc, dans le haut du champ&nbsp;;</span></li>
+              <li data-pas="2"><span>l’arc s’élargit, le haut devient noir&nbsp;;</span></li>
+              <li data-pas="3"><span>jusqu’à la «&nbsp;Perte du champ visuel&nbsp;»&nbsp;: tout est noir.</span></li>
+            </ol>
+            <p class="note">Ici, quatre de ses relevés. Elle les montre côte à côte, sans expliquer leurs noms&nbsp;; qu’ils se suivent dans le temps est déduit.</p>
+            <p class="piege"><b>Piège</b>Le glaucome n’est pas une maladie du cristallin&nbsp;: c’est le nerf optique.</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span>Glaucome&nbsp;: une maladie du nerf optique, des pertes souvent en arc, jusqu’à tout le champ.</p>
+      </div>
+    </section>
+
+    <!-- 13 · zone 2, le défaut en altitude (I2; CF3 9A14; à vérifier n° 6; piège A9.9) -->
+    <section class="diapo" id="d13" data-acte="avant" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">Zone 2 · le nerf optique</p>
+        <h2>Le défaut en altitude&nbsp;: une artère bloquée, la moitié du haut perdue</h2>
+        <div class="corps">
+          <figure class="visuel" data-fig="altitude" aria-label="Le relevé d’un œil : la moitié du haut noire, celle du bas blanche ; la limite suit la ligne horizontale"></figure>
+          <div class="texte">
+            <p>Un «&nbsp;Défaut en altitude&nbsp;», dû à un «&nbsp;blocage d’un vaisseau sanguin (artère) au niveau du nerf optique&nbsp;».</p>
+            <ol class="etapes">
+              <li data-pas="1"><span>Sur le relevé de la prof, la moitié du haut est noire, celle du bas claire.</span></li>
+              <li data-pas="2"><span>La limite suit la ligne horizontale.</span></li>
+            </ol>
+            <p class="note">La prof ne définit pas «&nbsp;en altitude&nbsp;»&nbsp;: le dessin reprend son relevé.</p>
+            <p class="piege"><b>Piège</b>Ici, le haut d’un seul œil, limite horizontale. Après le chiasma, c’est un côté des deux yeux, limite verticale.</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span>Défaut en altitude&nbsp;: une artère bloquée au nerf optique, la moitié du haut perdue.</p>
+      </div>
+    </section>
+
+    <!-- 14 · anomalie 1, le nerf optique droit (I2 exemple résolu; CF4 9A16; piège A9.12) -->
+    <section class="diapo" id="d14" data-acte="avant" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">Zone 2 · anomalie 1</p>
+        <h2>Nerf optique droit atteint&nbsp;: l’œil droit perd tout, l’œil gauche voit</h2>
+        <div class="corps colle">
+          <figure class="visuel" data-fig="voies-nerf" aria-label="Les voies vues du dessus. Une lésion coupe le nerf optique droit : l’orange et le bleu de l’OD s’éteignent ; le relevé de l’OD devient tout noir, celui de l’OS reste blanc"></figure>
+          <div class="texte">
+            <p>La prof dessine quatre anomalies sur les voies, avec un rond par œil. La première&nbsp;: «&nbsp;Anomalie 1&nbsp;: nerf optique droit&nbsp;».</p>
+            <ol class="etapes">
+              <li data-pas="1"><span>Le nerf optique droit est coupé&nbsp;: plus rien ne passe de l’œil droit.</span></li>
+              <li data-pas="2"><span>L’OD perd tout son champ&nbsp;; l’OS voit normalement.</span></li>
+            </ol>
+            <p class="piege"><b>Piège</b>Sur les ronds de la prof, «&nbsp;G&nbsp;» et «&nbsp;D&nbsp;» sont les yeux, pas les côtés du champ.</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span>Nerf optique atteint&nbsp;: un seul œil, le sien.</p>
+      </div>
+    </section>
+
+    <!-- 15 · anomalie 2, le chiasma (I2 exemple résolu; CF4 9A16; 9A6; piège A9.10) -->
+    <section class="diapo" id="d15" data-acte="apres" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">Deux yeux · anomalie 2</p>
+        <h2>Au milieu du chiasma&nbsp;: chaque œil perd sa moitié temporale</h2>
+        <div class="corps colle">
+          <figure class="visuel" data-fig="voies-chiasma" aria-label="Les voies vues du dessus. Une lésion au milieu du chiasma : le bleu des deux yeux s’éteint après le croisement ; l’OS perd la moitié gauche de son champ, l’OD la moitié droite ; sous ces moitiés, le bleu"></figure>
+          <div class="texte">
+            <p>«&nbsp;Anomalie 2&nbsp;: chiasma&nbsp;», au milieu.</p>
+            <ol class="etapes">
+              <li data-pas="1"><span>Au milieu du chiasma passent les fibres qui croisent&nbsp;: les <b class="k-bleu">nasales</b> des deux yeux.</span></li>
+              <li data-pas="2"><span>Rétine nasale → champ temporal&nbsp;: chaque œil perd sa moitié temporale, la moitié extérieure.</span></li>
+              <li data-pas="3"><span>Sous les relevés&nbsp;: les deux moitiés perdues sont celles du <b class="k-bleu">bleu</b>.</span></li>
+            </ol>
+            <p class="piege"><b>Piège</b>Fibres nasales, perte temporale&nbsp;: pas une perte nasale.</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span>Au chiasma&nbsp;: «&nbsp;fibres nasales alors défaut bi-temporal&nbsp;».</p>
+      </div>
+    </section>
+
+    <!-- 16 · anomalies 3 et 4, après le chiasma (I2; CF4 9A16; M8 B4; à vérifier n° 7 en note; piège A9.11) -->
+    <section class="diapo" id="d16" data-acte="apres" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">Deux yeux · anomalies 3 et 4</p>
+        <h2>Après le chiasma, à droite&nbsp;: chaque œil perd son côté gauche</h2>
+        <div class="corps colle">
+          <figure class="visuel" data-fig="voies-post" aria-label="Les voies vues du dessus. Une lésion coupe le tractus droit : l’orange de l’OD et le bleu de l’OS s’éteignent ; les deux relevés perdent leur moitié gauche ; sous ces moitiés, le bleu pour l’OS et l’orange pour l’OD"></figure>
+          <div class="texte">
+            <p>Anomalies 3 et 4, «&nbsp;après le chiasma&nbsp;»&nbsp;: une perte du champ visuel à gauche.</p>
+            <ol class="etapes">
+              <li data-pas="1"><span>Lésion à droite&nbsp;: ce côté porte l’<b class="k-ora">orange</b> de l’OD et le <b class="k-bleu">bleu</b> de l’OS.</span></li>
+              <li data-pas="2"><span>Ces deux moitiés de rétine voient le côté gauche du champ&nbsp;: les deux yeux le perdent.</span></li>
+            </ol>
+            <p class="note">Le côté droit de la lésion se lit sur la figure de la prof, pas dans son titre.</p>
+            <p class="piege"><b>Piège</b>«&nbsp;Perte à gauche&nbsp;» ne veut pas dire l’œil gauche&nbsp;: les deux yeux perdent leur côté gauche.</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span>Lésion à droite après le chiasma&nbsp;: perte à gauche, dans les deux yeux.</p>
+      </div>
+    </section>
+
+    <!-- 17 · 3 contre 4, le méridien vertical (I2; 9A16 figure; 9A17; à vérifier n° 3 et n° 7 en note) -->
+    <section class="diapo" id="d17" data-acte="apres" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">Deux yeux · anomalies 3 et 4</p>
+        <h2>Plus la lésion est en arrière, plus les deux yeux se ressemblent</h2>
+        <div class="corps">
+          <figure class="visuel" data-fig="symetrie" aria-label="Deux rangées de relevés. Anomalie 3, du tractus aux radiations : les deux yeux perdent leur côté gauche, mais pas autant. Anomalie 4, le cortex occipital : les deux pertes sont pareilles. Une ligne verticale passe par le centre de chaque relevé"></figure>
+          <div class="texte">
+            <p>Les anomalies 3 et 4&nbsp;: une lésion à droite, après le chiasma&nbsp;; les deux yeux perdent leur côté gauche.</p>
+            <ol class="etapes">
+              <li data-pas="1"><span>Anomalie 3, du tractus aux radiations&nbsp;: les deux pertes ne sont pas pareilles.</span></li>
+              <li data-pas="2"><span>Anomalie 4, le cortex occipital&nbsp;: elles sont pareilles, «&nbsp;plus symétriques (conformes)&nbsp;».</span></li>
+              <li data-pas="3"><span>«&nbsp;La plupart des défauts respectent le méridien vertical.&nbsp;» La limite passe par la verticale du centre.</span></li>
+            </ol>
+            <p class="note">La différence entre 3 et 4 se lit sur la figure de la prof&nbsp;: son titre les réunit.</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span>«&nbsp;Atteinte des 2 yeux&nbsp;» après le chiasma&nbsp;: le même côté, la limite sur le méridien vertical.</p>
+      </div>
+    </section>
+
+    <!-- 18 · la démarche à rebours (I2, déduite de 9A7, 9A16, 9A17, 9A14) -->
+    <section class="diapo" id="d18" data-acte="rebours" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">À rebours · la méthode</p>
+        <h2>Du défaut à la lésion&nbsp;: trois questions</h2>
+        <div class="corps">
+          <figure class="visuel" data-fig="arbre" aria-label="Trois questions, chacune avec deux réponses dessinées en petits relevés OS et OD. Un œil : rétine ou nerf ; deux yeux : chiasma ou après. Côtés opposés : le chiasma ; même côté : après le chiasma. Limite horizontale : le nerf optique ; limite verticale : après le chiasma"></figure>
+          <div class="texte">
+            <p>Devant deux relevés, trois questions, dans l’ordre.</p>
+            <ol class="etapes">
+              <li><span><b>Un œil ou deux&nbsp;?</b> Un seul&nbsp;: avant le chiasma, la rétine ou le nerf optique. Les deux&nbsp;: le chiasma ou après.</span></li>
+              <li data-pas="1"><span><b>Si deux&nbsp;: côtés opposés ou même côté&nbsp;?</b> Les deux moitiés extérieures&nbsp;: le chiasma. Le même côté&nbsp;: après le chiasma, du côté opposé du cerveau.</span></li>
+              <li data-pas="2"><span><b>La limite&nbsp;?</b> Verticale&nbsp;: après le chiasma. Horizontale, dans un œil&nbsp;: pense au nerf optique.</span></li>
+            </ol>
+            <p class="note">La prof n’écrit pas cette démarche en étapes&nbsp;: elle est tirée de ses diapos (les trois zones, les quatre anomalies, le méridien vertical, le défaut en altitude).</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span>Un œil ou deux&nbsp;; côtés opposés ou même côté&nbsp;; la limite.</p>
+      </div>
+    </section>
+
+    <!-- 19 · un cas à rebours : le côté droit perdu (annexe B q10; M8 B4; 9A17; piège A9.11) -->
+    <section class="diapo" id="d19" data-acte="rebours" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">À rebours · un cas</p>
+        <h2>Le côté droit perdu aux deux yeux&nbsp;: lésion à gauche, après le chiasma</h2>
+        <div class="corps colle">
+          <figure class="visuel" data-fig="voies-cas" aria-label="Deux relevés : chacun a perdu sa moitié droite. Sous ces moitiés, le vert pour l’OS et le bleu pour l’OD ; une ligne verticale par chaque centre ; puis une lésion sur le tractus gauche, où passent ces deux fibres"></figure>
+          <div class="texte">
+            <p>Un patient perd le côté droit de son champ, dans les deux yeux, avec une limite bien verticale. Où est la lésion&nbsp;?</p>
+            <ol class="etapes">
+              <li data-pas="1"><span>Deux yeux&nbsp;: le chiasma ou après.</span></li>
+              <li data-pas="2"><span>Le même côté&nbsp;: pas le chiasma. Sous les relevés, le <b class="k-vert">vert</b> de l’OS et le <b class="k-bleu">bleu</b> de l’OD, qui finissent à gauche.</span></li>
+              <li data-pas="3"><span>La limite suit le méridien vertical&nbsp;: après le chiasma.</span></li>
+              <li data-pas="4"><span>Le cerveau gauche traite le champ droit&nbsp;: la lésion est <b class="k-lesion">à gauche</b>.</span></li>
+            </ol>
+            <p class="piege"><b>Piège</b>Perte à droite, lésion à gauche&nbsp;: pas «&nbsp;lésion à droite, perte à droite&nbsp;».</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span>Perte à droite dans les deux yeux&nbsp;: après le chiasma, à gauche.</p>
+      </div>
+    </section>
+
+    <!-- 20 · un cas à rebours : le quadrant (annexe B q3; 9A2 + 9A6, déduit) -->
+    <section class="diapo" id="d20" data-acte="rebours" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">À rebours · un cas</p>
+        <h2>Un trou en haut du champ, côté nez&nbsp;: la rétine inférieure temporale</h2>
+        <div class="corps colle">
+          <figure class="visuel" data-fig="cas-quadrant" aria-label="À gauche, le relevé d’un œil droit, avec un trou noir en haut, du côté du nez. À droite, sa rétine vue de face : la moitié du bas, puis la moitié temporale sont entourées ; leur quart commun, inférieur temporal, est en rose"></figure>
+          <div class="texte">
+            <p>Un œil a un trou dans le haut de son champ, du côté du nez. Quel quadrant de sa rétine est atteint&nbsp;? Ici, un œil droit.</p>
+            <ol class="etapes">
+              <li data-pas="1"><span>En haut du champ → en bas de la rétine&nbsp;: inférieure.</span></li>
+              <li data-pas="2"><span>Côté nez du champ → rétine <b class="k-ora">temporale</b>.</span></li>
+              <li data-pas="3"><span>Les deux à la fois&nbsp;: le quadrant <b class="k-lesion">inférieur temporal</b> de la rétine.</span></li>
+            </ol>
+            <p class="note">Faire les deux inversions à la fois est déduit des diapos de la prof (les quadrants et l’œil inversé).</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span>Champ supérieur nasal → rétine inférieure temporale.</p>
+      </div>
+    </section>
+
+    <!-- 21 · la carte et « Et maintenant » -->
+    <section class="diapo" id="d21" data-acte="rebours" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">À rebours · la carte</p>
+        <h2>Tout le module tient sur une carte</h2>
+        <div class="carte-grille">
+          <div class="fiche"><p class="fiche-nom">Œil inversé</p><p class="fiche-f">haut ↔ bas · nasal ↔ temporal</p><p class="fiche-n">rétine nasale → champ temporal</p></div>
+          <div class="fiche"><p class="fiche-nom">Les repères</p><p class="fiche-f">quadrants autour de la fovéa</p><p class="fiche-n">la macula, la zone la plus sensible</p></div>
+          <div class="fiche"><p class="fiche-nom">Le trajet, A à G</p><p class="fiche-f">rétine → nerf → chiasma → tractus</p><p class="fiche-n">corps genouillé latéral, radiations, cortex</p></div>
+          <div class="fiche"><p class="fiche-nom">Au chiasma</p><p class="fiche-f k-bleu">le bleu croise</p><p class="fiche-n">le <span class="k-vert">vert</span> et l’<span class="k-ora">orange</span> restent</p></div>
+          <div class="fiche"><p class="fiche-nom">Trois zones</p><p class="fiche-f">rétine · nerf optique · après le chiasma</p><p class="fiche-n">le chiasma, entre 2 et 3</p></div>
+          <div class="fiche"><p class="fiche-nom">Avant le chiasma</p><p class="fiche-f">un seul œil</p><p class="fiche-n">rétine&nbsp;: à l’opposé&nbsp;; nerf&nbsp;: glaucome, altitude</p></div>
+          <div class="fiche"><p class="fiche-nom">Le chiasma</p><p class="fiche-f">bi-temporal</p><p class="fiche-n">les deux moitiés extérieures</p></div>
+          <div class="fiche"><p class="fiche-nom">Après le chiasma</p><p class="fiche-f">deux yeux, même côté</p><p class="fiche-n">opposé à la lésion&nbsp;; méridien vertical</p></div>
+        </div>
+        <p class="retiens"><span>Et maintenant</span><a href="drill-anatomie-ua3.html">L’exerciseur d’Anatomie UA3</a>, section «&nbsp;Voies visuelles et champ visuel&nbsp;»&nbsp;: le trajet, la croix du chiasma, l’œil inversé, les zones et la feuille de A à G. Avant, ferme les diapos et redis cette carte de mémoire. L’évaluation UA3&nbsp;: vendredi 18&nbsp;décembre.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bas">
+    <button type="button" id="btn-retour" aria-label="Revenir">←</button>
+    <div class="points-pas" id="points-pas" aria-hidden="true"></div>
+    <button type="button" class="suite" id="btn-suite">Suite →</button>
+  </footer>
+  <p class="sr" id="annonce" aria-live="polite"></p>
+</div>
+
+<div class="plan" id="plan" role="dialog" aria-modal="true" aria-labelledby="plan-titre" hidden>
+  <div class="plan-boite">
+    <div class="plan-tete"><h2 id="plan-titre">Plan</h2><button type="button" id="plan-fermer">Fermer</button></div>
+    <div id="plan-liste"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  /* ===================== schémas ===================== */
+  const svgW = (W, H, s, label) => `<svg viewBox="0 0 ${W} ${Math.round(H)}" role="img" aria-label="${label}">${s}</svg>`;
+  const n1 = v => v.toFixed(1);
+  const RAD = Math.PI / 180;
+  const NB = ' ';
+  // typographie française dans les dessins : espace insécable avant « : ; ? ! »
+  const fr = t => String(t).replace(/ ([:;?!])/g, NB + '$1');
+  const pol = (cx, cy, r, deg) => [cx + r * Math.cos(deg * RAD), cy + r * Math.sin(deg * RAD)];
+  const pt = q => `${n1(q[0])} ${n1(q[1])}`;
+  // un groupe, révélé au pas k (0 : toujours là), coloré par sa classe
+  const G = (pas, s, cls) => `<g${cls ? ` class="${cls}"` : ''}${pas ? ` data-pas="${pas}"` : ''}>${s}</g>`;
+  const T = (x, y, t, cls, anc) => `<text x="${n1(x)}" y="${n1(y)}"${anc && anc !== 'start' ? ` text-anchor="${anc}"` : ''}${cls ? ` class="${cls}"` : ''}>${fr(t)}</text>`;
+  const L = (x1, y1, x2, y2, cls) => `<line x1="${n1(x1)}" y1="${n1(y1)}" x2="${n1(x2)}" y2="${n1(y2)}" class="${cls}"/>`;
+  const P = (d, cls, plus = '') => `<path d="${d}" class="${cls}"${plus}/>`;
+  const C = (cx, cy, r, cls, plus = '') => `<circle cx="${n1(cx)}" cy="${n1(cy)}" r="${n1(r)}" class="${cls}"${plus}/>`;
+  const E = (cx, cy, rx, ry, cls, plus = '') => `<ellipse cx="${n1(cx)}" cy="${n1(cy)}" rx="${n1(rx)}" ry="${n1(ry)}" class="${cls}"${plus}/>`;
+  const trait = (x1, y1, x2, y2) => L(x1, y1, x2, y2, 'pointille');
+
+  // Flèche droite, colorée par sa classe (fleche c-…).
+  function fleche(x1, y1, x2, y2, cls) {
+    const a = Math.atan2(y2 - y1, x2 - x1), h = 9;
+    const p = da => `${n1(x2 - h * Math.cos(a + da))} ${n1(y2 - h * Math.sin(a + da))}`;
+    return `<path d="M ${n1(x1)} ${n1(y1)} L ${n1(x2)} ${n1(y2)} M ${p(.5)} L ${n1(x2)} ${n1(y2)} L ${p(-.5)}" class="${cls}"/>`;
+  }
+  // Une pastille numérotée (ou lettrée).
+  const num = (x, y, n, c = 'emm') => `<g class="c-${c}"><circle cx="${n1(x)}" cy="${n1(y)}" r="10" class="pastille"/><text x="${n1(x)}" y="${n1(y + 4.5)}" text-anchor="middle" class="lettre">${n}</text></g>`;
+  // Arc de cercle, angles en degrés (0 = à droite, 90 = en bas).
+  const arcD = (cx, cy, r, a, b) => {
+    const [x1, y1] = pol(cx, cy, r, a), [x2, y2] = pol(cx, cy, r, b);
+    return `M ${n1(x1)} ${n1(y1)} A ${n1(r)} ${n1(r)} 0 ${Math.abs(b - a) > 180 ? 1 : 0} ${b > a ? 1 : 0} ${n1(x2)} ${n1(y2)}`;
+  };
+  // Où tombe, au fond d'un œil (centre c, rayon r), le rayon qui part de a et passe par p (la pupille).
+  function chute(a, p, c, r) {
+    const dx = p[0] - a[0], dy = p[1] - a[1], fx = p[0] - c[0], fy = p[1] - c[1];
+    const A = dx * dx + dy * dy, B = 2 * (fx * dx + fy * dy), K = fx * fx + fy * fy - r * r;
+    const t = (-B + Math.sqrt(B * B - 4 * A * K)) / (2 * A);
+    return [p[0] + t * dx, p[1] + t * dy];
+  }
+  const angle = (q, c) => Math.atan2(q[1] - c[1], q[0] - c[0]) / RAD;
+  // Les deux moitiés d'un disque : la gauche (tourne par la gauche) et la droite.
+  const demiG = (cx, cy, r) => `M ${n1(cx)} ${n1(cy - r)} A ${n1(r)} ${n1(r)} 0 0 0 ${n1(cx)} ${n1(cy + r)} Z`;
+  const demiD = (cx, cy, r) => `M ${n1(cx)} ${n1(cy - r)} A ${n1(r)} ${n1(r)} 0 0 1 ${n1(cx)} ${n1(cy + r)} Z`;
+
+  /* ---- un relevé, dessiné comme le patient voit (les ronds de la prof, 9A16) : OS temporal à gauche, OD temporal à droite ;
+     le haut est supérieur ; blanc = conservé, noir = perdu. Quadrants nommés en termes de CHAMP : sn, st, in, it ;
+     moitiés n, t, s, i ; tout. ---- */
+  const QUADS = ['sn', 'st', 'in', 'it'];
+  const etendre = p => [].concat(p || []).flatMap(z => z === 'tout' ? QUADS : z === 'n' ? ['sn', 'in'] : z === 't' ? ['st', 'it'] : z === 's' ? ['sn', 'st'] : z === 'i' ? ['in', 'it'] : [z]);
+  const coteX = (oeil, q) => ((q[1] === 'n') === (oeil === 'OS') ? 1 : -1);
+  const coteY = q => (q[0] === 's' ? -1 : 1);
+  const quart = (cx, cy, r, qx, qy) => `M ${n1(cx)} ${n1(cy)} L ${n1(cx + qx * r)} ${n1(cy)} A ${n1(r)} ${n1(r)} 0 0 ${qx * qy > 0 ? 1 : 0} ${n1(cx)} ${n1(cy + qy * r)} Z`;
+  const pertes = (cx, cy, r, oeil, liste, cls) => [...new Set(etendre(liste))].map(q => P(quart(cx, cy, r, coteX(oeil, q), coteY(q)), cls)).join('');
+  const cadreR = (cx, cy, r) => L(cx - r, cy, cx + r, cy, 'axe') + L(cx, cy - r, cx, cy + r, 'axe') + C(cx, cy, Math.max(2.5, r * .045), 'fixe') + C(cx, cy, r, 'bord');
+  function releve(cx, cy, r, oeil, o = {}) {
+    const tx = oeil === 'OS' ? -1 : 1;   // le côté temporal, à l'écran
+    let s = C(cx, cy, r, 'conserve') + pertes(cx, cy, r, oeil, o.perte, 'perte');
+    if (o.motif) s += o.motif(cx, cy, r, oeil);
+    s += cadreR(cx, cy, r);
+    if (o.lettres !== false) s += T(cx + tx * (r + 11), cy + 5, 'T', 'petit t-doux', 'middle') + T(cx - tx * (r + 11), cy + 5, 'N', 'petit t-doux', 'middle');
+    if (o.titre) s += T(cx, cy - r - 9, o.titre, 'petit etiq', 'middle');
+    return s;
+  }
+  // ce qui arrive sur un relevé à un pas : les pertes, puis le cadre redessiné par-dessus
+  const surcouche = (cx, cy, r, oeil, o = {}) => pertes(cx, cy, r, oeil, o.perte, 'perte') + (o.motif ? o.motif(cx, cy, r, oeil) : '') + cadreR(cx, cy, r);
+  // un petit relevé, sans axes (la démarche à rebours)
+  const mini = (cx, cy, r, oeil, perte) => C(cx, cy, r, 'conserve') + pertes(cx, cy, r, oeil, perte, 'perte') + C(cx, cy, r, 'bord-f');
+  // une perte en secteur, de l'angle a jusqu'au haut (270°), par la gauche : bord vertical en haut, oblique en bas
+  const secteur = (cx, cy, r, a) => P(`M ${n1(cx)} ${n1(cy)} L ${pt(pol(cx, cy, r, a))} A ${n1(r)} ${n1(r)} 0 0 1 ${pt(pol(cx, cy, r, 270))} Z`, 'perte');
+  const MOTIF = {
+    // le glaucome d'un OS : un arc au-dessus du centre (la forme de l'exerciseur)
+    arc: (cx, cy, r) => P(`M ${n1(cx - r * .42)} ${n1(cy - r * .04)} C ${n1(cx - r * .4)} ${n1(cy - r * .62)} ${n1(cx + r * .5)} ${n1(cy - r * .7)} ${n1(cx + r * .98)} ${n1(cy - r * .1)} L ${n1(cx + r * .62)} ${n1(cy - r * .04)} C ${n1(cx + r * .3)} ${n1(cy - r * .42)} ${n1(cx - r * .2)} ${n1(cy - r * .42)} ${n1(cx - r * .26)} ${n1(cy - r * .04)} Z`, 'perte')
+  };
+  // sous un relevé : la couleur de la moitié de rétine qui voit chaque moitié du champ (œil inversé).
+  // cote : toutes les moitiés, ou seulement 'gauche', 'droite', 'temporal' (les moitiés extérieures)
+  function bandes(cx, y, r, oeil, cote) {
+    const garde = sx => !cote || (cote === 'gauche' ? sx < 0 : cote === 'droite' ? sx > 0 : (oeil === 'OS' ? sx < 0 : sx > 0));
+    return [-1, 1].filter(garde).map(sx => {
+      const nasal = (sx === 1) === (oeil === 'OS');
+      const c = nasal ? (oeil === 'OS' ? 'vert' : 'ora') : 'bleu';
+      return P(`M ${n1(cx + sx * 5)} ${n1(y)} L ${n1(cx + sx * (r - 3))} ${n1(y)}`, `bande c-${c}`);
+    }).join('');
+  }
+
+  /* ---- les voies visuelles vues du dessus, comme dans les diapos d'anatomie (module 8) : les yeux en haut, OS à gauche,
+     OD à droite ; le vert et l'orange restent de leur côté, le bleu croise au chiasma ; au-dessus de chaque œil, son relevé.
+     Chaque fibre : [A œil → chiasma, B chiasma → corps genouillé latéral, C radiations → cortex]. ---- */
+  const XG = 130, XD = 290, YR = 56, RR = 32, YO = 136, RO = 28;
+  const FIB = {
+    vert: ['M 125 164 C 138 190 182 210 196 222', 'M 196 222 C 188 238 166 270 148 296', 'M 146 306 C 138 324 126 342 120 362'],
+    bleuG: ['M 135 164 C 152 190 198 212 210 222', 'M 210 222 C 222 234 252 270 264 296', 'M 266 306 C 260 326 252 344 246 366']
+  };
+  const miroirD = d => d.replace(/(-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?)/g, (m, x, y) => `${420 - +x} ${y}`);
+  FIB.ora = FIB.vert.map(miroirD);
+  FIB.bleuD = FIB.bleuG.map(miroirD);
+  const CORTEX = { G: 'M 104 360 Q 147 382 192 362', D: 'M 316 360 Q 273 382 228 362' };
+  const COUPE = { 'nerf-OD': [248, 182, 264, 202], chiasma: [210, 207, 210, 237], 'tractus-D': [233, 270, 255, 256], 'tractus-G': [187, 270, 165, 256] };
+  // ce qui ne passe plus, fibre par fibre : les segments éteints
+  const ETEINT = {
+    'nerf-OD': [['ora', [0, 1, 2]], ['bleuD', [0, 1, 2]]],
+    chiasma: [['bleuG', [1, 2]], ['bleuD', [1, 2]]],
+    'tractus-D': [['ora', [1, 2]], ['bleuG', [1, 2]]],
+    'tractus-G': [['vert', [1, 2]], ['bleuD', [1, 2]]]
+  };
+  // les lettres de la feuille des voies : [x, y de la pastille, x, y du point montré]
+  const LETTRES = { A: [74, 152, 103, 146], B: [112, 214, 150, 191], C: [300, 238, 239, 227], D: [124, 262, 166, 262], E: [112, 318, 140, 305], F: [322, 338, 292, 338], G: [348, 370, 318, 364] };
+  const fibre = k => P(`${FIB[k][0]} ${FIB[k][1]}`, 'fibre-c') + P(FIB[k][2], 'fibre-c fin');
+  function voies(o = {}) {
+    const pf = o.pasFib || {}, pale = o.pale || [], avecR = o.releves !== false;
+    let s = '';
+    if (avecR) s += releve(XG, YR, RR, 'OS', { titre: 'OS' }) + releve(XD, YR, RR, 'OD', { titre: 'OD' });
+    else s += T(XG, YO - RO - 8, 'OS', 'petit etiq', 'middle') + T(XD, YO - RO - 8, 'OD', 'petit etiq', 'middle');
+    // le tissu : nerfs, chiasma, tractus ; le cortex ; les yeux
+    s += P(`M ${XG} 164 L 198 220 M ${XD} 164 L 222 220 M 200 228 L 152 298 M 220 228 L 268 298`, 'tissu-v') + E(210, 224, 28, 13, 'tissu-e');
+    s += P(`${CORTEX.G} ${CORTEX.D}`, 'cortex');
+    for (const x of [XG, XD]) s += C(x, YO, RO, 'globe') + E(x, YO - RO + 8, 12, 4, 'cristallin');
+    const arc = (x, a, b) => P(arcD(x, YO, RO, a, b), 'ret-c');
+    const grp = (k, col, pas, corps) => G(pas, corps, `c-${col}${pale.includes(k) ? ' pale' : ''}`);
+    // les fibres, couleur par couleur ; le bleu de l'OD passe par-dessus celui de l'OS, sur un halo
+    s += grp('vert', 'vert', pf.vert, arc(XG, 90, 160) + fibre('vert'));
+    s += grp('ora', 'ora', pf.ora, arc(XD, 20, 90) + fibre('ora'));
+    s += grp('bleuG', 'bleu', pf.bleu, arc(XG, 20, 90) + fibre('bleuG'));
+    s += grp('bleuD', 'bleu', pf.bleu, arc(XD, 90, 160) + P(`${FIB.bleuD[0]} ${FIB.bleuD[1]}`, 'halo') + fibre('bleuD'));
+    // la lésion : ce qui ne passe plus, puis la coupure
+    if (o.lesion) {
+      const et = ETEINT[o.lesion].map(([k, segs]) => segs.map(i => P(FIB[k][i], i === 2 ? 'eteint-f' : 'eteint')).join('')).join('');
+      const [a, b, c, d] = COUPE[o.lesion];
+      s += G(o.pasLesion, et + L(a, b, c, d, 'coupure'));
+    }
+    s += E(152, 301, 13, 8, 'cgl') + E(268, 301, 13, 8, 'cgl');
+    // ce que perdent les relevés, et sous eux, la rétine qui voit chaque moitié
+    for (const [oeil, liste, pas] of o.surc || []) s += G(pas, surcouche(oeil === 'OS' ? XG : XD, YR, RR, oeil, { perte: liste }));
+    if (o.bandes != null) s += G(o.bandes, bandes(XG, YR + RR + 8, RR, 'OS', o.cote) + bandes(XD, YR + RR + 8, RR, 'OD', o.cote));
+    if (o.contour) s += G(o.contour[1], P(demiG(XG, YR, RR), 'contour') + P(demiG(XD, YR, RR), 'contour'));
+    if (o.meridien) s += G(o.meridien, L(XG, YR - RR - 4, XG, YR + RR + 4, 'limite') + L(XD, YR - RR - 4, XD, YR + RR + 4, 'limite'));
+    // les lettres de la feuille
+    if (o.lettres) Object.entries(o.lettres).forEach(([k, pas]) => {
+      const [x, y, gx, gy] = LETTRES[k], a = Math.atan2(gy - y, gx - x);
+      s += G(pas, L(x + 12 * Math.cos(a), y + 12 * Math.sin(a), gx, gy, 'pointille') + num(x, y, k));
+    });
+    // les trois zones de la prof
+    if (o.zones) {
+      s += G(1, num(344, 136, 1) + T(360, 141, 'rétine', 'petit'));
+      s += G(2, num(344, 192, 2) + T(360, 188, 'nerf', 'petit') + T(360, 206, 'optique', 'petit'));
+      s += G(3, P('M 324 238 L 332 238 L 332 372 L 324 372', 'accolade') + num(372, 290, 3) + T(372, 316, 'après le', 'petit', 'middle') + T(372, 332, 'chiasma', 'petit', 'middle'));
+      s += G(4, T(8, 230, 'le chiasma', 'petit etiq') + T(8, 248, 'entre 2 et 3', 'petit t-doux') + trait(104, 226, 180, 224));
+    }
+    // ce que porte chaque tractus
+    if (o.tractus) s += G(o.tractus, T(8, 252, 'tractus gauche :', 'petit t-doux') + T(8, 270, 'OS', 'petit etiq c-vert') + T(36, 270, '+ OD', 'petit etiq c-bleu')
+      + T(412, 252, 'tractus droit :', 'petit t-doux', 'end') + T(412, 270, 'OD', 'petit etiq c-ora', 'end') + T(386, 270, 'OS +', 'petit etiq c-bleu', 'end'));
+    if (o.extra) s += o.extra;
+    if (!avecR) s = `<g transform="translate(0 -84)">${s}</g>`;
+    return svgW(420, avecR ? 384 : 300, s, o.label || 'Les voies visuelles, vues du dessus');
+  }
+
+  /* ---- les figures ---- */
+
+  // Le fil : le trajet en quatre cases ; où l'œil s'inverse ; un œil, ou les deux.
+  function fil() {
+    const bx = [8, 114, 220, 326], w = 86, y0 = 56, h = 50;
+    const noms = [['rétine'], ['nerf', 'optique'], ['chiasma'], ['après le', 'chiasma']], zn = [1, 2, 0, 3];
+    let s = '';
+    bx.forEach((x, i) => {
+      s += `<rect x="${x}" y="${y0}" width="${w}" height="${h}" rx="10" class="boite"/>`;
+      noms[i].forEach((t, j) => { s += T(x + w / 2, y0 + h / 2 + 5 + (j - (noms[i].length - 1) / 2) * 17, t, 'petit etiq', 'middle'); });
+      if (zn[i]) s += num(x + w / 2, 32, zn[i]);
+      if (i < 3) s += fleche(x + w + 3, y0 + h / 2, x + w + 17, y0 + h / 2, 'fleche c-doux');
+    });
+    const acc = (x1, x2, y, t) => P(`M ${x1} ${y - 8} L ${x1} ${y} L ${x2} ${y} L ${x2} ${y - 8}`, 'accolade') + T((x1 + x2) / 2, y + 22, t, 'petit etiq', 'middle');
+    s += G(1, T(51, 130, 'Œil inversé!', 'petit etiq', 'middle'));
+    s += G(2, acc(8, 200, 150, 'un seul œil') + acc(220, 412, 150, 'les deux yeux'));
+    return svgW(420, 184, s, 'Le trajet en quatre cases, les zones 1 à 3, un œil ou les deux');
+  }
+
+  // Les repères : le fond d'un OD vu de face ; la macula, la fovéa, les quadrants, les deux moitiés.
+  function quadrants() {
+    const cx = 210, cy = 136, r = 92;
+    let s = C(cx, cy, r, 'fond-oeil');
+    s += G(3, P(demiG(cx, cy, r), 'moitie c-ora') + P(demiD(cx, cy, r), 'moitie c-bleu')
+      + T(160, 252, 'temporale', 'petit etiq c-ora', 'middle') + T(260, 252, 'nasale', 'petit etiq c-bleu', 'middle'));
+    s += G(2, L(cx, cy - r, cx, cy + r, 'ligne-q') + L(cx - r, cy, cx + r, cy, 'ligne-q')
+      + T(8, 58, 'supérieur', 'petit etiq') + T(8, 76, 'temporal', 'petit t-doux') + T(412, 58, 'supérieur', 'petit etiq', 'end') + T(412, 76, 'nasal', 'petit t-doux', 'end')
+      + T(8, 204, 'inférieur', 'petit etiq') + T(8, 222, 'temporal', 'petit t-doux') + T(412, 204, 'inférieur', 'petit etiq', 'end') + T(412, 222, 'nasal', 'petit t-doux', 'end'));
+    s += C(cx + r * .42, cy - 3, 12, 'papille') + T(412, 160, 'papille', 'petit', 'end') + trait(362, 155, 263, 139);
+    s += G(1, C(cx, cy, 22, 'macula') + C(cx, cy, 4, 'point-c c-emm') + T(8, 124, 'macula', 'petit etiq') + T(8, 142, 'la fovéa', 'petit t-doux') + T(8, 158, 'au centre', 'petit t-doux') + trait(80, 126, 193, 120));
+    s += T(cx, 278, 'un OD, vu de face', 'petit t-doux', 'middle');
+    return svgW(420, 288, s, 'Le fond d’un œil droit : la macula, la fovéa, les quatre quadrants');
+  }
+
+  // Pourquoi : un œil vu de côté ; le haut de la flèche tombe en bas de la rétine, le bas en haut.
+  function inverseCote() {
+    const c = [300, 124], r = 74, p = [c[0] - r + 12, c[1]], sA = [60, 58], sB = [60, 190];
+    const hA = chute(sA, p, c, r), hB = chute(sB, p, c, r), aA = angle(hA, c), aB = angle(hB, c);
+    let s = C(c[0], c[1], r, 'globe') + P(arcD(c[0], c[1], r, -125, 125), 'ret') + E(p[0] + 6, p[1], 7, 24, 'cristallin')
+      + P(`M ${n1(c[0] - r + 10)} ${c[1] - 32} Q ${n1(c[0] - r - 14)} ${c[1]} ${n1(c[0] - r + 10)} ${c[1] + 32}`, 'cornee');
+    s += fleche(sB[0], sB[1], sA[0], sA[1], 'fleche c-emm') + T(8, 40, 'le haut du champ', 'petit etiq') + T(8, 216, 'le bas du champ', 'petit etiq');
+    s += G(1, P(`M ${pt(sA)} L ${pt(p)} L ${pt(hA)}`, 'rayon') + P(arcD(c[0], c[1], r, aA - 12, aA + 12), 'ret-c c-lum') + T(412, 226, 'rétine inférieure', 'petit etiq', 'end') + trait(386, 210, 364, 178));
+    s += G(2, P(`M ${pt(sB)} L ${pt(p)} L ${pt(hB)}`, 'rayon') + P(arcD(c[0], c[1], r, aB - 12, aB + 12), 'ret-c c-lum') + T(412, 30, 'rétine supérieure', 'petit etiq', 'end') + trait(386, 38, 364, 70));
+    return svgW(420, 236, s, 'Un œil vu de côté : le haut du champ tombe en bas de la rétine');
+  }
+
+  // Œil inversé : un OS vu du dessus ; le champ temporal tombe sur la rétine nasale, le champ nasal sur la temporale.
+  function inverseDessus() {
+    const c = [210, 168], r = 64, p = [210, c[1] - r + 12], tA = [100, 44], tB = [320, 44];
+    const hA = chute(tA, p, c, r), hB = chute(tB, p, c, r);
+    let s = C(c[0], c[1], r, 'globe') + P(arcD(c[0], c[1], r, -30, 90), 'ret-c c-bleu') + P(arcD(c[0], c[1], r, 90, 210), 'ret-c c-vert')
+      + E(p[0], p[1] + 5, 20, 6, 'cristallin') + P(`M ${c[0] - 34} ${n1(c[1] - r + 11)} Q ${c[0]} ${n1(c[1] - r - 14)} ${c[0] + 34} ${n1(c[1] - r + 11)}`, 'cornee');
+    s += T(8, 26, 'champ temporal', 'petit etiq') + T(412, 26, 'champ nasal', 'petit etiq', 'end');
+    s += T(8, 262, 'rétine temporale', 'petit etiq c-vert') + T(412, 262, 'rétine nasale', 'petit etiq c-bleu', 'end');
+    s += T(412, 172, 'vers le nez →', 'petit t-doux', 'end') + T(c[0], 288, 'un OS, vu du dessus', 'petit t-doux', 'middle');
+    s += G(1, C(tA[0], tA[1], 5, 'point-c c-emm') + P(`M ${pt(tA)} L ${pt(p)} L ${pt(hA)}`, 'rayon'));
+    s += G(2, C(tB[0], tB[1], 5, 'point-c c-emm') + P(`M ${pt(tB)} L ${pt(p)} L ${pt(hB)}`, 'rayon'));
+    return svgW(420, 296, s, 'Un œil gauche vu du dessus : chaque moitié de rétine voit la moitié opposée du champ');
+  }
+
+  // Un cas : la rétine nasale de l'œil gauche, et le côté du champ qu'elle voit.
+  function q10() {
+    const yo = 150, r = 34, cG = [150, yo], cD = [270, yo];
+    let s = P('M 210 106 L 197 156 L 223 156 Z', 'nez') + T(210, 178, 'nez', 'petit t-doux', 'middle');
+    for (const c of [cG, cD]) s += C(c[0], yo, r, 'globe') + P(arcD(c[0], yo, r, -20, 200), 'ret') + E(c[0], yo - r + 9, 13, 4, 'cristallin')
+      + P(`M ${c[0] - 20} ${yo - r + 6} Q ${c[0]} ${yo - r - 10} ${c[0] + 20} ${yo - r + 6}`, 'cornee');
+    s += T(8, 146, 'OS', 'petit etiq') + T(8, 164, 'tempe', 'petit t-doux') + T(412, 146, 'OD', 'petit etiq', 'end') + T(412, 164, 'tempe', 'petit t-doux', 'end');
+    s += G(1, P(arcD(cG[0], yo, r, -20, 90), 'ret-c c-bleu') + T(196, 214, 'rétine nasale', 'petit etiq c-bleu', 'middle'));
+    const p = [cG[0], yo - r + 8], f = [46, 44], h = chute(f, p, cG, r);
+    s += G(2, C(f[0], f[1], 5, 'point-c c-emm') + P(`M ${pt(f)} L ${pt(p)} L ${pt(h)}`, 'rayon') + T(8, 26, 'champ temporal', 'petit etiq'));
+    s += G(3, L(210, 8, 210, 100, 'limite') + T(150, 66, 'côté gauche', 'petit etiq', 'middle') + T(270, 66, 'côté droit', 'petit t-doux', 'middle'));
+    return svgW(420, 226, s, 'Les deux yeux vus du dessus ; la rétine nasale de l’œil gauche et le champ temporal');
+  }
+
+  // Zone 1 : la rétine du haut atteinte ; le relevé de cet œil perd le bas.
+  function zone1() {
+    const c = [110, 118], r = 62;
+    let s = C(c[0], c[1], r, 'globe') + P(arcD(c[0], c[1], r, -115, 115), 'ret') + E(c[0] - r + 16, c[1], 6, 20, 'cristallin')
+      + P(`M ${c[0] - r + 9} ${c[1] - 28} Q ${c[0] - r - 12} ${c[1]} ${c[0] - r + 9} ${c[1] + 28}`, 'cornee') + T(c[0], 206, 'un œil, vu de côté', 'petit t-doux', 'middle');
+    s += G(1, P(arcD(c[0], c[1], r, -115, -4), 'ret-c c-lesion') + T(c[0], 38, 'rétine supérieure', 'petit etiq c-lesion', 'middle'));
+    s += releve(320, 118, 62, 'OD', { lettres: false, titre: 'son champ' });
+    s += G(2, fleche(190, 118, 246, 118, 'fleche c-doux') + surcouche(320, 118, 62, 'OD', { perte: 'i' }) + T(320, 202, 'le champ inférieur', 'petit etiq', 'middle'));
+    s += G(3, T(320, 222, 'cet œil seulement', 'petit t-doux', 'middle'));
+    return svgW(420, 232, s, 'La rétine supérieure atteinte ; le champ inférieur perdu');
+  }
+
+  // Zone 2, le glaucome : quatre des relevés de la prof, dans son ordre.
+  function glaucome() {
+    const xs = [52, 158, 264, 370], y = 50, r = 40;
+    const etats = [[{}, 'normal', ''], [{ motif: MOTIF.arc }, 'un arc', 'en haut'], [{ perte: 's' }, 'le haut', 'perdu'], [{ perte: 'tout' }, 'tout', 'perdu']];
+    let s = '';
+    etats.forEach(([o, l1, l2], i) => {
+      s += G(i, releve(xs[i], y, r, 'OS', Object.assign({ lettres: false }, o)) + T(xs[i], y + r + 22, l1, 'petit etiq', 'middle') + (l2 ? T(xs[i], y + r + 40, l2, 'petit t-doux', 'middle') : ''));
+    });
+    return svgW(420, y + r + 50, s, 'Quatre relevés du glaucome');
+  }
+
+  // Zone 2, le défaut en altitude : la moitié du haut perdue, la limite horizontale.
+  function altitude() {
+    const cx = 130, cy = 108, r = 80;
+    let s = releve(cx, cy, r, 'OD', { lettres: false, titre: 'un œil' });
+    s += G(1, surcouche(cx, cy, r, 'OD', { perte: 's' }) + T(236, 66, 'le haut :', 'petit t-doux') + T(236, 84, 'perdu', 'petit etiq') + T(236, 150, 'le bas :', 'petit t-doux') + T(236, 168, 'conservé', 'petit etiq'));
+    s += G(2, L(cx - r - 18, cy, cx + r + 18, cy, 'limite') + T(236, 114, 'limite horizontale', 'petit etiq'));
+    return svgW(420, 200, s, 'Le défaut en altitude');
+  }
+
+  // Anomalies 3 et 4 : les deux yeux perdent la gauche ; en 3, pas autant ; en 4, pareil ; le méridien vertical.
+  function symetrie() {
+    const xs = [234, 360], r = 40;
+    const rangs = [[80, 'Anomalie 3', 'du tractus aux', 'radiations', [100, 140], 'pas pareils'], [198, 'Anomalie 4', 'le cortex', 'occipital', [100, 100], 'pareils']];
+    let s = '';
+    rangs.forEach(([y, nom, l1, l2, [aG, aD], verdict], i) => {
+      s += T(8, y - 18, nom, 'petit etiq') + T(8, y, l1, 'petit t-doux') + T(8, y + 18, l2, 'petit t-doux');
+      s += releve(xs[0], y, r, 'OS', { titre: 'OS' }) + releve(xs[1], y, r, 'OD', { titre: 'OD' });
+      s += G(i + 1, secteur(xs[0], y, r, aG) + secteur(xs[1], y, r, aD) + cadreR(xs[0], y, r) + cadreR(xs[1], y, r) + T(8, y + 42, verdict, 'petit etiq'));
+    });
+    s += G(3, [80, 198].map(y => xs.map(x => L(x, y - r - 4, x, y + r + 4, 'limite')).join('')).join(''));
+    return svgW(420, 252, s, 'Les anomalies 3 et 4 côte à côte');
+  }
+
+  // À rebours : trois questions, deux réponses chacune, en petits relevés (OS à gauche, OD à droite).
+  function arbre() {
+    const R = [
+      ['Un œil ou deux ?', [[[], 'tout'], 'un seul œil', 'rétine ou nerf'], [['t', 'n'], 'les deux yeux', 'chiasma ou après']],
+      ['Si deux : côtés opposés ou même côté ?', [['t', 't'], 'côtés opposés', 'le chiasma'], [['t', 'n'], 'même côté', 'après le chiasma']],
+      ['La limite ?', [[[], 's'], 'horizontale', 'le nerf optique', 'h'], [['n', 't'], 'verticale', 'après le chiasma', 'v']]
+    ];
+    let s = '';
+    R.forEach(([q, ...cases], i) => {
+      const y0 = 4 + i * 88;
+      let g = num(18, y0 + 10, i + 1) + T(36, y0 + 15, q, 'petit etiq');
+      cases.forEach(([[pOS, pOD], l1, l2, lim], j) => {
+        const x = j ? 212 : 8, yc = y0 + 52, r = 10, a = x + 18, b = x + 42;
+        g += `<rect x="${x}" y="${y0 + 26}" width="200" height="52" rx="10" class="case"/>`;
+        g += mini(a, yc, r, 'OS', pOS) + mini(b, yc, r, 'OD', pOD);
+        if (lim === 'h') g += L(b - r - 4, yc, b + r + 4, yc, 'limite-f');
+        if (lim === 'v') g += L(a, yc - r - 4, a, yc + r + 4, 'limite-f') + L(b, yc - r - 4, b, yc + r + 4, 'limite-f');
+        g += T(x + 60, y0 + 48, l1, 'petit etiq') + T(x + 60, y0 + 66, l2, 'petit t-doux');
+      });
+      s += G(i, g);
+    });
+    return svgW(420, 4 + 2 * 88 + 84, s, 'Trois questions, du défaut à la lésion');
+  }
+
+  // Un cas à rebours : un trou en haut du champ d'un OD, côté nez ; sa rétine vue de face.
+  function casQuadrant() {
+    const y = 118, r = 72, xc = 100, xf = 318;
+    const trou = (cx, cy, rr) => E(cx - rr * .45, cy - rr * .45, rr * .2, rr * .16, 'perte');
+    let s = releve(xc, y, r, 'OD', { titre: 'le champ de l’OD', motif: trou }) + T(xc, 212, 'en haut, côté nez', 'petit t-doux', 'middle');
+    s += C(xf, y, r, 'fond-oeil') + P(demiG(xf, y, r), 'moitie c-ora') + P(demiD(xf, y, r), 'moitie c-bleu');
+    s += G(3, P(quart(xf, y, r, -1, 1), 'zone-l') + T(xf, 238, 'inférieure temporale', 'petit etiq c-lesion', 'middle'));
+    s += L(xf, y - r, xf, y + r, 'ligne-q') + L(xf - r, y, xf + r, y, 'ligne-q') + C(xf, y, 3.5, 'point-c c-emm') + C(xf + r * .42, y - 3, 10, 'papille');
+    s += T(xf, 37, 'sa rétine, de face', 'petit etiq', 'middle') + T(276, 212, 'temporale', 'petit etiq c-ora', 'middle') + T(362, 212, 'nasale', 'petit etiq c-bleu', 'middle');
+    s += G(1, fleche(196, y, 236, y, 'fleche c-doux') + P(`M ${xf - r} ${y} A ${r} ${r} 0 0 0 ${xf + r} ${y} Z`, 'contour'));
+    s += G(2, P(demiG(xf, y, r), 'contour'));
+    return svgW(420, 248, s, 'Un trou en haut du champ, côté nez ; la rétine inférieure temporale');
+  }
+
+  const FIG = {
+    couverture: () => voies({ lesion: 'chiasma', surc: [['OS', 't', 0], ['OD', 't', 0]], bandes: 0, cote: 'temporal', label: 'Une lésion au milieu du chiasma : chaque œil perd sa moitié temporale' }),
+    fil, quadrants, 'inverse-cote': inverseCote, 'inverse-dessus': inverseDessus, q10,
+    'voies-feuille': () => voies({ releves: false, lettres: { A: 1, B: 1, C: 1, D: 2, E: 2, F: 3, G: 3 }, label: 'Les voies visuelles, de A à G' }),
+    'voies-croix': () => voies({ releves: false, pasFib: { vert: 1, ora: 2, bleu: 3 }, tractus: 4, label: 'La croix du chiasma' }),
+    'voies-champ-gauche': () => voies({ pale: ['vert', 'bleuD'], contour: ['gauche', 1], bandes: 1, cote: 'gauche', label: 'Le champ gauche va au cerveau droit',
+      extra: G(2, T(324, 358, 'cerveau', 'petit etiq') + T(324, 376, 'droit', 'petit etiq') + T(96, 358, 'cerveau', 'petit t-doux', 'end') + T(96, 376, 'gauche', 'petit t-doux', 'end')) }),
+    'voies-zones': () => voies({ zones: true, label: 'Les trois zones de la prof' }),
+    zone1, glaucome, altitude,
+    'voies-nerf': () => voies({ lesion: 'nerf-OD', pasLesion: 1, surc: [['OD', 'tout', 2]], label: 'Anomalie 1 : le nerf optique droit' }),
+    'voies-chiasma': () => voies({ lesion: 'chiasma', pasLesion: 1, surc: [['OS', 't', 2], ['OD', 't', 2]], bandes: 3, cote: 'temporal', label: 'Anomalie 2 : le chiasma' }),
+    'voies-post': () => voies({ lesion: 'tractus-D', pasLesion: 1, surc: [['OS', 't', 2], ['OD', 'n', 2]], bandes: 2, cote: 'gauche', label: 'Après le chiasma, à droite' }),
+    symetrie, arbre,
+    'voies-cas': () => voies({ surc: [['OS', 'n', 0], ['OD', 't', 0]], bandes: 2, cote: 'droite', meridien: 3, lesion: 'tractus-G', pasLesion: 4, label: 'Le côté droit perdu dans les deux yeux',
+      extra: G(1, T(210, 34, 'deux yeux', 'petit etiq', 'middle')) }),
+    'cas-quadrant': casQuadrant
+  };
+
+  /* ===================== le diaporama ===================== */
+  const diapos = [...document.querySelectorAll('.diapo')];
+  const N = diapos.length;
+  const ACTES = { fil: 'Le fil', inverse: 'Œil inversé!', trajet: 'Le trajet', avant: 'Un œil : avant le chiasma', apres: 'Deux yeux : le chiasma et après', rebours: 'À rebours' };
+  const CLE = 'diapos-anatomie-m9';
+  const $ = id => document.getElementById(id);
+  const titreDe = d => (d.querySelector('h2, h1').textContent || '').replace(/\s+/g, ' ').trim();
+  let cur = 0, rev = 0;
+
+  const maxPas = d => Math.max(0, ...[...d.querySelectorAll('[data-pas]')].map(e => +e.dataset.pas));
+
+  function rendre(d) {
+    d.querySelectorAll('[data-fig]').forEach(f => {
+      const cw = f.clientWidth || 360;
+      const W = Math.round(Math.min(760, Math.max(420, cw * 1.12)));
+      if (f._w === W) return;
+      f._w = W;
+      f.innerHTML = FIG[f.dataset.fig](W);
+    });
+  }
+
+  // progression : un segment par chapitre
+  const actes = [];
+  diapos.forEach((d, i) => {
+    const a = d.dataset.acte;
+    if (!actes.length || actes[actes.length - 1].cle !== a) actes.push({ cle: a, de: i, n: 0 });
+    actes[actes.length - 1].n++;
+  });
+  $('progres').innerHTML = actes.map(a => `<span style="--n:${a.n}" title="${ACTES[a.cle]}"><i style="--f:0"></i></span>`).join('');
+
+  function majChrome() {
+    const d = diapos[cur], m = maxPas(d);
+    d.querySelectorAll('[data-pas]').forEach(e => e.classList.toggle('vu', +e.dataset.pas <= rev));
+    $('compteur').textContent = `${cur + 1} / ${N}`;
+    $('acte').textContent = ACTES[d.dataset.acte];
+    [...$('progres').children].forEach((seg, j) => {
+      const a = actes[j], f = Math.max(0, Math.min(1, (cur - a.de + 1) / a.n));
+      seg.firstChild.style.setProperty('--f', f);
+    });
+    $('points-pas').innerHTML = m ? Array.from({ length: m }, (_, j) => `<i class="${j < rev ? 'vu' : ''}"></i>`).join('') : '';
+    $('btn-retour').disabled = cur === 0 && rev === 0;
+    $('btn-suite').textContent = cur === N - 1 && rev >= m ? 'Recommencer' : 'Suite →';
+  }
+
+  function memoriser() {
+    try { localStorage.setItem(CLE, String(cur)); } catch (e) {}
+    try { history.replaceState(null, '', '#d' + (cur + 1)); } catch (e) {}
+  }
+
+  function aller(n, tout, anime = true) {
+    n = Math.max(0, Math.min(N - 1, n));
+    diapos[cur].hidden = true;
+    cur = n;
+    const d = diapos[cur];
+    d.hidden = false;
+    d.scrollTop = 0;
+    rendre(d);
+    rev = tout ? maxPas(d) : 0;
+    majChrome();
+    d.classList.remove('entre');
+    if (anime) { void d.offsetWidth; d.classList.add('entre'); }
+    $('annonce').textContent = `Diapo ${cur + 1} sur ${N} : ${titreDe(d)}`;
+    memoriser();
+  }
+
+  // l'étape qui vient d'apparaître : si elle tombe sous le bas de la diapo, on la fait remonter, sans cacher son haut
+  function montrerPas() {
+    const d = diapos[cur], vue = d.getBoundingClientRect(), marge = 16;
+    let haut = Infinity, bas = -Infinity;
+    d.querySelectorAll(`[data-pas="${rev}"]`).forEach(e => {
+      const r = e.getBoundingClientRect();
+      if (r.height) { haut = Math.min(haut, r.top); bas = Math.max(bas, r.bottom); }
+    });
+    if (bas < 0 || bas <= vue.bottom - marge) return;
+    const dy = Math.max(0, Math.min(bas - vue.bottom + marge, haut - vue.top - marge));
+    if (dy) d.scrollBy({ top: dy, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
+
+  function suite() {
+    const m = maxPas(diapos[cur]);
+    if (rev < m) { rev++; majChrome(); montrerPas(); }
+    else if (cur < N - 1) aller(cur + 1);
+    else aller(0);
+  }
+  function retour() {
+    if (rev > 0) { rev--; majChrome(); }
+    else if (cur > 0) aller(cur - 1, true);
+  }
+
+  $('btn-suite').addEventListener('click', suite);
+  $('btn-retour').addEventListener('click', retour);
+
+  // toucher : à droite = suite, à gauche = retour; glisser aussi
+  const scene = $('scene');
+  let tx = 0, ty = 0, dernierGlisse = 0;
+  scene.addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+  scene.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy)) { dernierGlisse = Date.now(); dx < 0 ? suite() : retour(); }
+  }, { passive: true });
+  scene.addEventListener('click', e => {
+    if (e.target.closest('button, a')) return;
+    if (Date.now() - dernierGlisse < 450) return;
+    const sel = window.getSelection && window.getSelection();
+    if (sel && String(sel).length) return;
+    const r = scene.getBoundingClientRect();
+    (e.clientX - r.left) < r.width * 0.3 ? retour() : suite();
+  });
+
+  // plan
+  const plan = $('plan');
+  function ouvrirPlan() {
+    let h = '', acte = '';
+    diapos.forEach((d, i) => {
+      if (d.dataset.acte !== acte) { acte = d.dataset.acte; h += `<p class="plan-acte">${ACTES[acte]}</p>`; }
+      h += `<button type="button" class="aller" data-i="${i}"${i === cur ? ' aria-current="true"' : ''}><span>${i + 1}</span><span>${titreDe(d)}</span></button>`;
+    });
+    $('plan-liste').innerHTML = h;
+    plan.hidden = false;
+    const courant = plan.querySelector('[aria-current="true"]') || $('plan-fermer');
+    courant.focus();
+  }
+  function fermerPlan() { plan.hidden = true; $('btn-plan').focus(); }
+  $('btn-plan').addEventListener('click', ouvrirPlan);
+  $('plan-fermer').addEventListener('click', fermerPlan);
+  plan.addEventListener('click', e => {
+    const b = e.target.closest('button.aller');
+    if (b) { plan.hidden = true; aller(+b.dataset.i); return; }
+    if (e.target === plan) fermerPlan();
+  });
+
+  document.addEventListener('keydown', e => {
+    if (!plan.hidden) { if (e.key === 'Escape') fermerPlan(); return; }
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.target.closest && e.target.closest('button, a') && (e.key === ' ' || e.key === 'Enter')) return;
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); suite(); }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); retour(); }
+    else if (e.key === 'Home') { e.preventDefault(); aller(0); }
+    else if (e.key === 'End') { e.preventDefault(); aller(N - 1, true); }
+  });
+
+  let minuterie = 0;
+  window.addEventListener('resize', () => {
+    clearTimeout(minuterie);
+    minuterie = setTimeout(() => { rendre(diapos[cur]); majChrome(); }, 150);
+  });
+
+  // reprendre là où on était
+  $('reprendre').addEventListener('click', e => { aller(+e.currentTarget.dataset.i); });
+
+  function demarrer(data) {
+    let n = 0, tout = false;
+    const m = /^#d(\d+)$/.exec(location.hash || '');
+    if (data && Number.isInteger(data.cur)) { n = data.cur; tout = true; }
+    else if (m) n = +m[1] - 1;
+    else {
+      let garde = null;
+      try { garde = localStorage.getItem(CLE); } catch (e) {}
+      const g = parseInt(garde, 10);
+      if (g > 0 && g < N) {
+        const b = $('reprendre');
+        b.dataset.i = g;
+        b.textContent = `Reprendre à la diapo ${g + 1} : ${titreDe(diapos[g])}`;
+        b.hidden = false;
+      }
+    }
+    aller(n, tout, false);
+  }
+
+  const hot = window.claude && window.claude.hot;
+  if (hot && typeof hot.snapshot === 'function') hot.snapshot(() => ({ cur }));
+  if (hot && typeof hot.ready === 'function') hot.ready(demarrer);
+  else demarrer((hot && hot.data) || {});
+})();
+</script>
+
+<!-- notes-survol:debut · Mes notes du Survol (3 nov. 2026) : source unique Guides/_commun/notes-survol.html, posée dans chaque diaporama par outils/notes_survol.py. Le groupe (Convergence) vit dans survol-groupe.js, chargé seulement à la demande. -->
+<style id="notes-survol-css">
+/* une colonne à droite qui prend sa place dès 1200 px (les diapos se redessinent dans les ≥ 860 px qui restent :
+   audit sans problème) ; de 900 à 1199 px, le même panneau passe par-dessus la droite de la diapo (à 900 px, une
+   colonne laissait 560 px et faisait déborder deux diapos) ; au téléphone, une feuille par-dessus le bas.
+   Réduite, elle se rouvre par « ✎ Notes » en haut. */
+:root { --ns-w: 340px; }
+body.ns-dock { padding-right: var(--ns-w); }
+.ns-bouton { min-height: 36px; padding: 0 12px; border-radius: 9px; border: 1px solid var(--trait); background: var(--fond-2); color: var(--encre); font: inherit; font-size: var(--t-s); font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; position: relative; }
+.ns-bouton[aria-expanded="true"] { background: var(--fond); box-shadow: inset 0 0 0 1px var(--encre); }
+.ns-bouton .ns-point { width: 7px; height: 7px; border-radius: 50%; background: var(--encre); }
+.ns-bouton .ns-point[hidden] { display: none; }
+.ns-bouton:focus-visible, .ns-panneau button:focus-visible, .ns-texte:focus-visible { outline: 3px solid var(--encre); outline-offset: 2px; }
+.ns-panneau { position: fixed; top: 0; right: 0; bottom: 0; width: var(--ns-w); z-index: 15; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px;
+  padding: calc(12px + env(safe-area-inset-top, 0px)) max(14px, env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) 14px;
+  background: var(--fond-2); color: var(--encre); border-left: 1px solid var(--trait); font: 400 var(--t-s)/1.45 var(--f-texte); }
+.ns-panneau[hidden] { display: none; }
+body:not(.ns-dock) .ns-panneau { box-shadow: -10px 0 30px rgba(0, 0, 0, .22); }
+.ns-tete { display: flex; align-items: center; gap: 8px; }
+.ns-titre { margin: 0; flex: 1; min-width: 0; font-size: var(--t-s); font-weight: 800; letter-spacing: .02em; }
+.ns-ou { margin: 0; font-size: var(--t-xs); color: var(--doux); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ns-texte { flex: 1; min-height: 120px; width: 100%; box-sizing: border-box; resize: none; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--trait); background: var(--fond); color: var(--encre); font: inherit; font-size: var(--t-s); line-height: 1.5; }
+.ns-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.ns-panneau button { min-height: 38px; padding: 0 12px; border-radius: 9px; border: 1px solid var(--trait); background: var(--fond); color: var(--encre); font: inherit; font-size: var(--t-s); font-weight: 700; cursor: pointer; }
+.ns-panneau .ns-reduire { min-width: 38px; padding: 0 10px; }
+.ns-etat { margin: 0; min-height: 1.3em; font-size: var(--t-xs); color: var(--doux); }
+/* Convergence : le bouton du haut, l'interrupteur « Notes du groupe », et la place des lignes (survol-groupe.js les dessine) */
+.ns-cv svg { width: 22px; height: 11px; flex: none; fill: currentColor; stroke: currentColor; stroke-width: 1.6; }
+.ns-panneau .ns-sw { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; min-height: 30px; padding: 0 2px; border: 0; background: none; font-size: var(--t-xs); }
+.ns-sw i { position: relative; flex: none; width: 32px; height: 18px; border-radius: 9px; background: var(--trait); }
+.ns-sw i::after { content: ''; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--fond-2); box-shadow: 0 0 0 1px var(--doux); }
+.ns-sw[aria-checked="true"] i { background: var(--encre); }
+.ns-sw[aria-checked="true"] i::after { transform: translateX(14px); box-shadow: none; }
+.ns-lignes { flex: 1; min-height: 120px; overflow: auto; display: flex; flex-direction: column; gap: 6px; }
+.ns-garde { margin: 0; flex: 1; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--trait); background: var(--fond); white-space: pre-wrap; overflow-wrap: anywhere; font-size: var(--t-s); line-height: 1.5; }
+/* le sablier seul : son bouton est ici, tout le reste dans survol-groupe.js, chargé au premier clic ou s'il est déjà allumé */
+.ns-sablier[hidden] { display: none; }
+.ns-sablier > svg { width: 12px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ns-sablier > svg.sablier-mini { width: 11px; stroke: none; }
+.ns-sablier .ns-temps { font-variant-numeric: tabular-nums; }
+.ns-sablier .ns-temps:empty { display: none; }
+.ns-sablier[aria-pressed="true"] .ns-mot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 899px) {
+  .ns-panneau { top: auto; left: 0; width: auto; height: min(52vh, 420px); border-left: 0; border-top: 1px solid var(--trait); border-radius: 14px 14px 0 0;
+    box-shadow: 0 -10px 30px rgba(0, 0, 0, .22); padding-left: max(14px, env(safe-area-inset-left, 0px)); }
+}
+/* au téléphone, le bouton Convergence prend sa place : le retour à l'atelier se coupe plutôt que de passer dessous */
+@media (max-width: 480px) {
+  .haut:has(.ns-cv:not([hidden])) .haut-gauche { flex: 1 1 0; }
+  .haut:has(.ns-cv:not([hidden])) .marque { display: none; }
+  .haut:has(.ns-cv:not([hidden])) .vers-banc { flex: 0 1 auto; min-width: 0; display: block; line-height: 34px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+}
+@media (max-width: 899px) {
+  .ns-cv .ns-mot, .ns-sablier .ns-mot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+@media (max-width: 600px) {
+  .ns-bouton { padding: 0 10px; }
+  .ns-bouton .ns-mot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+/* au plus petit téléphone, le décompte seul : le sablier ne pousse pas le retour à l'atelier hors de la barre */
+@media (max-width: 480px) { .ns-sablier[aria-pressed="true"] > svg { display: none; } }
+@media (max-width: 359px) { .haut-droite { gap: 6px; } .ns-bouton { padding: 0 8px; } }
+@media print { .ns-panneau, .ns-bouton { display: none !important; } body.ns-dock { padding-right: 0; } }
+</style>
+<script id="notes-survol">
+(() => {
+  'use strict';
+  const diapos = [...document.querySelectorAll('.diapo')];
+  if (!diapos.length || document.getElementById('ns-panneau')) return;
+  const fichier = (decodeURIComponent(location.pathname.split('/').pop() || '') || 'diapos').replace(/\.html?$/i, '') || 'diapos';
+  const CLE = 'survol-notes:' + fichier, CLE_OUVERT = 'survol-notes-ouvert';
+  const lire = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const ecrire = (k, v) => { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } };
+  const net = s => String(s || '').replace(/\s+/g, ' ').trim();
+  const titreDe = d => net((d.querySelector('h2, h1') || {}).textContent) || '';
+  const titreDiapo = net(document.title).replace(/^Survol\s*·\s*/i, '') || fichier;
+
+  /* une note par diapo, rangée sous le titre de la diapo (elle suit sa diapo si l'ordre change) ;
+     deux titres pareils : le second prend son numéro */
+  const vus = {};
+  const cles = diapos.map((d, i) => { let k = titreDe(d) || 'Diapo ' + (i + 1); if (vus[k]) k += ' (' + (i + 1) + ')'; vus[k] = 1; return k; });
+  let notes = {};
+  try { notes = JSON.parse(lire(CLE) || '{}') || {}; } catch (e) { notes = {}; }
+  const texteDe = i => (notes[cles[i]] && notes[cles[i]].x) || '';
+  const cur = () => Math.max(0, diapos.findIndex(d => !d.hidden));
+
+  /* le bouton, en haut à droite, à côté du plan */
+  const haut = document.querySelector('.haut-droite') || document.querySelector('.haut');
+  const bouton = document.createElement('button');
+  bouton.type = 'button'; bouton.className = 'ns-bouton'; bouton.id = 'ns-bouton';
+  bouton.setAttribute('aria-controls', 'ns-panneau'); bouton.setAttribute('aria-expanded', 'false');
+  bouton.title = 'Mes notes : une note par diapo, gardée sur cet appareil';
+  bouton.innerHTML = '<span aria-hidden="true">✎</span><span class="ns-mot">Notes</span><i class="ns-point" hidden></i>';
+  if (haut) haut.insertBefore(bouton, haut.firstChild); else document.body.appendChild(bouton);
+
+  const p = document.createElement('aside');
+  p.className = 'ns-panneau'; p.id = 'ns-panneau'; p.hidden = true; p.setAttribute('aria-labelledby', 'ns-titre');
+  p.innerHTML =
+    '<div class="ns-tete"><h2 class="ns-titre" id="ns-titre">✎ Mes notes</h2>' +
+    '<button type="button" class="ns-reduire" aria-label="Réduire les notes" title="Réduire (Échap)">—</button></div>' +
+    '<button type="button" class="ns-sw" id="ns-sw" role="switch" aria-checked="false" hidden><i></i><span>Notes du groupe</span></button>' +
+    '<p class="ns-ou" id="ns-ou"></p>' +
+    '<label class="ns-ou" for="ns-texte" hidden>Note de cette diapo</label>' +
+    '<textarea class="ns-texte" id="ns-texte" spellcheck="true" placeholder="Ta note sur cette diapo : ce que tu retiens, une question pour le cours…"></textarea>' +
+    '<div class="ns-lignes" id="ns-lignes" hidden></div>' +
+    '<div class="ns-actions"><button type="button" data-ns="une" title="Enregistre la note de cette diapo en fichier .txt sur ton appareil">Enregistrer</button>' +
+    '<button type="button" data-ns="toutes" title="Enregistre les notes de toutes les diapos en un seul fichier .txt">Tout enregistrer</button>' +
+    '<button type="button" data-ns="copier" title="Ajoute les notes du groupe de cette diapo à ta note à toi" hidden>Copier dans mes notes</button></div>' +
+    '<p class="ns-etat" id="ns-etat" aria-live="polite">Tes notes restent sur cet appareil.</p>';
+  document.body.appendChild(p);
+  const zone = p.querySelector('#ns-texte'), ou = p.querySelector('#ns-ou'), etat = p.querySelector('#ns-etat'), point = bouton.querySelector('.ns-point');
+  const lignes = p.querySelector('#ns-lignes'), sw = p.querySelector('#ns-sw'), titreP = p.querySelector('#ns-titre'), copier = p.querySelector('[data-ns="copier"]');
+
+  let ici = -1, tempo = 0;
+  const dire = t => { etat.textContent = t; };
+
+  /* la source des notes montrées : null, mes notes ; sinon le groupe en direct (vivant, survol-groupe.js) ou la dernière
+     copie gardée ici après une séance. Une source : {lignes(i) → textes, peindre(i), avant() : écrire ce qui attend, focus()} */
+  const CLE_G = 'survol-notes-groupe:' + fichier;
+  let source = null, vivant = null;
+  const texteG = i => source ? source.lignes(i).filter(x => x.trim()).join('\n') : '';
+  const majPoint = () => { point.hidden = !(source ? texteG(ici) : texteDe(ici)).trim(); };
+  function copieGardee() {
+    let c = null;
+    try { c = JSON.parse(lire(CLE_G) || 'null'); } catch (e) {}
+    if (!c || !c.n) return null;
+    return {
+      lignes: i => (c.n[cles[i]] && c.n[cles[i]].l) || [],
+      peindre(i) {
+        lignes.textContent = '';
+        const d = document.createElement('p'); d.className = 'ns-garde';
+        d.textContent = this.lignes(i).join('\n') || 'Aucune note du groupe sur cette diapo.';
+        lignes.appendChild(d);
+      }
+    };
+  }
+  /* hors d'un groupe, l'interrupteur n'apparaît que s'il reste une copie : les notes du groupe survivent à la séance */
+  function majInterrupteur() {
+    const c = !vivant && copieGardee(), dit = sw.querySelector('span');
+    sw.hidden = !vivant && !c;
+    dit.textContent = vivant ? 'Notes du groupe' : 'Copie des notes du groupe';
+    sw.title = vivant ? 'Les notes de tout le groupe sur cette diapo, ligne par ligne' : 'Les notes du groupe de ta dernière séance, gardées sur cet appareil';
+  }
+  function montrerSource(s) {
+    if (tempo) garder();
+    if (source && source.avant) source.avant();
+    source = s;
+    zone.hidden = !!s; lignes.hidden = !s; copier.hidden = !s;
+    sw.setAttribute('aria-checked', String(!!s));
+    titreP.textContent = s ? '✎ Notes du groupe' : '✎ Mes notes';
+    if (s) s.peindre(ici);
+    majPoint();
+    dire(s ? (s === vivant ? 'Tout le groupe voit ces lignes en direct.' : 'Une copie, gardée sur cet appareil.') : 'Tes notes restent sur cet appareil.');
+  }
+  function garder() {
+    clearTimeout(tempo); tempo = 0;
+    if (ici < 0) return;
+    const k = cles[ici], x = zone.value;
+    if (x.trim()) notes[k] = { i: ici + 1, x, m: new Date().toISOString() }; else delete notes[k];
+    dire(ecrire(CLE, JSON.stringify(notes)) ? 'Gardée sur cet appareil.' : 'Impossible de garder la note ici : enregistre-la en fichier.');
+    majPoint();
+  }
+  const surDiapo = [];
+  function suivre() {
+    const n = cur();
+    if (n === ici) return;
+    if (tempo) garder();
+    ici = n;
+    zone.value = texteDe(n);
+    ou.textContent = 'Diapo ' + (n + 1) + ' sur ' + diapos.length + ' · ' + (titreDe(diapos[n]) || '');
+    if (source) source.peindre(n);
+    majPoint();
+    surDiapo.forEach(f => f(n));
+  }
+  zone.addEventListener('input', () => { clearTimeout(tempo); tempo = setTimeout(garder, 400); });
+  zone.addEventListener('blur', () => { if (tempo) garder(); });
+
+  /* enregistrer en .txt : la diapo, ou toutes celles qui ont une note */
+  const dateLisible = () => new Date().toLocaleString('fr-CA', { dateStyle: 'long', timeStyle: 'short' });
+  function telecharger(nom, texte) {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['﻿' + texte.replace(/\r?\n/g, '\r\n')], { type: 'text/plain;charset=utf-8' }));
+    a.download = nom; a.style.display = 'none';
+    document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  }
+  function une() {
+    if (tempo) garder();
+    if (source && source.avant) source.avant();
+    const n = cur(), x = (source ? texteG(n) : zone.value).trim(), nom = (source ? 'notes-groupe-' : 'notes-') + fichier + '-diapo-' + (n + 1) + '.txt';
+    if (!x) { dire(source ? 'Cette diapo n’a pas encore de notes du groupe.' : 'Cette diapo n’a pas encore de note.'); return; }
+    telecharger(nom, 'Survol · ' + titreDiapo + '\n' + (source ? 'Notes du groupe · ' : '') + 'Diapo ' + (n + 1) + ' sur ' + diapos.length + ' · ' + titreDe(diapos[n]) + '\n' + dateLisible() + '\n\n' + x + '\n');
+    dire('Fichier enregistré : ' + nom);
+  }
+  function toutes() {
+    if (tempo) garder();
+    if (source && source.avant) source.avant();
+    const avec = diapos.map((d, i) => ({ i, x: (source ? texteG(i) : texteDe(i)).trim() })).filter(o => o.x), nom = (source ? 'notes-groupe-' : 'notes-') + fichier + '.txt';
+    if (!avec.length) { dire('Aucune note à enregistrer pour l’instant.'); return; }
+    const corps = avec.map(o => '── Diapo ' + (o.i + 1) + ' · ' + titreDe(diapos[o.i]) + '\n\n' + o.x).join('\n\n');
+    telecharger(nom, 'Survol · ' + titreDiapo + '\n' + (source ? 'Notes du groupe, ' : 'Mes notes, ') + avec.length + ' diapo' + (avec.length > 1 ? 's' : '') + ' sur ' + diapos.length + ' · ' + dateLisible() + '\n\n' + corps + '\n');
+    dire('Fichier enregistré : ' + nom + ' (' + avec.length + ' diapo' + (avec.length > 1 ? 's' : '') + ')');
+  }
+  /* « Copier dans mes notes » : les lignes du groupe de cette diapo, ajoutées à ma note */
+  function copierDansMes() {
+    if (source && source.avant) source.avant();
+    const n = cur(), x = texteG(n).trim(), a = texteDe(n).trim();
+    if (!x) { dire('Cette diapo n’a pas encore de notes du groupe.'); return; }
+    if (a.includes(x)) { dire('Ces lignes sont déjà dans tes notes.'); return; }
+    notes[cles[n]] = { i: n + 1, x: a ? a + '\n\n' + x : x, m: new Date().toISOString() };
+    zone.value = notes[cles[n]].x;
+    dire(ecrire(CLE, JSON.stringify(notes)) ? 'Copié dans tes notes de cette diapo.' : 'Impossible de garder la note ici : enregistre-la en fichier.');
+  }
+
+  /* ouvrir, réduire, et la place : en colonne dès 1200 px (les diapos se redessinent), par-dessus en dessous */
+  const large = matchMedia('(min-width: 1200px)');
+  const memo = lire(CLE_OUVERT);
+  let ouvert = memo === '1' ? true : memo === '0' ? false : large.matches;
+  function placer(focus) {
+    p.hidden = !ouvert;
+    bouton.setAttribute('aria-expanded', String(ouvert));
+    const dock = ouvert && large.matches;
+    document.body.classList.toggle('ns-ouvert', ouvert);
+    if (document.body.classList.contains('ns-dock') !== dock) {
+      document.body.classList.toggle('ns-dock', dock);
+      setTimeout(() => window.dispatchEvent(new Event('resize')), 0);      // le diaporama redessine ses figures à la nouvelle largeur
+    }
+    if (ouvert) { suivre(); if (focus) { if (source && source.focus) source.focus(); else zone.focus(); } }
+  }
+  function basculer(v, focus) { if (!v && tempo) garder(); ouvert = v; ecrire(CLE_OUVERT, v ? '1' : '0'); placer(focus); }
+  bouton.addEventListener('click', e => { e.stopPropagation(); basculer(!ouvert, !ouvert); });
+  p.querySelector('.ns-reduire').addEventListener('click', () => { basculer(false); bouton.focus(); });
+  p.querySelector('[data-ns="une"]').addEventListener('click', une);
+  p.querySelector('[data-ns="toutes"]').addEventListener('click', toutes);
+  copier.addEventListener('click', copierDansMes);
+  sw.addEventListener('click', () => {
+    const on = !source;
+    montrerSource(on ? vivant || copieGardee() : null);
+    if (vivant && vivant.memo) vivant.memo(on);
+    if (on && source && source.focus) source.focus();
+  });
+  /* les touches tapées dans les notes ne font pas avancer le diaporama */
+  p.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { e.preventDefault(); basculer(false); bouton.focus(); }
+    e.stopPropagation();
+  });
+  p.addEventListener('click', e => e.stopPropagation());
+  if (large.addEventListener) large.addEventListener('change', () => placer(false));
+  diapos.forEach(d => new MutationObserver(suivre).observe(d, { attributes: true, attributeFilter: ['hidden'] }));
+  window.addEventListener('pagehide', () => { if (tempo) garder(); });
+
+  ici = -1; suivre(); placer(false);
+  majInterrupteur();
+
+  /* Convergence : suivre le Survol à plusieurs. Tout le groupe vit dans survol-groupe.js, copié à la racine du site et chargé
+     seulement ici : seul·e, aucun appel au relais. Dans Claude il n'y a pas de relais, donc pas de bouton ; si le fichier ne se
+     charge pas, le bouton s'efface et les notes continuent. Un lien ?cv=<salle>, ou un rechargement en plein groupe, le charge. */
+  if (window.claude) return;
+  const cv = document.createElement('button');
+  cv.type = 'button'; cv.className = 'ns-bouton ns-cv'; cv.id = 'ns-cv';
+  cv.title = 'Convergence : suivre ce Survol à plusieurs, chacun sur son appareil';
+  cv.setAttribute('aria-label', cv.title);
+  cv.innerHTML = '<svg viewBox="0 0 26 12" aria-hidden="true"><circle cx="4" cy="6" r="3"/><circle cx="22" cy="6" r="3"/><path d="M7.5 6h11"/></svg><span class="ns-mot">Convergence</span>';
+  const sb = document.createElement('button');
+  sb.type = 'button'; sb.className = 'ns-bouton ns-sablier'; sb.id = 'ns-sablier';
+  sb.title = 'Sablier : des pauses entre les diapos';
+  sb.setAttribute('aria-label', sb.title); sb.setAttribute('aria-haspopup', 'dialog');
+  sb.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3v3c0 3 3.5 4.5 5 6-1.5 1.5-5 3-5 6v3M17 3v3c0 3-3.5 4.5-5 6 1.5 1.5 5 3 5 6v3"/></svg><span class="ns-mot">Sablier</span><span class="ns-temps"></span>';
+  if (haut) { haut.insertBefore(sb, bouton); haut.insertBefore(cv, bouton); } else { document.body.appendChild(sb); document.body.appendChild(cv); }
+  const API = {
+    fichier, diapos, cles, titreDe, titreDiapo, lignes, bouton: cv, sablier: sb, lire, ecrire, cur, dire, majPoint, CLE_G,
+    surDiapo: f => surDiapo.push(f),
+    /* le groupe arrive ou repart : o = sa source, ou null */
+    groupe(o) { vivant = o; if (!o && source && source.vivant) montrerSource(null); majInterrupteur(); },
+    montrer: montrerSource, source: () => source
+  };
+  let chargement = null;
+  function chargerGroupe() {
+    if (!chargement) chargement = new Promise((ok, non) => {
+      const sources = (/^https?:$/.test(location.protocol) ? ['survol-groupe.js'] : []).concat('https://zexonis.github.io/Lumiere/survol-groupe.js');
+      const essai = k => {
+        if (k >= sources.length) { chargement = null; non(new Error('groupe')); return; }
+        const s = document.createElement('script');
+        s.src = sources[k];
+        s.onload = () => { if (window.SurvolGroupe) ok(window.SurvolGroupe.brancher(API)); else essai(k + 1); };
+        s.onerror = () => { s.remove(); essai(k + 1); };
+        document.head.appendChild(s);
+      };
+      essai(0);
+    });
+    return chargement;
+  }
+  const rate = () => { cv.hidden = true; sb.hidden = true; };
+  cv.addEventListener('click', () => chargerGroupe().then(g => g.ouvrir(), rate));
+  sb.addEventListener('click', () => chargerGroupe().then(g => g.sablier(), rate));
+  let salle = '', repris = false;
+  try { salle = (new URLSearchParams(location.search).get('cv') || '').toLowerCase(); repris = !!sessionStorage.getItem('survol-cv:' + fichier); } catch (e) {}
+  let allume = false;
+  try { allume = !!(JSON.parse(lire('lumiere-sablier')) || {}).on; } catch (e) {}
+  if (/^[a-z0-9]{6}$/.test(salle) || repris) chargerGroupe().then(g => g.arriver(salle), rate);
+  else if (allume) chargerGroupe().catch(rate);
+})();
+</script>
+<!-- notes-survol:fin -->
+<script>
+(() => {
+  const ICI = 'a88236f8d33f';
+  let montre = false;
+  const verifier = () => {
+    if(montre || location.protocol === 'file:') return;
+    fetch('version.json?_=' + Date.now(), {cache:'no-store'}).then(r => r.ok ? r.json() : null).then(v => {
+      if(!v || !v.version || v.version === ICI || montre) return;
+      montre = true;
+      const b = document.createElement('div');
+      b.setAttribute('role', 'status');
+      b.style.cssText = 'position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:400;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 24px);padding:9px 10px 9px 14px;border-radius:12px;background:#0B0F1A;color:#F3F5FB;border:1px solid #9BF25C;font:600 14.5px system-ui,sans-serif;box-shadow:0 12px 32px rgba(0,0,0,.4)';
+      const t = document.createElement('span'); t.textContent = 'Une nouvelle version de Lumière est prête.';
+      const k = document.createElement('button'); k.type = 'button'; k.textContent = 'Recharger';
+      k.style.cssText = 'border:0;border-radius:999px;padding:6px 14px;background:#9BF25C;color:#05070D;font:700 14px system-ui,sans-serif;cursor:pointer';
+      k.addEventListener('click', () => location.reload());
+      b.append(t, k); document.body.appendChild(b);
+    }).catch(() => {});
+  };
+  window.addEventListener('load', verifier);
+  document.addEventListener('visibilitychange', () => { if(!document.hidden) verifier(); });
+})();
+</script>
+</body></html>
