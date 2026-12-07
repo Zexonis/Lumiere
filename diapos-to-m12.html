@@ -1,0 +1,1703 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Survol · Tests ophtalmiques, module 12</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<!--
+  Survol TO M12 : le « Survol » de Tests ophtalmiques (SAN 0010), module 12 (cours du 7 déc. 2026, écrit le 7 déc.) :
+  l'équivalent sphérique au périmètre, le trou sténopéique, le triage des urgences oculaires. Examen de l'UA3 : lundi
+  14 décembre (la date seulement, jamais l'heure : page publique).
+  Contenu : uniquement Guides/UA3-Tests-Ophtalmiques/distilled/to-m12_distilled.md (I1-I5, contrastes, annexes A et B) et
+  analyse/to-m12_kc.md (T12.1-T12.18 ; chaque piège est une méprise que les cartes nomment) ; le registre et la structure n'ont
+  servi qu'à contrôler un fait ou une citation. Aucun fait nouveau ; un trou du cours reste un trou.
+  Stéréo et amblyopie : les fichiers du module 11, inchangés ; une seule note les renvoie au Survol du module 11 (diapo 2).
+  Liens déduits ou cas construits, signalés sur leur diapo (.note) : le fil (diapo 2) ; les deux méridiens, du cours de Bureau,
+  module 7 (diapo 4) ; la coquille de la diapo E7, -1,50 au lieu de +1,50 (diapo 6) ; la lecture en valeur et le pas de 0,25
+  (diapo 7) ; les deux cas de part et d'autre de la limite (diapo 8) ; la ligne d'axe dessinée en blanc (diapo 9) ; le cas du
+  téléphone (diapo 20) ; la couleur du cas TR-E2 (diapo 22).
+  Laissés de côté, exprès (la liste à vérifier de la distillation) : T12.5, le SE dans le calcul de la lentille d'essai (aucune
+  combinaison SE + feuille LE) ; « Quel est l'inconvénient? » (E2) et « Pourquoi … en pré-tests? » (TS5), sans réponse écrite ;
+  l'arrondi des huitièmes (seuls des cylindres de -0,50 et -1,00 sont calculés) ; tout cylindre positif et la transposition ;
+  la taille de l'image du sténopé selon les distances ; le mot « cercle de flou » ; le « Projet 5 % ». Là où la feuille de triage
+  diffère d'Anatomie (lentilles cornéennes) ou du NACOR (éclairs), c'est la feuille qui est suivie.
+  Règles du format : une idée par diapo ; le schéma porte l'idée ; exemples résolus, révélés pas à pas ; une seule phrase
+  « À retenir » ; au plus un piège ; aucune citation de source ni point en attente ; un seul bouton utile : Suite.
+  Code couleur constant :
+  violet = ce que fait, pose et note l'assistant ;
+  rouge, jaune, vert = les trois couleurs du triage, et rien d'autre (le reste des dessins est en blanc et en gris).
+  La ligne rouge du cylindre d'essai est donc dessinée en blanc, et la diapo 9 le dit.
+  Moteur, styles et navigation : copiés de diapos-to-m11.html ; seuls changent le titre, CLE, ACTES, les couleurs, les diapos
+  et les FIG. Dessins originaux, en SVG ; aucune image du cours.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap">
+<style>
+/* Mise en page : une salle d'examen dans la pénombre. Une diapo = un écran; le schéma à gauche, le texte à droite
+   sur grand écran, empilés sur téléphone; barre de progression par chapitre en haut, Suite en bas. */
+:root {
+  --fond: #0c1727;
+  --fond-2: #13233a;
+  --trait: #2a3f5c;
+  --encre: #e9eff7;
+  --doux: #9aabc2;
+  --aide: #b8a4ff;
+  --rouge: #ff7b7b;
+  --rouge-f: #ff6b6b;
+  --jaune: #f5cd4a;
+  --jaune-f: #f5c842;
+  --vert: #68d991;
+  --vert-f: #5fd68e;
+  --sur-puce: #0c1727;
+  --noir: #050a12;
+  --voile: rgba(5, 10, 20, .74);
+  --f-titre: "Bricolage Grotesque", "Lexend", system-ui, sans-serif;
+  --f-texte: "Lexend", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-chiffre: "Lexend", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --t-xs: .76rem;
+  --t-s: .92rem;
+  --t-m: clamp(.98rem, .93rem + .28vw, 1.1rem);
+  --t-l: clamp(1.12rem, 1rem + .55vw, 1.42rem);
+  --t-xl: clamp(1.5rem, 1.08rem + 1.9vw, 2.55rem);
+  --t-xxl: clamp(2.1rem, 1.3rem + 3.8vw, 3.9rem);
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --fond: #f2f5f9; --fond-2: #ffffff; --trait: #cdd8e5; --encre: #10203a; --doux: #50617a;
+    --aide: #6448c9; --rouge: #c62828; --rouge-f: #ef5350; --jaune: #8a6500; --jaune-f: #f4c430;
+    --vert: #1b7a3d; --vert-f: #34a85f; --noir: #1b2129;
+    --voile: rgba(226, 233, 242, .82); color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --fond: #f2f5f9; --fond-2: #ffffff; --trait: #cdd8e5; --encre: #10203a; --doux: #50617a;
+  --aide: #6448c9; --rouge: #c62828; --rouge-f: #ef5350; --jaune: #8a6500; --jaune-f: #f4c430;
+  --vert: #1b7a3d; --vert-f: #34a85f; --noir: #1b2129;
+  --voile: rgba(226, 233, 242, .82); color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; }
+body {
+  margin: 0; overflow: hidden;
+  background: var(--fond); color: var(--encre);
+  font: 400 var(--t-m)/1.45 var(--f-texte);
+  font-variant-numeric: tabular-nums;
+}
+.app {
+  height: 100%; max-width: 1180px; margin: 0 auto;
+  display: flex; flex-direction: column;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible, .diapo:focus-visible { outline: 3px solid var(--encre); outline-offset: 2px; }
+b { font-weight: 700; }
+sub { font-size: .7em; }
+
+/* ---- barre du haut ---- */
+.haut { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 10px 6px; }
+.marque { margin: 0; font-size: var(--t-xs); font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--doux); min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.marque span { color: var(--encre); }
+.haut-droite { display: flex; align-items: center; gap: 10px; flex: none; }
+.haut-gauche { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.vers-banc { flex: none; display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; border-radius: 9px; border: 1px solid var(--trait); background: var(--fond-2); color: var(--encre); font-size: var(--t-s); font-weight: 700; text-decoration: none; }
+.vers-banc:focus-visible, .retiens a:focus-visible, .note a:focus-visible { outline: 3px solid var(--encre); outline-offset: 2px; }
+.retiens a, .note a { color: inherit; text-underline-offset: 4px; }
+.compteur { font-family: var(--f-chiffre); font-size: var(--t-s); color: var(--doux); font-variant-numeric: tabular-nums; }
+.btn-plan { min-height: 36px; padding: 0 12px; border-radius: 9px; border: 1px solid var(--trait); background: var(--fond-2); font-size: var(--t-s); font-weight: 700; }
+.progres { display: flex; gap: 4px; height: 4px; margin-bottom: 6px; }
+.progres span { flex: var(--n) 1 0; background: var(--trait); border-radius: 2px; position: relative; overflow: hidden; }
+.progres i { position: absolute; inset: 0 auto 0 0; width: calc(var(--f) * 100%); background: var(--encre); transition: width .25s ease; }
+
+/* ---- la scène et les diapos ---- */
+.scene { flex: 1; position: relative; min-height: 0; }
+.diapo { position: absolute; inset: 0; overflow-y: auto; display: flex; flex-direction: column; }
+.cadre { margin-block: auto; padding-block: 8px 18px; display: flex; flex-direction: column; gap: 14px; width: 100%; }
+.diapo.entre .cadre { animation: entre .3s ease both; }
+@keyframes entre { from { opacity: 0; transform: translateY(8px); } }
+.kicker { margin: 0; font-size: var(--t-xs); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--doux); }
+h1, h2, h3 { font-family: var(--f-titre); font-weight: 700; letter-spacing: -.01em; line-height: 1.06; margin: 0; text-wrap: balance; }
+h1 { font-size: var(--t-xxl); font-weight: 800; max-width: 15ch; }
+h2 { font-size: var(--t-xl); max-width: 26ch; }
+.corps { display: grid; gap: 16px 36px; align-items: center; }
+@media (min-width: 880px) { .corps { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); } .corps.plein { grid-template-columns: minmax(0, 1fr); } }
+.visuel { margin: 0; min-width: 0; }
+.visuel svg { display: block; width: 100%; height: auto; max-height: 56vh; }
+.texte { min-width: 0; display: flex; flex-direction: column; gap: 10px; max-width: 62ch; }
+.texte p { margin: 0; }
+.note { color: var(--doux); font-size: var(--t-s); }
+.sous { font-weight: 700; }
+.etapes { margin: 0; padding: 0; list-style: none; counter-reset: e; display: flex; flex-direction: column; gap: 8px; }
+.etapes li { counter-increment: e; display: grid; grid-template-columns: 1.8em minmax(0, 1fr); gap: 8px; align-items: baseline; }
+.etapes li::before { content: counter(e); font-family: var(--f-chiffre); font-weight: 700; font-size: .8em; width: 1.75em; height: 1.75em; display: inline-grid; place-items: center; border-radius: 50%; border: 1.5px solid var(--doux); color: var(--doux); }
+.points { margin: 0; padding-left: 1.15em; display: flex; flex-direction: column; gap: 8px; }
+.piege { font-size: var(--t-s); padding: 8px 12px; border: 1.5px dashed var(--trait); border-radius: 8px; }
+.piege b:first-child { font-size: var(--t-xs); text-transform: uppercase; letter-spacing: .08em; margin-right: 8px; color: var(--doux); }
+.retiens { margin: 0; font-weight: 700; font-size: var(--t-l); line-height: 1.3; text-wrap: balance; padding-top: 12px; border-top: 1px solid var(--trait); }
+.retiens > span:first-child { display: block; font-size: var(--t-xs); letter-spacing: .08em; text-transform: uppercase; color: var(--doux); margin-bottom: 4px; }
+.aide { color: var(--aide); }
+/* les trois couleurs du triage, en pastille : la couleur se lit comme rouge, jaune, vert dans les deux thèmes */
+.puce { display: inline-block; padding: 0 .38em; border-radius: 5px; background: var(--cf); color: var(--sur-puce); font-weight: 700; font-size: .84em; letter-spacing: .04em; line-height: 1.5; }
+.p-rouge { --cf: var(--rouge-f); } .p-jaune { --cf: var(--jaune-f); } .p-vert { --cf: var(--vert-f); }
+
+/* pas à pas */
+[data-pas] { transition: opacity .28s ease; }
+[data-pas]:not(.vu) { opacity: 0; visibility: hidden; }
+
+/* ---- couverture ---- */
+.chapeau { margin: 0; font-size: var(--t-l); color: var(--doux); max-width: 38ch; }
+.meta { margin: 0; font-family: var(--f-chiffre); font-size: var(--t-s); color: var(--doux); }
+.code { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; font-size: var(--t-s); }
+.code li { display: flex; align-items: center; gap: 10px; }
+.code li::before { content: ""; width: 14px; height: 14px; border-radius: 4px; background: var(--cf, var(--c)); flex: none; }
+.reprendre { align-self: flex-start; min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--trait); background: var(--fond-2); font-weight: 700; }
+.astuce { margin: 0; font-size: var(--t-s); color: var(--doux); }
+
+/* ---- la carte finale ---- */
+.carte-grille { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (min-width: 900px) { .carte-grille { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.fiche { padding: 12px; border: 1px solid var(--trait); border-radius: 12px; background: var(--fond-2); display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.fiche p { margin: 0; }
+.fiche-nom { font-size: var(--t-xs); text-transform: uppercase; letter-spacing: .08em; color: var(--doux); font-weight: 700; }
+.fiche-f { font-family: var(--f-chiffre); font-weight: 700; font-size: clamp(.92rem, .82rem + .5vw, 1.18rem); overflow-wrap: anywhere; }
+.fiche-n { font-size: var(--t-s); color: var(--doux); }
+
+/* ---- barre du bas ---- */
+.bas { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 8px 12px; border-top: 1px solid var(--trait); }
+.bas button { min-height: 48px; padding: 0 18px; border-radius: 12px; border: 1px solid var(--trait); background: var(--fond-2); font-weight: 700; }
+.bas button:disabled { opacity: .4; cursor: default; }
+.bas .suite { background: var(--encre); color: var(--fond); border-color: var(--encre); min-width: 8.5em; }
+.points-pas { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; min-width: 0; }
+.points-pas i { width: 8px; height: 8px; border-radius: 50%; background: var(--trait); }
+.points-pas i.vu { background: var(--encre); }
+
+/* ---- plan ---- */
+.plan { position: fixed; inset: 0; z-index: 20; background: var(--voile); display: flex; justify-content: center; align-items: flex-start;
+  padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+.plan-boite { background: var(--fond-2); border: 1px solid var(--trait); border-radius: 14px; width: 100%; max-width: 560px; max-height: 100%; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 6px; }
+.plan-tete { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 4px; }
+.plan-tete h2 { font-size: var(--t-l); }
+.plan-tete button { min-height: 40px; padding: 0 14px; border-radius: 9px; border: 1px solid var(--trait); background: var(--fond); font-weight: 700; }
+.plan-acte { margin: 10px 0 2px; font-size: var(--t-xs); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--doux); }
+.plan-boite button.aller { display: grid; grid-template-columns: 2em minmax(0, 1fr); gap: 8px; text-align: left; padding: 8px 10px; border-radius: 8px; border: 0; background: transparent; }
+.plan-boite button.aller:hover { background: var(--fond); }
+.plan-boite button.aller[aria-current="true"] { background: var(--fond); box-shadow: inset 0 0 0 1px var(--trait); }
+.plan-boite button.aller span:first-child { font-family: var(--f-chiffre); color: var(--doux); }
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---- schémas (SVG) ---- */
+.c-aide { --c: var(--aide); } .c-emm { --c: var(--encre); } .c-doux { --c: var(--doux); }
+.c-rouge { --c: var(--rouge); --cf: var(--rouge-f); } .c-jaune { --c: var(--jaune); --cf: var(--jaune-f); } .c-vert { --c: var(--vert); --cf: var(--vert-f); }
+svg text { font-family: var(--f-texte); font-size: 17px; fill: var(--encre); }
+svg .petit { font-size: 14px; }
+svg .t-doux { fill: var(--doux); }
+svg .etiq { font-weight: 700; fill: var(--c, var(--encre)); }
+svg .lettre { font-family: var(--f-chiffre); font-size: 13px; font-weight: 700; fill: var(--fond); }
+svg .gras { font-weight: 700; }
+svg .grand { font-family: var(--f-chiffre); font-size: 26px; font-weight: 700; fill: var(--c, var(--encre)); }
+svg .base { stroke: var(--trait); stroke-width: 2; fill: none; }
+svg .pointille { stroke: var(--doux); stroke-width: 1.5; stroke-dasharray: 5 5; fill: none; }
+svg .fleche { fill: none; stroke: var(--c); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+svg .trait-c { fill: none; stroke: var(--c, var(--encre)); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+svg .tirets { stroke-dasharray: 7 6; }
+svg .plein-c { fill: var(--c, var(--encre)); }
+svg .pastille { fill: var(--c, var(--encre)); }
+svg .croix { fill: none; stroke: var(--c, var(--encre)); stroke-width: 3.5; stroke-linecap: round; }
+svg .boite { fill: var(--fond-2); stroke: var(--c, var(--trait)); stroke-width: 2; }
+svg .axe { fill: none; stroke: var(--doux); stroke-width: 1.6; }
+svg .zone { fill: var(--encre); fill-opacity: .08; stroke: var(--doux); stroke-width: 1.5; }
+svg .feuille { fill: var(--fond-2); stroke: var(--doux); stroke-width: 1.5; }
+svg .cadre-a { fill: none; stroke: var(--aide); stroke-width: 2; }
+svg .bande { fill: var(--encre); fill-opacity: .07; stroke: var(--encre); stroke-opacity: .5; stroke-width: 1.4; }
+/* les verres : la lentille posée (violet : ce que pose l'assistant) ; la ligne d'axe, en blanc (le rouge est au triage) */
+svg .verre { fill: var(--c); fill-opacity: .14; stroke: var(--c); stroke-width: 2.2; }
+svg .ligne-axe { fill: none; stroke: var(--encre); stroke-width: 3.2; stroke-linecap: round; }
+svg .repere { fill: none; stroke: var(--encre); stroke-width: 6; stroke-linecap: round; }
+/* l'œil, les rayons, la plaque percée */
+svg .globe { fill: var(--fond-2); stroke: var(--doux); stroke-width: 2; }
+svg .retine { fill: none; stroke: var(--doux); stroke-width: 4; stroke-linecap: round; }
+svg .optique { fill: var(--encre); fill-opacity: .1; stroke: var(--encre); stroke-width: 1.5; }
+svg .rayon { fill: none; stroke: var(--encre); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+svg .rayon-stop { fill: none; stroke: var(--doux); stroke-width: 1.4; stroke-dasharray: 4 4; }
+svg .tache { fill: none; stroke: var(--encre); stroke-width: 6; stroke-linecap: round; }
+svg .plaque { fill: var(--trait); stroke: var(--doux); stroke-width: 1.5; }
+svg .vide { fill: var(--fond); }
+svg .iris { fill: var(--doux); fill-opacity: .3; stroke: var(--doux); stroke-width: 1.5; }
+svg .noir { fill: var(--noir); }
+svg .bord-oeil { fill: none; stroke: var(--encre); stroke-width: 2; }
+svg .halo-c { fill: none; stroke: var(--encre); stroke-opacity: .6; stroke-width: 2; }
+/* le triage : les tuiles et les pastilles, dans la couleur de la feuille */
+svg .tuile { fill: var(--cf); fill-opacity: .1; stroke: var(--cf); stroke-width: 2; }
+svg .puce-s { fill: var(--cf); }
+svg .t-puce { font-family: var(--f-chiffre); font-size: 12.5px; font-weight: 700; letter-spacing: .04em; fill: var(--sur-puce); }
+svg .t-puce.g { font-size: 15px; }
+svg .case { fill: none; stroke: var(--doux); stroke-width: 1.5; }
+svg .coche { fill: none; stroke: var(--aide); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* au téléphone : moins d'air, pour qu'une diapo tienne dans un écran */
+@media (max-width: 600px) {
+  .cadre { gap: 10px; padding-block: 4px 12px; }
+  .corps { gap: 12px; }
+  h2 { font-size: clamp(1.3rem, 1rem + 1.6vw, 1.6rem); }
+  .texte { gap: 8px; }
+  .etapes, .points { gap: 6px; }
+  .retiens { padding-top: 8px; font-size: 1.02rem; }
+  .piege { padding: 6px 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-pas], .progres i { transition: none; }
+  .diapo.entre .cadre { animation: none; }
+}
+</style>
+
+<div class="app" lang="fr">
+  <header class="haut">
+    <div class="haut-gauche">
+      <a class="vers-banc" href="drill-to-ua3.html" title="Retour à l'exerciseur de TO UA3">← Exerciseur</a>
+      <p class="marque">TO M12 · <span id="acte">Le fil</span></p>
+    </div>
+    <div class="haut-droite">
+      <span class="compteur" id="compteur">1 / 23</span>
+      <button type="button" class="btn-plan" id="btn-plan" aria-haspopup="dialog">Plan</button>
+    </div>
+  </header>
+  <div class="progres" id="progres" aria-hidden="true"></div>
+
+  <main class="scene" id="scene" aria-roledescription="diaporama">
+
+    <!-- 1 · couverture (distillation §1) -->
+    <section class="diapo" id="d1" data-acte="fil" tabindex="-1">
+      <div class="cadre">
+        <p class="kicker">Tests ophtalmiques · SAN 0010 · module 12</p>
+        <div class="corps">
+          <div class="texte">
+            <h1>Une lentille, un trou, trois couleurs</h1>
+            <p class="chapeau">L’équivalent sphérique au périmètre, le trou sténopéique et le triage des urgences oculaires, une idée par diapo. À l’examen de l’UA3, le lundi 14&nbsp;décembre&nbsp;; ensuite, l’exerciseur sert à t’entraîner.</p>
+            <p class="meta">23 diapos · ≈&nbsp;17&nbsp;min</p>
+            <ul class="code" aria-label="Code couleur">
+              <li class="c-aide">ce que fait, pose et note l’assistant</li>
+              <li class="c-rouge">rouge&nbsp;: intervention immédiate</li>
+              <li class="c-jaune">jaune&nbsp;: rendez-vous rapide</li>
+              <li class="c-vert">vert&nbsp;: à la prochaine disponibilité</li>
+            </ul>
+            <p class="astuce">Le rouge, le jaune et le vert ne servent qu’au triage.</p>
+            <button type="button" class="reprendre" id="reprendre" hidden></button>
+            <p class="astuce">Touche la droite de l’écran, ou appuie sur →, pour avancer.</p>
+          </div>
+          <figure class="visuel" data-fig="couverture" aria-label="Trois images : une lentille d’essai et sa ligne d’axe, le SE ; une plaque percée d’un trou, plus net ? ; trois pastilles, rouge, jaune et vert, le triage"></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 · le fil (distillation §1, le problème déduit ; stéréo et amblyopie = M11) -->
+    <section class="diapo" id="d2" data-acte="fil" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">Le fil</p>
+        <h2>Trois moments où l’on ne réfracte pas tout de suite</h2>
+        <div class="corps">
+          <figure class="visuel" data-fig="fil" aria-label="Trois étapes. Le SE : au périmètre, une lentille au lieu de deux. Le trou : en pré-test, l’acuité peut-elle monter ? Le triage : au téléphone ou au comptoir, tout de suite ou plus tard ? Stéréo et amblyopie : inchangées, dans le Survol du module 11"></figure>
+          <div class="texte">
+            <ol class="etapes">
+              <li><span>Au périmètre, que faire du cylindre de la Rx&nbsp;?</span></li>
+              <li data-pas="1"><span>En pré-test, une acuité basse peut-elle s’améliorer avec une correction&nbsp;?</span></li>
+              <li data-pas="2"><span>Au téléphone ou au comptoir, qui doit voir l’optométriste tout de suite, vite, ou au prochain rendez-vous&nbsp;?</span></li>
+            </ol>
+            <p class="note" data-pas="2">Ce fil est déduit&nbsp;: le module ne l’écrit pas en une phrase.</p>
+            <p class="note" data-pas="3">La stéréo et l’amblyopie reviennent au module 12 sans changement&nbsp;: <a href="diapos-to-m11.html">le Survol du module 11</a> les raconte.</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span>Une lentille au lieu de deux, une acuité qui monte ou non, une couleur qui dit quand.</p>
+      </div>
+    </section>
+
+    <!-- 3 · deux lentilles ou une (I1 ; T12.1 ; E1, E5) -->
+    <section class="diapo" id="d3" data-acte="se" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">L’équivalent sphérique · au périmètre</p>
+        <h2>Au périmètre, le SE remplace deux lentilles par une seule</h2>
+        <div class="corps">
+          <figure class="visuel" data-fig="deux-lentilles" aria-label="À gauche, deux lentilles l’une derrière l’autre : la sphère et le cylindre. Une flèche : la moyenne des puissances. À droite, une seule lentille : le SE"></figure>
+          <div class="texte">
+            <p>C’est le «&nbsp;Dernier mot sur la lentille d’essai&nbsp;» du champ visuel.</p>
+            <ol class="etapes">
+              <li><span>Une Rx avec cylindre demande «&nbsp;2 lentilles une derrière l’autre&nbsp;»&nbsp;: la sphère et le cylindre.</span></li>
+              <li data-pas="1"><span>L’instrument peut «&nbsp;prendre la moyenne des puissances&nbsp;»&nbsp;: une seule sphère, l’<b class="aide">équivalent sphérique</b>.</span></li>
+              <li data-pas="2"><span>Sur l’imprimé d’un autoréfractomètre ou d’un lentimètre automatique, il s’écrit «&nbsp;SE&nbsp;»&nbsp;: «&nbsp;spherical equivalent ou équivalent sphérique&nbsp;».</span></li>
+            </ol>
+            <p class="piege" data-pas="2"><b>Piège</b>Le SE n’est pas une mesure de plus de l’appareil&nbsp;: c’est un calcul.</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span>Le SE&nbsp;: une seule sphère à la place de la sphère et du cylindre.</p>
+      </div>
+    </section>
+
+    <!-- 4 · la moyenne des deux méridiens (I1, équations ①② ; T12.2 ; E1 ; Bureau M7) -->
+    <section class="diapo" id="d4" data-acte="se" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">L’équivalent sphérique · la moyenne</p>
+        <h2>Le SE&nbsp;: la sphère plus la moitié du cylindre</h2>
+        <div class="corps">
+          <figure class="visuel" data-fig="se-moyenne" aria-label="Un imprimé redessiné : OD −1,00 −0,50 ×180, SE −1,25. Sur une règle en dioptries, les deux méridiens, −1,00 à 180 et −1,50 à 90 ; le SE, −1,25, tombe au milieu : la moyenne"></figure>
+          <div class="texte">
+            <ol class="etapes">
+              <li><span>L’imprimé&nbsp;: OD&nbsp;−1,00&nbsp;−0,50&nbsp;×180, et SE&nbsp;−1,25.</span></li>
+              <li data-pas="1"><span>Les deux méridiens&nbsp;: −1,00 à 180, et −1,00 + (−0,50) = −1,50 à 90.</span></li>
+              <li data-pas="2"><span>Le SE tombe au milieu&nbsp;: −1,00 + ½ × (−0,50) = <b class="aide">−1,25</b>.</span></li>
+            </ol>
+            <p class="note" data-pas="1">Les deux méridiens viennent du cours de Bureau, module 7&nbsp;: ce lien est déduit.</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span>«&nbsp;Équivalent sphérique: sphère plus la moitié du cylindre&nbsp;»</p>
+      </div>
+    </section>
+
+    <!-- 5 · un calcul : −2,00 −1,00 ×180 (I1 ; T12.2 ; E6) -->
+    <section class="diapo" id="d5" data-acte="se" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">L’équivalent sphérique · un calcul</p>
+        <h2>−2,00&nbsp;−1,00&nbsp;×180&nbsp;: un SE de −2,50</h2>
+        <div class="corps">
+          <figure class="visuel" data-fig="se-moins" aria-label="La sphère −2,00 ; la moitié du cylindre, avec son signe : ½ × (−1,00) = −0,50 ; le SE, −2,50. Sur une règle, la flèche va de −2,00 à −2,50 ; −3,00, le cylindre entier, est barré"></figure>
+          <div class="texte">
+            <ol class="etapes">
+              <li><span>Le cylindre&nbsp;: −1,00.</span></li>
+              <li data-pas="1"><span>Sa moitié, avec son signe&nbsp;: −1,00 / 2 = −0,50.</span></li>
+              <li data-pas="2"><span>On l’ajoute à la sphère&nbsp;: −2,00 + (−0,50) = <b class="aide">−2,50</b>. Une seule lentille.</span></li>
+            </ol>
+            <p class="piege" data-pas="2"><b>Piège</b>La moitié du cylindre, pas le cylindre entier&nbsp;: −3,00, c’est trop.</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span>La sphère, plus la moitié du cylindre, avec son signe.</p>
+      </div>
+    </section>
+
+    <!-- 6 · le signe : +2,00 −1,00 ×180 (I1 ; T12.2, méprise E7 ; E7, coquille du deck) -->
+    <section class="diapo" id="d6" data-acte="se" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">L’équivalent sphérique · le signe</p>
+        <h2>+2,00&nbsp;−1,00&nbsp;×180&nbsp;: un SE de +1,50, pas −1,50</h2>
+        <div class="corps">
+          <figure class="visuel" data-fig="se-plus" aria-label="La sphère +2,00 ; la moitié du cylindre : ½ × (−1,00) = −0,50 ; le SE, +1,50. Sur une règle, la flèche va de +2,00 à +1,50 ; −1,50, de l’autre côté de 0, est barré : la coquille"></figure>
+          <div class="texte">
+            <ol class="etapes">
+              <li><span>La sphère est positive&nbsp;: +2,00. Le cylindre&nbsp;: −1,00.</span></li>
+              <li data-pas="1"><span>Sa moitié&nbsp;: −0,50.</span></li>
+              <li data-pas="2"><span>+2,00 + (−0,50) = <b class="aide">+1,50</b>&nbsp;: la sphère garde son signe.</span></li>
+            </ol>
+            <p class="note" data-pas="2">La diapo de la prof affiche −1,50&nbsp;: c’est une coquille. Sa propre règle donne +1,50.</p>
+            <p class="piege" data-pas="2"><b>Piège</b>Ne perds pas le signe de la sphère&nbsp;: +2,00 − 0,50 reste positif.</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span>La sphère garde son signe&nbsp;: +2,00 − 0,50 = +1,50.</p>
+      </div>
+    </section>
+
+    <!-- 7 · la règle −1,00 / −1,25 (I1, équation ③ ; T12.3 ; E2, E5) -->
+    <section class="diapo" id="d7" data-acte="se" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">L’équivalent sphérique · SE ou cylindre</p>
+        <h2>1,00 ou moins&nbsp;: le SE. 1,25 ou plus&nbsp;: sphère et cylindre</h2>
+        <div class="corps">
+          <figure class="visuel" data-fig="seuil" aria-label="Une règle du cylindre, lu en valeur, de −0,25 à −2,50. Jusqu’à −1,00 : le SE, une lentille. À partir de −1,25 : sphère et cylindre, deux lentilles, l’axe. La limite passe entre −1,00 et −1,25"></figure>
+          <div class="texte">
+            <ol class="etapes">
+              <li><span>Un cylindre de −1,00 ou moins&nbsp;: le SE. Il y a peu de différence pour le patient, et ça simplifie les lentilles à poser.</span></li>
+              <li data-pas="1"><span>Un cylindre de −1,25 ou plus&nbsp;: la Rx entière, «&nbsp;avec l’axe correctement placé pour permettre une vision plus claire&nbsp;».</span></li>
+              <li data-pas="2"><span>Les cylindres vont de 0,25 en 0,25&nbsp;: −1,00 est le dernier au SE, −1,25 le premier posé.</span></li>
+            </ol>
+            <p class="note" data-pas="2">On lit la valeur du cylindre, sans son signe&nbsp;; c’est ce que donnent les exemples du cours. Ce point est déduit.</p>
+            <p class="piege" data-pas="2"><b>Piège</b>«&nbsp;−1,25 ou plus&nbsp;» parle de la valeur&nbsp;: −1,50 et −2,00 en sont, −0,50 n’en est pas.</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span>Un cylindre de 1,00 ou moins&nbsp;: une lentille. De 1,25 ou plus&nbsp;: deux.</p>
+      </div>
+    </section>
+
+    <!-- 8 · deux cas, de part et d'autre (I1, exemple recalculé ; annexe B, ex. 3 et 4 ; T12.2, T12.3) -->
+    <section class="diapo" id="d8" data-acte="se" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">L’équivalent sphérique · deux cas</p>
+        <h2>Deux cas, un de chaque côté de la limite</h2>
+        <div class="corps">
+          <figure class="visuel" data-fig="deux-cas" aria-label="À gauche, OD −3,00 −1,00 ×170 : un cylindre de 1,00, le SE ; une seule lentille, −3,50. À droite, OD −1,50 −1,25 ×045 : un cylindre de 1,25, on pose les deux ; la sphère −1,50 et le cylindre −1,25, sa ligne à 45°"></figure>
+          <div class="texte">
+            <ol class="etapes">
+              <li><span>OD&nbsp;−3,00&nbsp;−1,00&nbsp;×170&nbsp;: un cylindre de 1,00, pas plus&nbsp;: le SE.</span></li>
+              <li data-pas="1"><span>SE = −3,00 + (−0,50) = <b class="aide">−3,50</b>&nbsp;: une seule lentille. L’axe ne compte plus.</span></li>
+              <li data-pas="2"><span>OD&nbsp;−1,50&nbsp;−1,25&nbsp;×045&nbsp;: un cylindre de 1,25&nbsp;: on pose les deux.</span></li>
+              <li data-pas="3"><span><b class="aide">La sphère −1,50 et le cylindre −1,25</b>, la ligne de l’axe à 45°.</span></li>
+            </ol>
+            <p class="piege" data-pas="1"><b>Piège</b>−1,00 va encore au SE&nbsp;: le cylindre ne se pose qu’à partir de −1,25.</p>
+            <p class="note" data-pas="3">Deux cas construits sur la règle du cours.</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span>D’abord la valeur du cylindre&nbsp;; ensuite le SE, ou les deux lentilles.</p>
+      </div>
+    </section>
+
+    <!-- 9 · le cylindre d'essai (I1 ; T12.4 ; E3 ; TO M11 P23) -->
+    <section class="diapo" id="d9" data-acte="se" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">L’équivalent sphérique · le cylindre d’essai</p>
+        <h2>La ligne rouge du cylindre d’essai, c’est l’axe</h2>
+        <div class="corps">
+          <figure class="visuel" data-fig="cylindre" aria-label="Un cylindre d’essai vu de face, pour pl −2,50 ×090 : sa ligne d’axe, verticale, à 90°. Un rapporteur, face au patient : 0 à droite, 90 en haut, 180 à gauche. Le manche à bout carré part du côté opposé au nez"></figure>
+          <div class="texte">
+            <ol class="etapes">
+              <li><span>«&nbsp;La ligne rouge représente l’axe. On le place selon la Rx.&nbsp;»</span></li>
+              <li data-pas="1"><span>pl&nbsp;−2,50&nbsp;×090&nbsp;: <b class="aide">on tourne la ligne à 90°</b>. Face au patient, les axes vont de 0 à 180, de droite à gauche, comme au module 11.</span></li>
+              <li data-pas="2"><span>On le place «&nbsp;pour ne pas que le bout carré enfonce dans le nez du patient&nbsp;».</span></li>
+            </ol>
+            <p class="piege" data-pas="1"><b>Piège</b>Face au patient, l’axe se compte de droite à gauche, pas de gauche à droite.</p>
+            <p class="note">Sur la vraie lentille, la ligne est rouge&nbsp;; ici, le rouge est gardé pour le triage.</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span>La ligne rouge à l’axe de la Rx, le bout carré loin du nez.</p>
+      </div>
+    </section>
+
+    <!-- 10 · pourquoi le trou aide (I2 ; T12.6 ; TS1) -->
+    <section class="diapo" id="d10" data-acte="trou" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">Le trou sténopéique · pourquoi</p>
+        <h2>Le trou ne laisse entrer qu’un petit faisceau&nbsp;: c’est plus net</h2>
+        <div class="corps">
+          <figure class="visuel" data-fig="trou" aria-label="Deux yeux qui ont besoin de lunettes, vus de côté : les rayons se croisent avant la rétine. Sans trou, tout le faisceau entre : une grande tache sur la rétine, floue. Avec le trou, les rayons du bord sont arrêtés : un petit faisceau, une petite tache, plus net"></figure>
+          <div class="texte">
+            <p>Un œil qui a besoin de lunettes&nbsp;: son foyer n’est pas sur la rétine, l’image est floue.</p>
+            <ol class="etapes">
+              <li><span>Sans trou, tout le faisceau entre&nbsp;: une grande tache sur la rétine.</span></li>
+              <li data-pas="1"><span>Le trou «&nbsp;réduit les rayons périphériques qui entrent dans l’oeil&nbsp;».</span></li>
+              <li data-pas="2"><span>«&nbsp;Seul un petit faisceau de lumière entre dans l’œil et est plus net sur la rétine.&nbsp;»</span></li>
+            </ol>
+            <p class="piege" data-pas="2"><b>Piège</b>Le trou ne corrige pas comme une lentille&nbsp;: il enlève une partie du flou.</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span>Moins de rayons périphériques, une plus petite tache&nbsp;: plus net.</p>
+      </div>
+    </section>
+
+    <!-- 11 · plisser, la petite pupille (I2 ; T12.6 ; TS2, TS9) -->
+    <section class="diapo" id="d11" data-acte="trou" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">Le trou sténopéique · le même effet</p>
+        <h2>Plisser les yeux, une petite pupille&nbsp;: le même effet que le trou</h2>
+        <div class="corps">
+          <figure class="visuel" data-fig="ouvertures" aria-label="Quatre ouvertures. Le trou : un petit faisceau. Les yeux plissés. Une petite pupille : moins de rayons. Une grande pupille : plus de rayons"></figure>
+          <div class="texte">
+            <ol class="etapes">
+              <li><span>Plisser les yeux «&nbsp;agit aussi comme trou sténopéique&nbsp;»&nbsp;: ça «&nbsp;nous permet de mieux voir si normalement on aurait besoin de lunettes&nbsp;».</span></li>
+              <li data-pas="1"><span>Une petite pupille «&nbsp;agit aussi comme trou sténopéique&nbsp;»&nbsp;: moins de rayons périphériques entrent.</span></li>
+              <li data-pas="2"><span>Une grande pupille en laisse entrer plus.</span></li>
+            </ol>
+            <p class="piege" data-pas="2"><b>Piège</b>Une grande pupille n’aide pas&nbsp;: c’est la petite qui fait l’effet du trou.</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span>Le trou, les yeux plissés, la petite pupille&nbsp;: moins de rayons du bord, plus net.</p>
+      </div>
+    </section>
+
+    <!-- 12 · l'image du sténopé (I2 ; T12.8 ; TS3, TS4) -->
+    <section class="diapo" id="d12" data-acte="trou" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">Le trou sténopéique · l’image</p>
+        <h2>Derrière un trou, l’image est plus petite, réelle et inversée</h2>
+        <div class="corps">
+          <figure class="visuel" data-fig="stenope" aria-label="Un objet, une flèche droite, devant une boîte percée d’un trou. Les rayons du haut et du bas se croisent dans le trou. Sur l’écran du fond, l’image est plus petite, réelle et inversée"></figure>
+          <div class="texte">
+            <ol class="etapes">
+              <li><span>Un objet devant une boîte percée d’un trou&nbsp;: «&nbsp;Seul un petit faisceau de lumière entre par le trou et est plus net sur l’écran.&nbsp;»</span></li>
+              <li data-pas="1"><span>On trace les rayons&nbsp;: ils se croisent dans le trou. L’image est plus petite, réelle et inversée.</span></li>
+              <li data-pas="2"><span>C’est l’ancien appareil photo à trou sténopéique.</span></li>
+            </ol>
+            <p class="piege" data-pas="1"><b>Piège</b>L’image n’est pas droite&nbsp;: elle est inversée.</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span>Le sténopé&nbsp;: une image plus petite, réelle, inversée.</p>
+      </div>
+    </section>
+
+    <!-- 13 · améliorable ou non (I3 ; T12.7 ; TS6, TS7) -->
+    <section class="diapo" id="d13" data-acte="trou" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">Le trou sténopéique · ce qu’il dit</p>
+        <h2>L’acuité monte au trou&nbsp;: améliorable. Sinon, pas concluant</h2>
+        <div class="corps">
+          <figure class="visuel" data-fig="ameliorable" aria-label="Une acuité basse : des lettres floues. Au trou, elles deviennent nettes : améliorable, la correction est en cause, en partie. Ou elles restent floues : non améliorable, une maladie possible, ou un test mal compris"></figure>
+          <div class="texte">
+            <ol class="etapes">
+              <li><span>L’acuité est basse&nbsp;: on la reprend à travers le trou sténopéique.</span></li>
+              <li data-pas="1"><span>Elle monte&nbsp;: «&nbsp;La vision serait améliorable en lunettes ou avec une meilleure correction optique.&nbsp;»</span></li>
+              <li data-pas="2"><span>La perte vient «&nbsp;en partie&nbsp;» d’un manque de bonne correction&nbsp;: pas forcément toute.</span></li>
+              <li data-pas="3"><span>Elle ne monte pas&nbsp;: une maladie de l’œil est possible, «&nbsp;mais ce n’est pas concluant&nbsp;»&nbsp;; ou le patient n’a pas compris le test, ou il a été mal exécuté.</span></li>
+            </ol>
+            <p class="piege" data-pas="3"><b>Piège</b>Non améliorable ne veut pas dire maladie&nbsp;: on ne conclut pas.</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span>Au trou, l’acuité monte&nbsp;: la correction est en cause. Elle ne monte pas&nbsp;: pas concluant.</p>
+      </div>
+    </section>
+
+    <!-- 14 · pourquoi pas l'autoréfraction en urgence (I3 ; T12.9 ; TS8) -->
+    <section class="diapo" id="d14" data-acte="trou" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">Le trou sténopéique · en urgence</p>
+        <h2>En urgence, pas d’autoréfraction ni de tests subjectifs</h2>
+        <div class="corps">
+          <figure class="visuel" data-fig="raisons" aria-label="Cinq raisons : l’urgence d’abord ; le manque de temps ; un patient inconfortable ; une Rx qui va fluctuer ; un kératocône ou un astigmatisme irrégulier"></figure>
+          <div class="texte">
+            <p>«&nbsp;Pourquoi ne pas faire auto-réfraction et tests subjectifs?&nbsp;» Cinq raisons&nbsp;:</p>
+            <ol class="etapes">
+              <li><span>Le patient vient pour une urgence oculaire&nbsp;: «&nbsp;on veut régler ceci au préalable&nbsp;».</span></li>
+              <li data-pas="1"><span>Le temps manque.</span></li>
+              <li data-pas="2"><span>Le patient est inconfortable.</span></li>
+              <li data-pas="3"><span>La Rx «&nbsp;va possiblement fluctuer&nbsp;»&nbsp;: ce n’est pas le moment de faire des lunettes.</span></li>
+              <li data-pas="4"><span>Un kératocône ou un astigmatisme irrégulier, «&nbsp;non-améliorable avec lunettes&nbsp;».</span></li>
+            </ol>
+            <p class="piege" data-pas="4"><b>Piège</b>On ne fait pas toujours la réfraction complète&nbsp;: l’urgence se règle d’abord.</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span>En urgence&nbsp;: l’urgence d’abord, les lunettes plus tard.</p>
+      </div>
+    </section>
+
+    <!-- 15 · le cadre : préliminaire, toujours validé (I4 ; T12.10 ; TR-0, TR-E0, TR-E3) -->
+    <section class="diapo" id="d15" data-acte="triage" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">Le triage · le cadre</p>
+        <h2>Le triage de l’assistant est préliminaire&nbsp;: l’optométriste valide</h2>
+        <div class="corps">
+          <figure class="visuel" data-fig="cadre" aria-label="Le patient décrit ses symptômes ; l’assistant fait un triage préliminaire et propose une couleur, rouge, jaune ou vert ; l’optométriste valide les symptômes et la décision. En cas de doute ou d’aggravation : consulter plus vite"></figure>
+          <div class="texte">
+            <p>«&nbsp;L’assistant effectue un triage PRÉLIMINAIRE.&nbsp;»</p>
+            <ol class="etapes">
+              <li><span><span class="aide">Il écoute, coche, et propose une couleur</span> d’après «&nbsp;l’ensemble des symptômes&nbsp;».</span></li>
+              <li data-pas="1"><span>«&nbsp;Tout symptôme et toute décision de triage doivent être validés par l’optométriste.&nbsp;» Le vert aussi.</span></li>
+              <li data-pas="2"><span>Il note sans diagnostic. «&nbsp;En cas de doute ou d’aggravation&nbsp;: consulter plus rapidement.&nbsp;»</span></li>
+            </ol>
+            <p class="piege" data-pas="1"><b>Piège</b>L’assistant n’envoie pas lui-même à l’urgence hospitalière&nbsp;: l’optométriste décide.</p>
+            <p class="note" data-pas="2">Un rappel de la feuille&nbsp;: repérer d’avance les stations de lavage oculaire d’urgence et les trousses de premiers soins.</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span>L’assistant propose une couleur&nbsp;; l’optométriste valide.</p>
+      </div>
+    </section>
+
+    <!-- 16 · trois couleurs, trois délais (I4 ; T12.11 ; TR-R1, TR-J1, TR-V1) -->
+    <section class="diapo" id="d16" data-acte="triage" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">Le triage · les couleurs</p>
+        <h2>Trois couleurs, trois délais</h2>
+        <div class="corps">
+          <figure class="visuel" data-fig="tableau" aria-label="La feuille de référence, redessinée. Rouge : intervention immédiate, aviser l’optométriste tout de suite. Jaune : rendez-vous rapide, généralement 12 à 48 h. Vert : prochaine disponibilité, un rendez-vous régulier. Toujours validé par l’optométriste"></figure>
+          <div class="texte">
+            <p>La feuille de référence du cours classe chaque appel ou visite.</p>
+            <ol class="etapes">
+              <li><span><b class="puce p-rouge">ROUGE</b> «&nbsp;Intervention immédiate&nbsp;».</span></li>
+              <li data-pas="1"><span><b class="puce p-jaune">JAUNE</b> «&nbsp;Rendez-vous optométrique rapide (généralement 12 à 48&nbsp;h)&nbsp;».</span></li>
+              <li data-pas="2"><span><b class="puce p-vert">VERT</b> «&nbsp;Rendez-vous à la prochaine disponibilité&nbsp;».</span></li>
+            </ol>
+            <p class="piege" data-pas="1"><b>Piège</b>Le jaune commence à 12&nbsp;h, pas à 24&nbsp;h&nbsp;: c’est l’échelle de cette feuille qui compte.</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span><b class="puce p-rouge">Rouge</b> tout de suite, <b class="puce p-jaune">jaune</b> 12 à 48&nbsp;h, <b class="puce p-vert">vert</b> la prochaine disponibilité.</p>
+      </div>
+    </section>
+
+    <!-- 17 · rouge (I4 ; T12.12, T12.15 ; TR-R1, TR-R2, Q0) -->
+    <section class="diapo" id="d17" data-acte="triage" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">Le triage · rouge</p>
+        <h2>Rouge&nbsp;: un signe d’alarme, on avise tout de suite</h2>
+        <div class="corps">
+          <figure class="visuel" data-fig="rouge" aria-label="Six signes rouges : un agent chimique ; un traumatisme, un projectile ; une perte soudaine, le bas du champ caché comme par un rideau ; une diplopie soudaine ; un œil douloureux et rouge avec halos ; une douleur ou une baisse après une chirurgie récente"></figure>
+          <div class="texte">
+            <ol class="etapes">
+              <li><span>Un agent chimique&nbsp;; un traumatisme important, un corps étranger projeté à grande vitesse.</span></li>
+              <li data-pas="1"><span>Une perte soudaine de vision, complète ou partielle&nbsp;: une zone manquante, une ombre, un rideau.</span></li>
+              <li data-pas="2"><span>Une diplopie soudaine&nbsp;; un œil très douloureux et rouge avec halos&nbsp;; une douleur importante ou une baisse visuelle après une chirurgie récente.</span></li>
+              <li data-pas="3"><span><span class="aide">«&nbsp;Aviser immédiatement l’optométriste; ne pas attendre sa pause.&nbsp;»</span> Il décide&nbsp;: clinique, hôpital ou services d’urgence.</span></li>
+            </ol>
+            <p class="piege" data-pas="3"><b>Piège</b>Un produit chimique s’irrigue tout de suite, «&nbsp;sans attendre la validation&nbsp;».</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span><b class="puce p-rouge">Rouge</b> on avise tout de suite&nbsp;; un produit chimique s’irrigue d’abord.</p>
+      </div>
+    </section>
+
+    <!-- 18 · jaune (I4 ; T12.14, T12.15 ; TR-J1, TR-J2) -->
+    <section class="diapo" id="d18" data-acte="triage" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">Le triage · jaune</p>
+        <h2>Jaune&nbsp;: rapide, et validé même si le patient est parti</h2>
+        <div class="corps">
+          <figure class="visuel" data-fig="jaune" aria-label="Le jaune, rendez-vous rapide, 12 à 48 h, exemple par exemple : flou soudain, rien ne manque, le jour même ou environ 12 h ; nouveaux corps flottants ou éclairs, évaluation rapide, chercher un rideau ; douleur, photophobie, rougeur préoccupante, souvent le jour même ; sécrétions, croûtes, démangeaisons, jusqu’à 48 h ; lentille coincée, lunettes brisées, adapter la priorité"></figure>
+          <div class="texte">
+            <p>Le tableau donne le délai de chaque signe jaune. Une douleur chez un porteur de lentilles cornéennes est jaune aussi.</p>
+            <ol class="etapes">
+              <li><span><span class="aide">Si possible, faire patienter le patient</span> jusqu’à la prochaine pause de l’optométriste.</span></li>
+              <li data-pas="1"><span>Sinon, <span class="aide">offrir un rendez-vous provisoire</span> selon les symptômes.</span></li>
+              <li data-pas="2"><span>Puis faire valider «&nbsp;les symptômes ET le délai&nbsp;» par l’optométriste, «&nbsp;même si le patient est parti ou a raccroché&nbsp;».</span></li>
+            </ol>
+            <p class="piege" data-pas="2"><b>Piège</b>Le patient a raccroché&nbsp;? Le jaune se fait valider quand même.</p>
+            <p class="note" data-pas="2">Un tableau inquiétant peut demander une validation immédiate.</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span><b class="puce p-jaune">Jaune</b> la pause de l’optométriste, ou un rendez-vous provisoire, puis la validation.</p>
+      </div>
+    </section>
+
+    <!-- 19 · vert, et soudain contre graduel (I4 ; T12.13 ; TR-V1, TR-V2) -->
+    <section class="diapo" id="d19" data-acte="triage" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">Le triage · vert</p>
+        <h2>Vert&nbsp;: léger ou graduel, au prochain rendez-vous</h2>
+        <div class="corps">
+          <figure class="visuel" data-fig="vert" aria-label="La vue au fil du temps : elle tombe d’un coup, soudain, jaune ; ou elle baisse lentement, graduel, vert. Une rougeur à trois niveaux : légère sans douleur ni photophobie, vert ; préoccupante ou douloureuse, jaune ; très douloureuse avec halos, rouge"></figure>
+          <div class="texte">
+            <ol class="etapes">
+              <li><span><b class="puce p-vert">VERT</b> une sécheresse ou une fatigue légère&nbsp;; un embrouillement graduel, de loin ou de près&nbsp;; l’adaptation à de nouvelles lunettes&nbsp;; une référence non urgente.</span></li>
+              <li data-pas="1"><span>Une rougeur légère, sans douleur ni photophobie. Avec douleur ou photophobie&nbsp;: jaune.</span></li>
+              <li data-pas="2"><span><span class="aide">Un rendez-vous régulier</span>, validé «&nbsp;selon le fonctionnement de la clinique&nbsp;».</span></li>
+            </ol>
+            <p class="piege" data-pas="2"><b>Piège</b>Un flou graduel est vert&nbsp;; c’est le flou soudain qui est jaune.</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span>Le flou graduel&nbsp;: <b class="puce p-vert">vert</b>. Le flou soudain&nbsp;: <b class="puce p-jaune">jaune</b>.</p>
+      </div>
+    </section>
+
+    <!-- 20 · le pivot rouge / jaune, un cas au téléphone (I4, exemple ; T12.12, T12.15 ; Q6, TR-J2 a, TR-R2) -->
+    <section class="diapo" id="d20" data-acte="triage" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">Le triage · un cas</p>
+        <h2>Flou&nbsp;: tout est-il là, ou une partie a-t-elle disparu&nbsp;?</h2>
+        <div class="corps">
+          <figure class="visuel" data-fig="pivot" aria-label="Deux vues d’un tableau de lettres. Tout est là, mais moins net : jaune. Le bas a disparu, comme sous un rideau : rouge"></figure>
+          <div class="texte">
+            <ol class="etapes">
+              <li><span>Au téléphone&nbsp;: “Ma vue est floue depuis ce matin.”</span></li>
+              <li data-pas="1"><span>La question 6 du questionnaire tranche&nbsp;: «&nbsp;Si floue&nbsp;: tout est-il encore visible mais moins net, ou une partie a-t-elle disparu&nbsp;?&nbsp;»</span></li>
+              <li data-pas="2"><span>“Tout est là, mais moins net”, sans douleur ni autre alarme&nbsp;: <b class="puce p-jaune">JAUNE</b>, le jour même ou environ 12&nbsp;h.</span></li>
+              <li data-pas="3"><span>“Le bas a disparu, comme un rideau”&nbsp;: <b class="puce p-rouge">ROUGE</b>. <span class="aide">On avise l’optométriste immédiatement.</span></span></li>
+            </ol>
+            <p class="piege" data-pas="2"><b>Piège</b>Le flou soudain n’est pas rouge&nbsp;: «&nbsp;pas d’envoi automatique à l’urgence hospitalière&nbsp;».</p>
+            <p class="note" data-pas="3">Un cas construit sur la feuille et le questionnaire du cours.</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span>Tout est là, moins net&nbsp;: <b class="puce p-jaune">jaune</b>. Une partie a disparu&nbsp;: <b class="puce p-rouge">rouge</b>.</p>
+      </div>
+    </section>
+
+    <!-- 21 · le questionnaire et l'entrevue (I5 ; T12.16, T12.17 ; Q0–QV, TR-E1, TR-E4) -->
+    <section class="diapo" id="d21" data-acte="entrevue" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">L’entrevue · le questionnaire</p>
+        <h2>Huit questions, mais une conversation</h2>
+        <div class="corps">
+          <figure class="visuel" data-fig="questionnaire" aria-label="Le questionnaire patient, redessiné : ce qui vous amène ; depuis quand ; quel œil ; blessure, corps étranger, produit chimique ; chirurgie oculaire récente ; changement de vision, et si floue, tout est-il là ou une partie a-t-elle disparu ; douleur ; autres signes. Puis le suivi : la couleur, le rendez-vous provisoire, l’optométriste consulté, l’heure, la décision"></figure>
+          <div class="texte">
+            <ol class="etapes">
+              <li><span>Écouter d’abord&nbsp;: le patient raconte «&nbsp;dans ses propres mots&nbsp;». Rester calme, sans banaliser les symptômes ni promettre un résultat.</span></li>
+              <li data-pas="1"><span>Une réponse déjà donnée&nbsp;: «&nbsp;ne reposez pas la question&nbsp;», mais <span class="aide">«&nbsp;Cochez tout de même la case&nbsp;»</span>.</span></li>
+              <li data-pas="2"><span>Une réponse imprécise&nbsp;: une question de plus. «&nbsp;Ne suggérez pas de réponse au patient.&nbsp;»</span></li>
+              <li data-pas="3"><span>Un signe d’alarme&nbsp;: on interrompt le questionnaire et <span class="aide">on consulte immédiatement l’optométriste</span>.</span></li>
+            </ol>
+            <p class="piege" data-pas="2"><b>Piège</b>“C’est comme un rideau, n’est-ce pas&nbsp;?” souffle la réponse&nbsp;: on demande sans suggérer.</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span>«&nbsp;le questionnaire est un aide-mémoire, pas un texte à lire mécaniquement&nbsp;»</p>
+      </div>
+    </section>
+
+    <!-- 22 · un cas de la feuille, résolu (I5, exemple TR-E2 ; T12.17, T12.18) -->
+    <section class="diapo" id="d22" data-acte="entrevue" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">L’entrevue · un cas de la feuille</p>
+        <h2>L’œil rouge d’un porteur de lentilles</h2>
+        <div class="corps">
+          <figure class="visuel" data-fig="entrevue" aria-label="Le patient : « Depuis hier soir, mon œil droit est très rouge et me fait mal. Je porte des lentilles cornéennes. » Déjà dit, coché : hier soir, œil droit, rougeur, douleur, lentilles. À demander : la vision, la photophobie, l’intensité de la douleur, un traumatisme, une chirurgie récente, l’évolution. Jaune provisoire ; rouge si baisse soudaine ou halos"></figure>
+          <div class="texte">
+            <ol class="etapes">
+              <li><span><span class="aide">Cocher</span> depuis quand, quel œil, la rougeur, la douleur, les lentilles. «&nbsp;Il ne redemande pas ces renseignements.&nbsp;»</span></li>
+              <li data-pas="1"><span>Poursuivre&nbsp;: baisse ou changement de vision, photophobie, intensité de la douleur, traumatisme ou chirurgie récente, évolution.</span></li>
+              <li data-pas="2"><span>Couleur provisoire&nbsp;: <b class="puce p-jaune">JAUNE</b>, une douleur chez un porteur de lentilles. Une baisse soudaine ou des halos&nbsp;: <b class="puce p-rouge">ROUGE</b>.</span></li>
+              <li data-pas="3"><span><span class="aide">Noter sans diagnostic, numériser le questionnaire au dossier</span>&nbsp;; l’optométriste valide.</span></li>
+            </ol>
+            <p class="piege" data-pas="2"><b>Piège</b>La couleur se choisit sur l’ensemble des symptômes, pas sur le premier.</p>
+            <p class="note" data-pas="2">Couleurs déduites&nbsp;: la feuille ne les donne pas.</p>
+          </div>
+        </div>
+        <p class="retiens"><span>À retenir</span>Cocher ce qui est dit, demander ce qui manque, proposer une couleur, faire valider.</p>
+      </div>
+    </section>
+
+    <!-- 23 · la méthode -->
+    <section class="diapo" id="d23" data-acte="route" tabindex="-1" hidden>
+      <div class="cadre">
+        <p class="kicker">La méthode</p>
+        <h2>Tout le module tient sur une carte</h2>
+        <div class="carte-grille">
+          <div class="fiche"><p class="fiche-nom">Le SE</p><p class="fiche-f aide">sphère + ½ cylindre</p><p class="fiche-n">+2,00 −1,00&nbsp;: +1,50, le signe reste</p></div>
+          <div class="fiche"><p class="fiche-nom">SE ou cylindre</p><p class="fiche-f">1,00 ou moins&nbsp;: SE</p><p class="fiche-n">1,25 ou plus&nbsp;: sphère + cylindre</p></div>
+          <div class="fiche"><p class="fiche-nom">Le cylindre d’essai</p><p class="fiche-f">ligne rouge = l’axe</p><p class="fiche-n">0 à 180, de droite à gauche&nbsp;; bout carré loin du nez</p></div>
+          <div class="fiche"><p class="fiche-nom">Le trou</p><p class="fiche-f">moins de rayons du bord</p><p class="fiche-n">plisser, petite pupille&nbsp;: pareil</p></div>
+          <div class="fiche"><p class="fiche-nom">Au trou, l’acuité…</p><p class="fiche-f">monte&nbsp;: améliorable</p><p class="fiche-n">ne monte pas&nbsp;: pas concluant</p></div>
+          <div class="fiche"><p class="fiche-nom">Le triage</p><p class="fiche-f">préliminaire</p><p class="fiche-n"><span class="aide">l’assistant propose</span>, l’optométriste valide</p></div>
+          <div class="fiche"><p class="fiche-nom">Les couleurs</p><p class="fiche-f"><b class="puce p-rouge">rouge</b> <b class="puce p-jaune">jaune</b> <b class="puce p-vert">vert</b></p><p class="fiche-n">tout de suite · 12 à 48&nbsp;h · prochaine disponibilité</p></div>
+          <div class="fiche"><p class="fiche-nom">L’entrevue</p><p class="fiche-f">écouter, cocher, clarifier</p><p class="fiche-n">sans suggérer, sans diagnostic&nbsp;; un signe d’alarme arrête tout</p></div>
+        </div>
+        <p class="retiens"><span>Et maintenant</span><a href="drill-to-ua3.html">L’exerciseur de TO UA3</a>, module 12&nbsp;: l’équivalent sphérique, le trou sténopéique et le triage. Avant, ferme les diapos et redis cette carte de mémoire. L’examen de l’UA3&nbsp;: lundi 14&nbsp;décembre.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bas">
+    <button type="button" id="btn-retour" aria-label="Revenir">←</button>
+    <div class="points-pas" id="points-pas" aria-hidden="true"></div>
+    <button type="button" class="suite" id="btn-suite">Suite →</button>
+  </footer>
+  <p class="sr" id="annonce" aria-live="polite"></p>
+</div>
+
+<div class="plan" id="plan" role="dialog" aria-modal="true" aria-labelledby="plan-titre" hidden>
+  <div class="plan-boite">
+    <div class="plan-tete"><h2 id="plan-titre">Plan</h2><button type="button" id="plan-fermer">Fermer</button></div>
+    <div id="plan-liste"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  /* ===================== schémas ===================== */
+  const svgW = (W, H, s, label) => `<svg viewBox="0 0 ${W} ${Math.round(H)}" role="img" aria-label="${label}">${s}</svg>`;
+  const n1 = v => v.toFixed(1);
+  const RAD = Math.PI / 180;
+  const NB = ' ';
+  let uid = 0;
+  const nid = () => 'fx' + (++uid);
+  const pol = (cx, cy, r, deg) => [cx + r * Math.cos(deg * RAD), cy + r * Math.sin(deg * RAD)];
+  // un groupe, révélé au pas k (0 : toujours là), coloré par sa classe
+  const G = (pas, s, cls) => `<g${cls ? ` class="${cls}"` : ''}${pas ? ` data-pas="${pas}"` : ''}>${s}</g>`;
+  const T = (x, y, t, cls, anc) => `<text x="${n1(x)}" y="${n1(y)}"${anc && anc !== 'start' ? ` text-anchor="${anc}"` : ''}${cls ? ` class="${cls}"` : ''}>${t}</text>`;
+
+  // Flèche droite, colorée par sa classe (fleche c-…).
+  function fleche(x1, y1, x2, y2, cls) {
+    const a = Math.atan2(y2 - y1, x2 - x1), h = 9;
+    const p = da => `${n1(x2 - h * Math.cos(a + da))} ${n1(y2 - h * Math.sin(a + da))}`;
+    return `<path d="M ${n1(x1)} ${n1(y1)} L ${n1(x2)} ${n1(y2)} M ${p(.5)} L ${n1(x2)} ${n1(y2)} L ${p(-.5)}" class="${cls}"/>`;
+  }
+  const croix = (x, y, r, c) => `<path d="M ${n1(x - r)} ${n1(y - r)} L ${n1(x + r)} ${n1(y + r)} M ${n1(x + r)} ${n1(y - r)} L ${n1(x - r)} ${n1(y + r)}" class="croix c-${c}"/>`;
+  // Une pastille numérotée, la même que le numéro de l'étape dans le texte.
+  const num = (x, y, n, c = 'emm') => `<g class="c-${c}"><circle cx="${n1(x)}" cy="${n1(y)}" r="10" class="pastille"/><text x="${n1(x)}" y="${n1(y + 4.5)}" text-anchor="middle" class="lettre">${n}</text></g>`;
+  // Une goutte, sa pointe en haut.
+  const goutte = (x, y, s, c) => `<path d="M ${n1(x)} ${n1(y - 1.5 * s)} C ${n1(x + .25 * s)} ${n1(y - .9 * s)} ${n1(x + s)} ${n1(y - .25 * s)} ${n1(x + s)} ${n1(y + .3 * s)} A ${n1(s)} ${n1(s)} 0 0 1 ${n1(x - s)} ${n1(y + .3 * s)} C ${n1(x - s)} ${n1(y - .25 * s)} ${n1(x - .25 * s)} ${n1(y - .9 * s)} ${n1(x)} ${n1(y - 1.5 * s)} Z" class="plein-c c-${c}"/>`;
+  // Un texte centré, gardé dans la figure : sa largeur est estimée (Lexend ≈ 0,6 em ; un peu plus en gras).
+  const largeur = (t, cls) => String(t).replace(/<[^>]+>/g, '').length * (/petit/.test(cls) ? 14 : 17) * (/etiq|gras/.test(cls) ? .63 : .6);
+  function Tc(W, x, y, t, cls) {
+    const w = largeur(t, cls) / 2;
+    return T(Math.max(4 + w, Math.min(W - 4 - w, x)), y, t, cls, 'middle');
+  }
+  // Une puissance écrite comme dans le cours : virgule, signe « − » ou « + », deux décimales.
+  const fd = v => { const a = Math.abs(v).toFixed(2).replace('.', ','); return v < -1e-9 ? '−' + a : v > 1e-9 ? '+' + a : a; };
+  // Une pastille du triage : la couleur pleine, le nom en sombre.
+  const puceS = (x, y, w, c, t, h = 22, g = false) => `<g class="c-${c}"><rect x="${n1(x)}" y="${n1(y)}" width="${n1(w)}" height="${h}" rx="5" class="puce-s"/>${T(x + w / 2, y + h / 2 + (g ? 5.5 : 4.5), t, g ? 't-puce g' : 't-puce', 'middle')}</g>`;
+  // Un œil de face : l'amande, l'iris, la pupille ; o.plisse : les paupières presque fermées.
+  function amande(cx, cy, s, o = {}) {
+    const id = nid(), h = s * (o.plisse ? .26 : .5);
+    const am = `M ${n1(cx - s)} ${n1(cy)} Q ${n1(cx)} ${n1(cy - 2 * h)} ${n1(cx + s)} ${n1(cy)} Q ${n1(cx)} ${n1(cy + 2 * h)} ${n1(cx - s)} ${n1(cy)} Z`;
+    return `<defs><clipPath id="a${id}"><path d="${am}"/></clipPath></defs><path d="${am}" class="globe"/>`
+      + `<g clip-path="url(#a${id})"><circle cx="${n1(cx)}" cy="${n1(cy)}" r="${n1(s * .44)}" class="iris"/><circle cx="${n1(cx)}" cy="${n1(cy)}" r="${n1(s * .18)}" class="noir"/></g>`
+      + `<path d="${am}" class="bord-oeil"/>`;
+  }
+  // Le point où un rayon (de P, passant par le foyer F) touche le cercle de l'œil, au fond.
+  function finRayon(px, py, fx, fy, cx, cy, r) {
+    const dx = fx - px, dy = fy - py, ox = px - cx, oy = py - cy;
+    const A = dx * dx + dy * dy, B = 2 * (ox * dx + oy * dy), C = ox * ox + oy * oy - r * r;
+    const t = (-B + Math.sqrt(B * B - 4 * A * C)) / (2 * A);
+    return [px + t * dx, py + t * dy];
+  }
+
+  /* ---- les figures ---- */
+
+  // La couverture : une lentille et sa ligne d'axe ; une plaque percée ; les trois pastilles du triage.
+  function couverture(W) {
+    const cw = W / 3, R = Math.min(cw * .3, 52), cy = 10 + R, yl = cy + R + 28;
+    const x1 = cw / 2, x2 = cw * 1.5, x3 = cw * 2.5;
+    let s = `<circle cx="${n1(x1)}" cy="${n1(cy)}" r="${n1(R)}" class="verre c-aide"/>`
+      + `<path d="M ${n1(x1)} ${n1(cy - R + 2)} L ${n1(x1)} ${n1(cy + R - 2)}" class="ligne-axe"/>`;
+    s += T(x1, yl, 'une lentille', 'petit etiq c-aide', 'middle') + T(x1, yl + 19, 'le SE', 'petit t-doux', 'middle');
+    s += `<circle cx="${n1(x2)}" cy="${n1(cy)}" r="${n1(R)}" class="plaque"/><circle cx="${n1(x2)}" cy="${n1(cy)}" r="${n1(R * .12)}" class="vide"/>`;
+    s += T(x2, yl, 'un trou', 'petit etiq', 'middle') + T(x2, yl + 19, 'plus net' + NB + '?', 'petit t-doux', 'middle');
+    const pw = Math.min(cw * .7, 84), ph = 22, gap = 9, y0 = cy - (3 * ph + 2 * gap) / 2;
+    [['rouge', 'ROUGE'], ['jaune', 'JAUNE'], ['vert', 'VERT']].forEach(([c, t], i) => { s += puceS(x3 - pw / 2, y0 + i * (ph + gap), pw, c, t); });
+    s += T(x3, yl, 'trois couleurs', 'petit etiq', 'middle') + T(x3, yl + 19, 'le triage', 'petit t-doux', 'middle');
+    return svgW(W, yl + 26, s, 'Une lentille d’essai et sa ligne d’axe, le SE ; une plaque percée d’un trou ; les trois pastilles du triage, rouge, jaune, vert');
+  }
+
+  // Le fil : trois moments du module, puis la note sur la stéréo et l'amblyopie.
+  function fil(W) {
+    const bw = Math.min(132, W * .3), x0 = 4, pitch = 60, bh = 42, xt = x0 + bw + 34;
+    const L = [['Le SE', 'au périmètre', 'une lentille au lieu de deux'],
+      ['Le trou', 'en pré-test', 'l’acuité peut-elle monter' + NB + '?'],
+      ['Le triage', 'au téléphone, au comptoir', 'tout de suite ou plus tard' + NB + '?']];
+    let s = '';
+    L.forEach(([nom, a, b], i) => {
+      const y = 4 + i * pitch;
+      s += G(i, `<rect x="${x0}" y="${y}" width="${n1(bw)}" height="${bh}" rx="10" class="boite c-doux"/>` + T(x0 + bw / 2, y + 27, nom, 'etiq', 'middle')
+        + fleche(x0 + bw + 6, y + bh / 2, xt - 8, y + bh / 2, 'fleche c-doux') + T(xt, y + 17, a, 'petit etiq') + T(xt, y + 36, b, 'petit t-doux'));
+    });
+    const y3 = 4 + 3 * pitch;
+    s += G(3, `<path d="M ${x0} ${y3 - 6} L ${n1(W - 4)} ${y3 - 6}" class="pointille"/>` + T(x0, y3 + 16, 'Stéréo et amblyopie' + NB + ': inchangées,', 'petit t-doux') + T(x0, y3 + 35, 'dans le Survol du module 11', 'petit t-doux'));
+    return svgW(W, y3 + 42, s, 'Le SE au périmètre ; le trou en pré-test ; le triage au téléphone ou au comptoir ; la stéréo et l’amblyopie, inchangées');
+  }
+
+  // Deux lentilles l'une derrière l'autre, ou une seule : le SE.
+  function deuxLentilles(W) {
+    const R = Math.min(W * .11, 50), xl = W * .27, xr = W * .78, cy = 40 + R, yl = cy + R + 24;
+    let s = T(xl, 18, 'sphère + cylindre', 'petit etiq', 'middle');
+    s += `<circle cx="${n1(xl - R * .35)}" cy="${n1(cy)}" r="${n1(R)}" class="verre c-emm"/><circle cx="${n1(xl + R * .35)}" cy="${n1(cy)}" r="${n1(R)}" class="verre c-emm"/>`;
+    s += `<path d="M ${n1(xl + R * .35)} ${n1(cy - R + 3)} L ${n1(xl + R * .35)} ${n1(cy + R - 3)}" class="ligne-axe"/>`;
+    s += T(xl, yl, '2 lentilles, l’une', 'petit t-doux', 'middle') + T(xl, yl + 18, 'derrière l’autre', 'petit t-doux', 'middle');
+    const xa = xl + R * 1.35 + 8, xb = xr - R - 8;
+    let d = fleche(xa, cy, xb, cy, 'fleche c-aide') + T((xa + xb) / 2, cy + 22, 'la moyenne', 'petit t-doux', 'middle') + T((xa + xb) / 2, cy + 40, 'des puissances', 'petit t-doux', 'middle');
+    d += `<circle cx="${n1(xr)}" cy="${n1(cy)}" r="${n1(R)}" class="verre c-aide"/>` + T(xr, yl, 'une seule sphère', 'petit etiq c-aide', 'middle');
+    s += G(1, d);
+    s += G(2, T(xr, 18, 'le SE', 'petit etiq c-aide', 'middle'));
+    return svgW(W, yl + 26, s, 'Deux lentilles, sphère et cylindre, l’une derrière l’autre ; la moyenne des puissances ; une seule sphère, le SE');
+  }
+
+  // Le SE, moyenne des deux méridiens : l'imprimé, puis la règle.
+  function seMoyenne(W) {
+    const fx = 4, fw = Math.min(W - 8, 236), cols = [14, 52, 112, 172];
+    let s = `<rect x="${fx}" y="4" width="${fw}" height="70" rx="6" class="feuille"/>`;
+    ['OD', '−1,00', '−0,50', '×180'].forEach((t, i) => { s += T(fx + cols[i], 32, t, i ? 'petit' : 'petit gras'); });
+    s += T(fx + cols[0], 60, 'SE', 'petit gras') + T(fx + cols[1], 60, '−1,25', 'petit');
+    s += G(2, `<rect x="${fx + 6}" y="43" width="100" height="24" rx="6" class="cadre-a"/>`);
+    const L = 150, x0 = 28, x1 = W - 28, X = v => x0 + (v + 2) * (x1 - x0) / 2;
+    s += `<path d="M ${x0} ${L} L ${n1(x1)} ${L}" class="axe"/>`;
+    for (let v = -2; v <= 1e-9; v += .25) { const e = Math.abs(v - Math.round(v)) < 1e-9; s += `<path d="M ${n1(X(v))} ${L - (e ? 7 : 4)} L ${n1(X(v))} ${L + (e ? 7 : 4)}" class="axe"/>`; }
+    s += Tc(W, X(-2), L + 24, '−2,00', 'petit t-doux') + Tc(W, X(0), L + 24, '0', 'petit t-doux');
+    const mer = (v, a, b) => `<path d="M ${n1(X(v))} ${L - 14} L ${n1(X(v))} ${L + 6}" class="trait-c c-emm"/>` + T(X(v), L - 38, a, 'petit t-doux', 'middle') + T(X(v), L - 21, b, 'petit etiq', 'middle');
+    s += G(1, mer(-1, 'à 180', '−1,00') + mer(-1.5, 'à 90', '−1,50'));
+    s += G(2, `<path d="M ${n1(X(-1.5))} ${L + 12} L ${n1(X(-1))} ${L + 12} M ${n1(X(-1.5))} ${L + 8} L ${n1(X(-1.5))} ${L + 16} M ${n1(X(-1))} ${L + 8} L ${n1(X(-1))} ${L + 16}" class="trait-c c-doux"/>`
+      + `<circle cx="${n1(X(-1.25))}" cy="${L}" r="6" class="pastille c-aide"/>` + T(X(-1.25), L + 34, 'SE −1,25', 'petit etiq c-aide', 'middle') + Tc(W, X(-1.25), L + 52, 'au milieu' + NB + ': la moyenne', 'petit t-doux'));
+    return svgW(W, L + 60, s, 'L’imprimé : OD −1,00 −0,50 ×180, SE −1,25. Les méridiens −1,00 à 180 et −1,50 à 90 ; le SE, −1,25, au milieu');
+  }
+
+  // Un calcul de SE : la sphère, la moitié du cylindre, le SE ; puis la règle, avec l'erreur barrée.
+  function seCas(W, o) {
+    const x1 = W * .15, x3 = W * .85, xa = W * .29, xb = W * .71, xm = W / 2;
+    let s = T(x1, 18, 'sphère', 'petit t-doux', 'middle') + T(x1, 54, fd(o.sph), 'grand', 'middle');
+    s += G(1, fleche(xa, 46, xb, 46, 'fleche c-aide') + T(xm, 34, '½ × (' + fd(o.cyl) + ') = ' + fd(o.cyl / 2), 'petit etiq c-aide', 'middle') + T(xm, 68, 'avec son signe', 'petit t-doux', 'middle'));
+    s += G(2, T(x3, 18, 'SE', 'petit etiq c-aide', 'middle') + T(x3, 54, fd(o.se), 'grand c-aide', 'middle'));
+    const L = 128, x0 = 28, xr = W - 28, X = v => x0 + (v - o.lo) * (xr - x0) / (o.hi - o.lo);
+    s += `<path d="M ${x0} ${L} L ${n1(xr)} ${L}" class="axe"/>`;
+    for (let v = o.lo; v <= o.hi + 1e-9; v += .25) { const e = Math.abs(v - Math.round(v)) < 1e-9; s += `<path d="M ${n1(X(v))} ${L - (e ? 7 : 4)} L ${n1(X(v))} ${L + (e ? 7 : 4)}" class="axe"/>`; }
+    if (o.lo < 0 && o.hi > 0) s += `<path d="M ${n1(X(0))} ${L - 12} L ${n1(X(0))} ${L + 12}" class="trait-c c-doux"/>` + T(X(0), L + 30, '0', 'petit t-doux', 'middle');
+    s += `<path d="M ${n1(X(o.sph))} ${L - 16} L ${n1(X(o.sph))} ${L + 6}" class="trait-c c-emm"/>` + T(X(o.sph), L - 24, fd(o.sph), 'petit etiq', 'middle');
+    s += G(1, fleche(X(o.sph), L - 9, X(o.se), L - 9, 'fleche c-aide'));
+    s += G(2, `<circle cx="${n1(X(o.se))}" cy="${L}" r="6" class="pastille c-aide"/>` + T(X(o.se), L + 30, 'SE ' + fd(o.se), 'petit etiq c-aide', 'middle'));
+    s += G(2, fleche(X(o.sph), L + 13, X(o.faux), L + 13, 'fleche c-doux tirets') + croix(X(o.faux), L, 7, 'doux') + Tc(W, X(o.faux), L + 52, o.fauxTxt, 'petit t-doux'));
+    return svgW(W, L + 60, s, `La sphère ${fd(o.sph)} ; la moitié du cylindre ${fd(o.cyl / 2)} ; le SE ${fd(o.se)} ; ${fd(o.faux)} barré`);
+  }
+
+  // SE ou sphère + cylindre : la règle du cylindre, lu en valeur.
+  function seuil(W) {
+    const x0 = 24, x1 = W - 24, X = v => x0 + v / 2.5 * (x1 - x0), y = 140, xb = X(1.125), cl = (X(0) + xb) / 2, cr = (xb + X(2.5)) / 2;
+    let s = G(0, `<circle cx="${n1(cl)}" cy="${y - 100}" r="14" class="verre c-emm"/>`
+      + `<rect x="${n1(X(0))}" y="${y - 74}" width="${n1(xb - X(0))}" height="58" rx="8" class="zone"/>` + T(cl, y - 50, 'le SE', 'petit etiq', 'middle') + T(cl, y - 30, 'une lentille', 'petit t-doux', 'middle'));
+    s += G(1, `<circle cx="${n1(cr - 8)}" cy="${y - 100}" r="14" class="verre c-emm"/><circle cx="${n1(cr + 8)}" cy="${y - 100}" r="14" class="verre c-emm"/>`
+      + `<path d="M ${n1(cr + 8)} ${y - 112} L ${n1(cr + 8)} ${y - 88}" class="ligne-axe" style="stroke-width:2"/>`
+      + `<rect x="${n1(xb)}" y="${y - 74}" width="${n1(X(2.5) - xb)}" height="58" rx="8" class="zone"/>` + T(cr, y - 50, 'sphère + cylindre', 'petit etiq', 'middle') + T(cr, y - 30, 'deux lentilles, l’axe', 'petit t-doux', 'middle'));
+    s += `<path d="M ${x0} ${y} L ${n1(x1)} ${y}" class="axe"/>`;
+    for (let v = .25; v <= 2.5 + 1e-9; v += .25) s += `<path d="M ${n1(X(v))} ${y - 5} L ${n1(X(v))} ${y + 5}" class="axe"/>`;
+    s += Tc(W, X(.5), y + 24, '−0,50', 'petit t-doux') + Tc(W, X(2), y + 24, '−2,00', 'petit t-doux') + Tc(W, X(2.5), y + 24, '−2,50', 'petit t-doux');
+    s += G(2, `<path d="M ${n1(xb)} ${y - 80} L ${n1(xb)} ${y + 10}" class="trait-c c-emm" style="stroke-width:3.5"/>`
+      + T(xb - 6, y + 24, '−1,00', 'petit etiq', 'end') + T(xb + 6, y + 24, '−1,25', 'petit etiq'));
+    s += T(W / 2, y + 48, 'le cylindre de la Rx, lu en valeur', 'petit t-doux', 'middle');
+    return svgW(W, y + 56, s, 'Jusqu’à −1,00 : le SE, une lentille. À partir de −1,25 : sphère et cylindre, deux lentilles, l’axe');
+  }
+
+  // Deux cas, de part et d'autre de la limite.
+  function deuxCas(W) {
+    const cw = W / 2, xa = cw / 2, xb = cw * 1.5, R = Math.min(cw * .19, 40), cy = 78 + R, yl = cy + R + 24;
+    let s = `<path d="M ${n1(cw)} 8 L ${n1(cw)} ${n1(yl + 20)}" class="pointille"/>`;
+    s += Tc(W, xa, 18, 'OD −3,00 −1,00 ×170', 'petit etiq') + Tc(W, xa, 44, 'cylindre 1,00' + NB + ': le SE', 'petit t-doux');
+    s += G(1, `<circle cx="${n1(xa)}" cy="${n1(cy)}" r="${n1(R)}" class="verre c-aide"/>` + T(xa, cy + 6, '−3,50', 'etiq c-aide', 'middle') + Tc(W, xa, yl, 'une seule lentille', 'petit t-doux'));
+    s += G(2, Tc(W, xb, 18, 'OD −1,50 −1,25 ×045', 'petit etiq') + Tc(W, xb, 44, 'cylindre 1,25' + NB + ': on pose', 'petit t-doux'));
+    const r2 = R * .85, c1 = xb - R * .45, c2 = xb + R * .45, [ax1, ay1] = pol(c2, cy, r2 - 3, 135), [ax2, ay2] = pol(c2, cy, r2 - 3, -45);
+    s += G(3, `<circle cx="${n1(c1)}" cy="${n1(cy)}" r="${n1(r2)}" class="verre c-aide"/><circle cx="${n1(c2)}" cy="${n1(cy)}" r="${n1(r2)}" class="verre c-aide"/>`
+      + `<path d="M ${n1(ax1)} ${n1(ay1)} L ${n1(ax2)} ${n1(ay2)}" class="ligne-axe"/>`
+      + Tc(W, xb, yl, 'sphère −1,50', 'petit etiq c-aide') + Tc(W, xb, yl + 18, '+ cylindre −1,25, à 45°', 'petit etiq c-aide'));
+    return svgW(W, yl + 26, s, 'OD −3,00 −1,00 ×170 : le SE, −3,50, une seule lentille. OD −1,50 −1,25 ×045 : la sphère −1,50 et le cylindre −1,25, sa ligne à 45°');
+  }
+
+  // Le cylindre d'essai vu de face : la ligne d'axe à 90°, le rapporteur, le bout carré loin du nez.
+  function cylindre(W) {
+    const R = Math.min(W * .16, 80), cx = W * .48, cy = 72 + R, Ra = R + 14;
+    let s = Tc(W, cx, 18, 'pl −2,50 ×090' + NB + ': la ligne rouge à 90°', 'petit etiq');
+    let rap = `<path d="M ${n1(cx + Ra)} ${n1(cy)} A ${n1(Ra)} ${n1(Ra)} 0 0 0 ${n1(cx - Ra)} ${n1(cy)}" class="axe"/>`;
+    for (let a = 0; a <= 180; a += 15) {
+      const [px, py] = pol(cx, cy, Ra, -a), [qx, qy] = pol(cx, cy, Ra + (a % 45 ? 5 : 9), -a);
+      rap += `<path d="M ${n1(px)} ${n1(py)} L ${n1(qx)} ${n1(qy)}" class="axe"/>`;
+    }
+    rap += T(cx + Ra + 8, cy - 14, '0', 'petit t-doux') + T(cx, cy - Ra - 14, '90', 'petit t-doux', 'middle') + T(cx - Ra - 8, cy - 14, '180', 'petit t-doux', 'end');
+    rap += Tc(W, W / 2, cy + R + 30, 'face au patient' + NB + ': de 0 à 180, de droite à gauche', 'petit t-doux');
+    s += G(1, rap);
+    const hl = R * .8, hw = R * .26;
+    let m = `<rect x="${n1(cx - R - hl)}" y="${n1(cy - hw / 2)}" width="${n1(hl + 6)}" height="${n1(hw)}" rx="2" class="verre c-aide"/>`;
+    m += T(cx - R - 6, cy + hw / 2 + 20, 'bout carré', 'petit etiq', 'end') + T(cx - R - 6, cy + hw / 2 + 38, 'loin du nez', 'petit t-doux', 'end');
+    const xn = cx + Ra + 30;
+    m += `<path d="M ${n1(xn)} ${n1(cy - R * .55)} C ${n1(xn + 2)} ${n1(cy)} ${n1(xn + 14)} ${n1(cy + R * .3)} ${n1(xn + 16)} ${n1(cy + R * .45)} Q ${n1(xn + 8)} ${n1(cy + R * .62)} ${n1(xn - 6)} ${n1(cy + R * .52)}" class="trait-c c-doux"/>`;
+    m += T(xn + 4, cy + R * .62 + 22, 'le nez', 'petit t-doux', 'middle');
+    s += G(2, m);
+    s += `<circle cx="${n1(cx)}" cy="${n1(cy)}" r="${n1(R)}" class="verre c-aide"/>`;
+    s += `<path d="M ${n1(cx)} ${n1(cy - R + 4)} L ${n1(cx)} ${n1(cy + R - 4)}" class="ligne-axe"/>`;
+    s += `<path d="M ${n1(cx)} ${n1(cy - R - 5)} L ${n1(cx)} ${n1(cy - R + 7)} M ${n1(cx)} ${n1(cy + R - 7)} L ${n1(cx)} ${n1(cy + R + 5)}" class="repere"/>`;
+    return svgW(W, cy + R + 38, s, 'Le cylindre d’essai, sa ligne d’axe à 90° ; le rapporteur, 0 à droite, 180 à gauche ; le bout carré loin du nez');
+  }
+
+  // Le trou sténopéique : deux yeux qui ont besoin de lunettes, sans trou puis avec le trou.
+  function trou(W) {
+    const r = Math.min(W * .11, 54), cx = W * .42, a = r * .58, xL = cx - r * .72, xF = cx + r * .4, xA = 14, xP = xL - r * .8, h0 = r * .14;
+    function rangee(cy, avec) {
+      let s = `<circle cx="${n1(cx)}" cy="${n1(cy)}" r="${n1(r)}" class="globe"/>`;
+      const [rx1, ry1] = pol(cx, cy, r, -55), [rx2, ry2] = pol(cx, cy, r, 55);
+      s += `<path d="M ${n1(rx1)} ${n1(ry1)} A ${n1(r)} ${n1(r)} 0 0 1 ${n1(rx2)} ${n1(ry2)}" class="retine"/>`;
+      s += `<ellipse cx="${n1(xL)}" cy="${n1(cy)}" rx="5" ry="${n1(r * .62)}" class="optique"/>`;
+      const ks = avec ? [-a, -a / 2, -h0 * .6, 0, h0 * .6, a / 2, a] : [-a, -a / 2, 0, a / 2, a];
+      let hmax = 0;
+      ks.forEach(k => {
+        if (avec && Math.abs(k) > h0) { s += `<path d="M ${xA} ${n1(cy + k)} L ${n1(xP - 3)} ${n1(cy + k)}" class="rayon-stop"/>`; return; }
+        const [ex, ey] = finRayon(xL, cy + k, xF, cy, cx, cy, r);
+        hmax = Math.max(hmax, Math.abs(ey - cy));
+        s += `<path d="M ${xA} ${n1(cy + k)} L ${n1(xL)} ${n1(cy + k)} L ${n1(ex)} ${n1(ey)}" class="rayon"/>`;
+      });
+      if (avec) s += `<rect x="${n1(xP - 3)}" y="${n1(cy - a * 1.25)}" width="6" height="${n1(a * 1.25 - h0)}" class="plaque"/><rect x="${n1(xP - 3)}" y="${n1(cy + h0)}" width="6" height="${n1(a * 1.25 - h0)}" class="plaque"/>`;
+      const th = Math.asin(Math.max(hmax, 3) / r) / RAD, [t1x, t1y] = pol(cx, cy, r, -th), [t2x, t2y] = pol(cx, cy, r, th);
+      s += `<path d="M ${n1(t1x)} ${n1(t1y)} A ${n1(r)} ${n1(r)} 0 0 1 ${n1(t2x)} ${n1(t2y)}" class="tache"/>`;
+      return s;
+    }
+    const cy1 = 32 + r, cy2 = cy1 + 2 * r + 56, xt = cx + r + 14;
+    let s = T(4, 16, 'sans trou', 'petit etiq') + rangee(cy1, false) + T(xt, cy1 - 4, 'grande tache', 'petit etiq') + T(xt, cy1 + 14, 'sur la rétine' + NB + ': flou', 'petit t-doux');
+    s += G(1, T(4, cy2 - r - 16, 'avec le trou sténopéique', 'petit etiq') + rangee(cy2, true) + T(xP, cy2 + a * 1.25 + 18, 'le trou', 'petit t-doux', 'middle'));
+    s += G(2, T(xt, cy2 - 4, 'petite tache', 'petit etiq') + T(xt, cy2 + 14, 'plus net', 'petit t-doux'));
+    return svgW(W, cy2 + r + 10, s, 'Sans trou, tout le faisceau entre : une grande tache floue sur la rétine. Avec le trou, les rayons du bord sont arrêtés : une petite tache, plus net');
+  }
+
+  // Le même effet : le trou, les yeux plissés, la petite pupille ; la grande pupille en contraste.
+  function ouvertures(W) {
+    const cw = W / 2, s0 = Math.min(cw * .13, 32), ph = 2 * s0 + 26;
+    const cell = (i, j, icone, a, b, pas) => {
+      const x = 4 + i * cw + s0 + 4, y = 8 + j * ph + s0, xl = x + s0 + 12;
+      return G(pas, icone(x, y) + T(xl, y - 3, a, 'petit etiq') + T(xl, y + 16, b, 'petit t-doux'));
+    };
+    const trouI = (x, y) => `<circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(s0)}" class="plaque"/><circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(s0 * .13)}" class="vide"/>`;
+    const plisseI = (x, y) => amande(x, y, s0, { plisse: true });
+    const pupI = k => (x, y) => `<circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(s0 * .85)}" class="iris"/><circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(s0 * k)}" class="noir"/>`;
+    const s = cell(0, 0, trouI, 'le trou', 'petit faisceau', 0) + cell(1, 0, plisseI, 'plisser', 'les yeux', 0)
+      + cell(0, 1, pupI(.2), 'petite pupille', 'moins de rayons', 1) + cell(1, 1, pupI(.55), 'grande pupille', 'plus de rayons', 2);
+    return svgW(W, 8 + 2 * ph, s, 'Le trou, les yeux plissés, la petite pupille : moins de rayons ; la grande pupille : plus de rayons');
+  }
+
+  // Le sténopé : un objet, la boîte percée, l'image plus petite, réelle, inversée.
+  function stenope(W) {
+    const xo = W * .12, yT = 44, yB = 164, yh = (yT + yB) / 2, xh = W * .5, xs = W * .8, k = (xs - xh) / (xh - xo);
+    const iT = yh + (yh - yT) * k, iB = yh - (yB - yh) * k;
+    let s = fleche(xo, yB, xo, yT, 'fleche c-emm') + T(xo, yB + 22, 'l’objet', 'petit t-doux', 'middle');
+    s += `<path d="M ${n1(xh)} ${n1(yh - 72)} L ${n1(xh)} ${n1(yh - 4)} M ${n1(xh)} ${n1(yh + 4)} L ${n1(xh)} ${n1(yh + 72)} M ${n1(xh)} ${n1(yh - 72)} L ${n1(xs)} ${n1(yh - 72)} M ${n1(xh)} ${n1(yh + 72)} L ${n1(xs)} ${n1(yh + 72)}" class="trait-c c-doux"/>`;
+    s += `<path d="M ${n1(xs)} ${n1(yh - 72)} L ${n1(xs)} ${n1(yh + 72)}" class="trait-c c-doux" style="stroke-width:5"/>`;
+    s += T(xh, yh - 82, 'le trou', 'petit t-doux', 'middle') + T(xs, yh - 82, 'l’écran', 'petit t-doux', 'middle');
+    let g = `<path d="M ${n1(xo)} ${yT} L ${n1(xs - 4)} ${n1(iT + (iT - yh) * -4 / (xs - xh))} M ${n1(xo)} ${yB} L ${n1(xs - 4)} ${n1(iB + (iB - yh) * -4 / (xs - xh))}" class="rayon"/>`;
+    g += fleche(xs - 12, iB, xs - 12, iT, 'fleche c-emm');
+    g += Tc(W, (xh + xs) / 2, yh + 96, 'plus petite, réelle, inversée', 'petit etiq');
+    s += G(1, g);
+    return svgW(W, yh + 104, s, 'Un objet droit devant une boîte percée d’un trou ; les rayons se croisent dans le trou ; sur l’écran, l’image est plus petite, réelle et inversée');
+  }
+
+  // Améliorable ou non : des lettres floues ; au trou, elles deviennent nettes, ou restent floues.
+  function ameliorable(W) {
+    const id = nid(), cwid = Math.min(90, W * .2), ch = 56, xa = 4, xb = xa + cwid + 70, xl = xb + cwid + 12, y1 = 28, y2 = y1 + ch + 32;
+    const carte = (x, y, flou) => {
+      const l = T(x + cwid * .22, y + 38, 'E', 'grand', 'middle') + T(x + cwid * .5, y + 38, 'F', 'grand', 'middle') + T(x + cwid * .78, y + 38, 'P', 'grand', 'middle');
+      return `<rect x="${n1(x)}" y="${n1(y)}" width="${n1(cwid)}" height="${ch}" rx="8" class="feuille"/>` + (flou ? `<g filter="url(#f${id})">${l}</g>` : l);
+    };
+    const fl = y => fleche(xa + cwid + 8, y + ch / 2 + 6, xb - 8, y + ch / 2 + 6, 'fleche c-doux') + T((xa + cwid + xb) / 2, y + ch / 2 - 6, 'au trou', 'petit t-doux', 'middle');
+    let s = `<defs><filter id="f${id}" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="2.6"/></filter></defs>`;
+    s += T(xa + cwid / 2, 16, 'acuité basse', 'petit t-doux', 'middle') + carte(xa, y1, true);
+    s += G(1, fl(y1) + carte(xb, y1, false) + T(xl, y1 + 20, 'améliorable', 'petit etiq'));
+    s += G(2, T(xl, y1 + 38, 'la correction,', 'petit t-doux') + T(xl, y1 + 56, 'en partie', 'petit t-doux'));
+    s += G(3, carte(xa, y2, true) + fl(y2) + carte(xb, y2, true) + T(xl, y2 + 16, 'non améliorable', 'petit etiq') + T(xl, y2 + 34, 'maladie possible,', 'petit t-doux') + T(xl, y2 + 52, 'ou test mal compris', 'petit t-doux'));
+    return svgW(W, y2 + ch + 10, s, 'Des lettres floues ; au trou, nettes : améliorable, la correction en partie ; ou toujours floues : non améliorable, maladie possible ou test mal compris');
+  }
+
+  // Les cinq raisons de ne pas faire l'autoréfraction ni les tests subjectifs.
+  function raisons(W) {
+    const R5 = ['l’urgence d’abord', 'le manque de temps', 'un patient inconfortable', 'une Rx qui va fluctuer', 'kératocône, astigmatisme irrégulier'];
+    const w = W - 8, h = 38, p = 46;
+    let s = '';
+    R5.forEach((t, i) => {
+      const y = 4 + i * p;
+      s += G(i, `<rect x="4" y="${y}" width="${n1(w)}" height="${h}" rx="10" class="boite c-doux"/>` + num(26, y + h / 2, i + 1) + T(46, y + h / 2 + 5, t, 'petit'));
+    });
+    return svgW(W, 4 + 5 * p, s, 'Cinq raisons : l’urgence d’abord ; le manque de temps ; un patient inconfortable ; une Rx qui va fluctuer ; kératocône ou astigmatisme irrégulier');
+  }
+
+  // Le cadre : le patient, l'assistant (préliminaire), l'optométriste (valide).
+  function cadre(W) {
+    const x = 4, w = W - 8;
+    const boite = (y, h, c, a, b) => `<rect x="${x}" y="${y}" width="${n1(w)}" height="${h}" rx="12" class="boite c-${c}"/>` + T(x + 16, y + 24, a, c === 'aide' ? 'petit etiq c-aide' : 'petit etiq') + T(x + 16, y + 44, b, 'petit t-doux');
+    let s = boite(4, 56, 'doux', 'le patient', 'ses symptômes, dans ses mots');
+    s += fleche(W / 2, 64, W / 2, 84, 'fleche c-doux');
+    s += boite(88, 56, 'aide', 'l’assistant' + NB + ': triage PRÉLIMINAIRE', 'il propose une couleur');
+    const pw = 56, gap = 6, px = x + w - 12 - 3 * pw - 2 * gap;
+    [['rouge', 'ROUGE'], ['jaune', 'JAUNE'], ['vert', 'VERT']].forEach(([c, t], i) => { s += puceS(px + i * (pw + gap), 117, pw, c, t); });
+    s += G(1, fleche(W / 2, 148, W / 2, 168, 'fleche c-doux') + boite(172, 56, 'emm', 'l’optométriste valide', 'les symptômes et la décision'));
+    s += G(2, `<rect x="${x}" y="244" width="${n1(w)}" height="38" rx="12" class="boite c-doux tirets"/>` + T(x + 16, 268, 'doute ou aggravation' + NB + ': consulter plus vite', 'petit t-doux'));
+    return svgW(W, 286, s, 'Le patient et ses symptômes ; l’assistant fait un triage préliminaire et propose une couleur ; l’optométriste valide ; en cas de doute, plus vite');
+  }
+
+  // La feuille de référence, redessinée : trois couleurs, trois délais.
+  function tableau(W) {
+    const cw0 = Math.min(92, W * .21), xt = 4 + cw0 + 14, h = 56, p = 66, y0 = 30;
+    const L = [['rouge', 'ROUGE', 'Intervention immédiate', 'aviser l’optométriste tout de suite'],
+      ['jaune', 'JAUNE', 'Rendez-vous rapide', 'généralement 12 à 48' + NB + 'h'],
+      ['vert', 'VERT', 'Prochaine disponibilité', 'un rendez-vous régulier']];
+    let s = T(4, 16, 'toujours validé par l’optométriste', 'petit t-doux');
+    L.forEach(([c, nom, a, b], i) => {
+      const y = y0 + i * p;
+      s += G(i, `<g class="c-${c}"><rect x="4" y="${y}" width="${n1(W - 8)}" height="${h}" rx="10" class="tuile"/></g>` + puceS(4, y, cw0, c, nom, h, true)
+        + T(xt, y + 24, a, 'petit etiq') + T(xt, y + 44, b, 'petit t-doux'));
+    });
+    return svgW(W, y0 + 2 * p + h + 4, s, 'Rouge : intervention immédiate. Jaune : rendez-vous rapide, généralement 12 à 48 h. Vert : prochaine disponibilité. Toujours validé par l’optométriste');
+  }
+
+  // Rouge : six signes d'alarme, en pictogrammes.
+  function rouge(W) {
+    const cw = (W - 8 - 16) / 3, h = 116;
+    const P = [
+      [(x, y, s) => amande(x, y + 4, s) + goutte(x + s * .78, y - s * .62, 6, 'emm'), 'agent', 'chimique', 0],
+      [(x, y, s) => amande(x + s * .3, y, s * .8) + fleche(x - s * 1.25, y - s * .7, x - s * .5, y - s * .12, 'fleche c-emm'), 'traumatisme,', 'projectile', 0],
+      [(x, y, s) => `<circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(s)}" class="globe"/><path d="M ${n1(x - s)} ${n1(y + s * .15)} A ${n1(s)} ${n1(s)} 0 0 0 ${n1(x + s)} ${n1(y + s * .15)} Z" class="noir"/><circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(s)}" class="bord-oeil"/>`, 'perte', 'soudaine', 1],
+      [(x, y, s) => `<circle cx="${n1(x - s * .28)}" cy="${n1(y + s * .08)}" r="${n1(s * .58)}" class="trait-c c-emm"/><circle cx="${n1(x + s * .28)}" cy="${n1(y - s * .08)}" r="${n1(s * .58)}" class="trait-c c-emm tirets"/>`, 'diplopie', 'soudaine', 2],
+      [(x, y, s) => `<circle cx="${n1(x)}" cy="${n1(y)}" r="3.5" class="plein-c c-emm"/><circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(s * .45)}" class="halo-c"/><circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(s * .85)}" class="halo-c"/>`, 'douloureux,', 'rouge, halos', 2],
+      [(x, y, s) => amande(x, y + s * .2, s) + `<path d="M ${n1(x - s * .6)} ${n1(y - s * .42)} Q ${n1(x)} ${n1(y - s * .92)} ${n1(x + s * .6)} ${n1(y - s * .42)}" class="trait-c c-emm tirets" style="stroke-width:2"/>`, 'après une', 'chirurgie', 2]
+    ];
+    let out = '';
+    P.forEach(([pic, a, b, pas], i) => {
+      const tx = 4 + (i % 3) * (cw + 8), ty = 4 + Math.floor(i / 3) * (h + 8), x = tx + cw / 2, y = ty + 42, s = Math.min(cw * .2, 26);
+      out += G(pas, `<g class="c-rouge"><rect x="${n1(tx)}" y="${n1(ty)}" width="${n1(cw)}" height="${h}" rx="10" class="tuile"/></g>` + pic(x, y, s)
+        + T(x, ty + 88, a, 'petit etiq', 'middle') + T(x, ty + 106, b, 'petit t-doux', 'middle'));
+    });
+    return svgW(W, 4 + 2 * h + 8 + 4, out, 'Six signes rouges : agent chimique ; traumatisme, projectile ; perte soudaine ; diplopie soudaine ; œil douloureux, rouge, halos ; après une chirurgie');
+  }
+
+  // Jaune : chaque exemple et son délai indicatif.
+  function jaune(W) {
+    const xr = W * .58, h = 44, y0 = 46;
+    const L = [['flou soudain,', 'rien ne manque', 'le jour même', 'ou environ 12' + NB + 'h'],
+      ['nouveaux corps flottants', 'ou éclairs', 'évaluation rapide', 'chercher un rideau'],
+      ['douleur, photophobie', 'rougeur préoccupante', 'souvent', 'le jour même'],
+      ['sécrétions, croûtes,', 'démangeaisons', 'jusqu’à 48' + NB + 'h', ''],
+      ['lentille coincée,', 'lunettes brisées', 'adapter', 'la priorité']];
+    let s = `<g class="c-jaune"><rect x="4" y="4" width="${n1(W - 8)}" height="${y0 + 5 * h + 4}" rx="12" class="tuile"/></g>`;
+    s += puceS(16, 14, 64, 'jaune', 'JAUNE') + T(92, 30, 'rendez-vous rapide, 12 à 48' + NB + 'h', 'petit etiq');
+    L.forEach(([a, b, c, d], i) => {
+      const y = y0 + i * h;
+      s += `<path d="M 14 ${y} L ${n1(W - 14)} ${y}" class="base"/>` + T(16, y + 19, a, 'petit') + T(16, y + 37, b, 'petit t-doux') + T(xr, y + 19, c, 'petit etiq') + (d ? T(xr, y + 37, d, 'petit t-doux') : '');
+    });
+    return svgW(W, y0 + 5 * h + 12, s, 'Le jaune, exemple par exemple, et son délai indicatif');
+  }
+
+  // Vert : la vue qui tombe d'un coup (jaune) ou qui baisse lentement (vert) ; la rougeur à trois niveaux.
+  function vert(W) {
+    const gx0 = 34, gx1 = W - 12, gyH = 34, gyB = 104, ax = 128, xm = gx0 + (gx1 - gx0) * .42;
+    let s = `<path d="M ${gx0} 14 L ${gx0} ${ax} L ${n1(gx1)} ${ax}" class="axe"/>` + T(gx0 + 8, 16, 'la vue', 'petit t-doux') + T(gx1, ax + 20, 'le temps', 'petit t-doux', 'end');
+    s += `<path d="M ${gx0} ${gyH} L ${n1(xm)} ${gyH} L ${n1(xm)} ${gyB} L ${n1(gx1)} ${gyB}" class="trait-c c-jaune" style="stroke-width:3.5"/>` + T(xm + 10, gyB - 9, 'soudain' + NB + ': jaune', 'petit etiq c-jaune');
+    s += `<path d="M ${gx0} ${gyH} L ${n1(gx1)} ${gyB - 18}" class="trait-c c-vert" style="stroke-width:3.5"/>` + T(gx1, 62, 'graduel' + NB + ': vert', 'petit etiq c-vert', 'end');
+    const R3 = [['vert', 'VERT', 'légère, sans douleur ni photophobie'], ['jaune', 'JAUNE', 'préoccupante, ou douloureuse'], ['rouge', 'ROUGE', 'très douloureuse, avec halos']];
+    let g = T(4, 166, 'une rougeur', 'petit t-doux');
+    R3.forEach(([c, nom, t], i) => { const y = 176 + i * 30; g += puceS(4, y, 60, c, nom) + T(74, y + 16, t, 'petit'); });
+    s += G(1, g);
+    return svgW(W, 176 + 3 * 30 + 2, s, 'La vue qui tombe d’un coup : soudain, jaune ; qui baisse lentement : graduel, vert. La rougeur : légère, vert ; préoccupante ou douloureuse, jaune ; très douloureuse avec halos, rouge');
+  }
+
+  // Le pivot : tout est là mais moins net (jaune), ou une partie a disparu (rouge).
+  function pivot(W) {
+    const id = nid(), cw = (W - 8 - 14) / 2, ch = 112, y0 = 8, xa = 4, xb = 4 + cw + 14;
+    const lettres = (x, bas) => T(x + cw / 2, y0 + 38, 'E', 'grand', 'middle') + T(x + cw / 2, y0 + 68, 'F' + NB + 'P', 'etiq', 'middle') + (bas ? T(x + cw / 2, y0 + 94, 'T O Z', 'petit gras', 'middle') : '');
+    let s = `<defs><filter id="f${id}" x="-20%" y="-30%" width="140%" height="160%"><feGaussianBlur stdDeviation="2.4"/></filter>`
+      + `<clipPath id="k${id}"><rect x="${n1(xb)}" y="${y0}" width="${n1(cw)}" height="${ch}" rx="10"/></clipPath></defs>`;
+    s += `<rect x="${n1(xa)}" y="${y0}" width="${n1(cw)}" height="${ch}" rx="10" class="feuille"/><g filter="url(#f${id})">${lettres(xa, true)}</g>`;
+    s += G(1, `<rect x="${n1(xb)}" y="${y0}" width="${n1(cw)}" height="${ch}" rx="10" class="feuille"/>` + lettres(xb, false)
+      + `<g clip-path="url(#k${id})"><rect x="${n1(xb)}" y="${y0 + 76}" width="${n1(cw)}" height="${ch - 76}" class="noir"/></g>`);
+    const yl = y0 + ch + 22;
+    s += G(2, T(xa + cw / 2, yl, 'tout est là, moins net', 'petit etiq', 'middle') + puceS(xa + cw / 2 - 34, yl + 10, 68, 'jaune', 'JAUNE'));
+    s += G(3, T(xb + cw / 2, yl, 'une partie a disparu', 'petit etiq', 'middle') + puceS(xb + cw / 2 - 34, yl + 10, 68, 'rouge', 'ROUGE'));
+    return svgW(W, yl + 38, s, 'Tout est là, mais moins net : jaune. Le bas a disparu, comme sous un rideau : rouge');
+  }
+
+  // Le questionnaire patient, redessiné ; la question 6 en évidence.
+  function questionnaire(W) {
+    const x = 4, w = W - 8;
+    const Q = ['ce qui vous amène', 'depuis quand' + NB + '?', 'quel œil' + NB + '?', 'blessure, corps étranger, chimique' + NB + '?', 'chirurgie oculaire récente' + NB + '?',
+      'changement de vision' + NB + '?', 'douleur' + NB + '?', 'autres' + NB + ': rougeur, halos, lentilles…'];
+    let s = '', y = 56;
+    Q.forEach((q, i) => {
+      if (i === 5) s += `<rect x="${x + 8}" y="${y - 18}" width="${n1(w - 16)}" height="46" rx="8" class="bande"/>`;
+      s += T(x + 18, y, String(i + 1), 'petit gras t-doux') + T(x + 40, y, q, i === 5 ? 'petit etiq' : 'petit');
+      if (i === 5) { y += 20; s += T(x + 40, y, 'si floue' + NB + ': tout est là' + NB + '? une partie manque' + NB + '?', 'petit t-doux'); }
+      y += 24;
+    });
+    y += 4;
+    let v = `<path d="M ${x + 12} ${y - 12} L ${n1(x + w - 12)} ${y - 12}" class="base"/>` + T(x + 14, y + 6, 'suivi et validation', 'petit gras');
+    [['rouge', 'ROUGE'], ['jaune', 'JAUNE'], ['vert', 'VERT']].forEach(([c, t], i) => { v += puceS(x + 14 + i * 66, y + 18, 58, c, t); });
+    v += T(x + 14, y + 62, 'rendez-vous provisoire, optométriste', 'petit t-doux') + T(x + 14, y + 80, 'consulté, heure, décision', 'petit t-doux');
+    const H = y + 96;
+    s = `<rect x="${x}" y="4" width="${n1(w)}" height="${H - 8}" rx="8" class="feuille"/>` + T(x + 14, 30, 'Questionnaire patient', 'petit gras') + s + v;
+    return svgW(W, H, s, 'Le questionnaire : huit questions, la sixième en évidence, puis le suivi et la validation');
+  }
+
+  // Le cas de la feuille : ce que le patient a dit, ce qu'on coche, ce qu'on demande, la couleur.
+  function entrevue(W) {
+    const x = 4, w = W - 8, bh = 76, xc = W * .46;
+    let s = `<rect x="${x}" y="4" width="${n1(w)}" height="${bh}" rx="14" class="feuille"/><path d="M 26 ${bh + 3} L 30 ${bh + 15} L 44 ${bh + 3}" class="feuille"/>`;
+    ['«' + NB + 'Depuis hier soir, mon œil droit est', 'très rouge et me fait mal. Je porte', 'des lentilles cornéennes.' + NB + '»'].forEach((t, i) => { s += T(x + 16, 28 + i * 20, t, 'petit'); });
+    const y0 = bh + 40, p = 23;
+    let c1 = T(x, y0, 'déjà dit' + NB + ': coché', 'petit etiq c-aide');
+    ['hier soir', 'œil droit', 'rougeur', 'douleur', 'lentilles'].forEach((t, i) => {
+      const y = y0 + 26 + i * p;
+      c1 += `<path d="M ${x + 2} ${y - 5} L ${x + 7} ${y} L ${x + 16} ${y - 11}" class="coche"/>` + T(x + 24, y, t, 'petit');
+    });
+    s += c1;
+    let c2 = T(xc, y0, 'à demander', 'petit etiq');
+    ['la vision' + NB + '?', 'photophobie' + NB + '?', 'douleur' + NB + ': intensité' + NB + '?', 'traumatisme' + NB + '?', 'chirurgie récente' + NB + '?', 'évolution' + NB + '?'].forEach((t, i) => {
+      const y = y0 + 26 + i * p;
+      c2 += `<rect x="${n1(xc + 2)}" y="${y - 11}" width="12" height="12" rx="2" class="case"/>` + T(xc + 22, y, t, 'petit');
+    });
+    s += G(1, c2);
+    const yc = y0 + 26 + 6 * p;
+    s += G(2, puceS(x, yc - 4, 64, 'jaune', 'JAUNE') + T(x + 74, yc + 12, 'provisoire' + NB + ': douleur sous lentilles', 'petit')
+      + puceS(x, yc + 26, 64, 'rouge', 'ROUGE') + T(x + 74, yc + 42, 'si baisse soudaine ou halos', 'petit'));
+    return svgW(W, yc + 54, s, 'Ce que le patient a dit, coché ; ce qu’il reste à demander ; jaune provisoire, rouge si baisse soudaine ou halos');
+  }
+
+  const FIG = {
+    couverture, fil, 'deux-lentilles': deuxLentilles, 'se-moyenne': seMoyenne,
+    'se-moins': W => seCas(W, { sph: -2, cyl: -1, se: -2.5, lo: -3.5, hi: -1.5, faux: -3, fauxTxt: '−3,00' + NB + ': le cylindre entier' }),
+    'se-plus': W => seCas(W, { sph: 2, cyl: -1, se: 1.5, lo: -2, hi: 2.5, faux: -1.5, fauxTxt: '−1,50' + NB + ': la coquille' }),
+    seuil, 'deux-cas': deuxCas, cylindre, trou, ouvertures, stenope, ameliorable, raisons, cadre, tableau, rouge, jaune, vert, pivot,
+    questionnaire, entrevue
+  };
+
+  /* ===================== le diaporama ===================== */
+  const diapos = [...document.querySelectorAll('.diapo')];
+  const N = diapos.length;
+  const ACTES = { fil: 'Le fil', se: 'L’équivalent sphérique', trou: 'Le trou sténopéique', triage: 'Le triage', entrevue: 'L’entrevue', route: 'La méthode' };
+  const CLE = 'diapos-to-m12';
+  const $ = id => document.getElementById(id);
+  const titreDe = d => (d.querySelector('h2, h1').textContent || '').replace(/\s+/g, ' ').trim();
+  let cur = 0, rev = 0;
+
+  const maxPas = d => Math.max(0, ...[...d.querySelectorAll('[data-pas]')].map(e => +e.dataset.pas));
+
+  function rendre(d) {
+    d.querySelectorAll('[data-fig]').forEach(f => {
+      const cw = f.clientWidth || 360;
+      const W = Math.round(Math.min(760, Math.max(420, cw * 1.12)));
+      if (f._w === W) return;
+      f._w = W;
+      f.innerHTML = FIG[f.dataset.fig](W);
+    });
+  }
+
+  // progression : un segment par chapitre
+  const actes = [];
+  diapos.forEach((d, i) => {
+    const a = d.dataset.acte;
+    if (!actes.length || actes[actes.length - 1].cle !== a) actes.push({ cle: a, de: i, n: 0 });
+    actes[actes.length - 1].n++;
+  });
+  $('progres').innerHTML = actes.map(a => `<span style="--n:${a.n}" title="${ACTES[a.cle]}"><i style="--f:0"></i></span>`).join('');
+
+  function majChrome() {
+    const d = diapos[cur], m = maxPas(d);
+    d.querySelectorAll('[data-pas]').forEach(e => e.classList.toggle('vu', +e.dataset.pas <= rev));
+    $('compteur').textContent = `${cur + 1} / ${N}`;
+    $('acte').textContent = ACTES[d.dataset.acte];
+    [...$('progres').children].forEach((seg, j) => {
+      const a = actes[j], f = Math.max(0, Math.min(1, (cur - a.de + 1) / a.n));
+      seg.firstChild.style.setProperty('--f', f);
+    });
+    $('points-pas').innerHTML = m ? Array.from({ length: m }, (_, j) => `<i class="${j < rev ? 'vu' : ''}"></i>`).join('') : '';
+    $('btn-retour').disabled = cur === 0 && rev === 0;
+    $('btn-suite').textContent = cur === N - 1 && rev >= m ? 'Recommencer' : 'Suite →';
+  }
+
+  function memoriser() {
+    try { localStorage.setItem(CLE, String(cur)); } catch (e) {}
+    try { history.replaceState(null, '', '#d' + (cur + 1)); } catch (e) {}
+  }
+
+  function aller(n, tout, anime = true) {
+    n = Math.max(0, Math.min(N - 1, n));
+    diapos[cur].hidden = true;
+    cur = n;
+    const d = diapos[cur];
+    d.hidden = false;
+    d.scrollTop = 0;
+    rendre(d);
+    rev = tout ? maxPas(d) : 0;
+    majChrome();
+    d.classList.remove('entre');
+    if (anime) { void d.offsetWidth; d.classList.add('entre'); }
+    $('annonce').textContent = `Diapo ${cur + 1} sur ${N} : ${titreDe(d)}`;
+    memoriser();
+  }
+
+  // l'étape qui vient d'apparaître : si elle tombe sous le bas de la diapo, on la fait remonter, sans cacher son haut
+  function montrerPas() {
+    const d = diapos[cur], vue = d.getBoundingClientRect(), marge = 16;
+    let haut = Infinity, bas = -Infinity;
+    d.querySelectorAll(`[data-pas="${rev}"]`).forEach(e => {
+      const r = e.getBoundingClientRect();
+      if (r.height) { haut = Math.min(haut, r.top); bas = Math.max(bas, r.bottom); }
+    });
+    if (bas < 0 || bas <= vue.bottom - marge) return;
+    const dy = Math.max(0, Math.min(bas - vue.bottom + marge, haut - vue.top - marge));
+    if (dy) d.scrollBy({ top: dy, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
+
+  function suite() {
+    const m = maxPas(diapos[cur]);
+    if (rev < m) { rev++; majChrome(); montrerPas(); }
+    else if (cur < N - 1) aller(cur + 1);
+    else aller(0);
+  }
+  function retour() {
+    if (rev > 0) { rev--; majChrome(); }
+    else if (cur > 0) aller(cur - 1, true);
+  }
+
+  $('btn-suite').addEventListener('click', suite);
+  $('btn-retour').addEventListener('click', retour);
+
+  // toucher : à droite = suite, à gauche = retour; glisser aussi
+  const scene = $('scene');
+  let tx = 0, ty = 0, dernierGlisse = 0;
+  scene.addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+  scene.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy)) { dernierGlisse = Date.now(); dx < 0 ? suite() : retour(); }
+  }, { passive: true });
+  scene.addEventListener('click', e => {
+    if (e.target.closest('button, a')) return;
+    if (Date.now() - dernierGlisse < 450) return;
+    const sel = window.getSelection && window.getSelection();
+    if (sel && String(sel).length) return;
+    const r = scene.getBoundingClientRect();
+    (e.clientX - r.left) < r.width * 0.3 ? retour() : suite();
+  });
+
+  // plan
+  const plan = $('plan');
+  function ouvrirPlan() {
+    let h = '', acte = '';
+    diapos.forEach((d, i) => {
+      if (d.dataset.acte !== acte) { acte = d.dataset.acte; h += `<p class="plan-acte">${ACTES[acte]}</p>`; }
+      h += `<button type="button" class="aller" data-i="${i}"${i === cur ? ' aria-current="true"' : ''}><span>${i + 1}</span><span>${titreDe(d)}</span></button>`;
+    });
+    $('plan-liste').innerHTML = h;
+    plan.hidden = false;
+    const courant = plan.querySelector('[aria-current="true"]') || $('plan-fermer');
+    courant.focus();
+  }
+  function fermerPlan() { plan.hidden = true; $('btn-plan').focus(); }
+  $('btn-plan').addEventListener('click', ouvrirPlan);
+  $('plan-fermer').addEventListener('click', fermerPlan);
+  plan.addEventListener('click', e => {
+    const b = e.target.closest('button.aller');
+    if (b) { plan.hidden = true; aller(+b.dataset.i); return; }
+    if (e.target === plan) fermerPlan();
+  });
+
+  document.addEventListener('keydown', e => {
+    if (!plan.hidden) { if (e.key === 'Escape') fermerPlan(); return; }
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.target.closest && e.target.closest('button, a') && (e.key === ' ' || e.key === 'Enter')) return;
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); suite(); }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); retour(); }
+    else if (e.key === 'Home') { e.preventDefault(); aller(0); }
+    else if (e.key === 'End') { e.preventDefault(); aller(N - 1, true); }
+  });
+
+  let minuterie = 0;
+  window.addEventListener('resize', () => {
+    clearTimeout(minuterie);
+    minuterie = setTimeout(() => { rendre(diapos[cur]); majChrome(); }, 150);
+  });
+
+  // reprendre là où on était
+  $('reprendre').addEventListener('click', e => { aller(+e.currentTarget.dataset.i); });
+
+  function demarrer(data) {
+    let n = 0, tout = false;
+    const m = /^#d(\d+)$/.exec(location.hash || '');
+    if (data && Number.isInteger(data.cur)) { n = data.cur; tout = true; }
+    else if (m) n = +m[1] - 1;
+    else {
+      let garde = null;
+      try { garde = localStorage.getItem(CLE); } catch (e) {}
+      const g = parseInt(garde, 10);
+      if (g > 0 && g < N) {
+        const b = $('reprendre');
+        b.dataset.i = g;
+        b.textContent = `Reprendre à la diapo ${g + 1} : ${titreDe(diapos[g])}`;
+        b.hidden = false;
+      }
+    }
+    aller(n, tout, false);
+  }
+
+  const hot = window.claude && window.claude.hot;
+  if (hot && typeof hot.snapshot === 'function') hot.snapshot(() => ({ cur }));
+  if (hot && typeof hot.ready === 'function') hot.ready(demarrer);
+  else demarrer((hot && hot.data) || {});
+})();
+</script>
+
+<!-- notes-survol:debut · Mes notes du Survol (3 nov. 2026) : source unique Guides/_commun/notes-survol.html, posée dans chaque diaporama par outils/notes_survol.py. Le groupe (Convergence) vit dans survol-groupe.js, chargé seulement à la demande. -->
+<style id="notes-survol-css">
+/* une colonne à droite qui prend sa place dès 1200 px (les diapos se redessinent dans les ≥ 860 px qui restent :
+   audit sans problème) ; de 900 à 1199 px, le même panneau passe par-dessus la droite de la diapo (à 900 px, une
+   colonne laissait 560 px et faisait déborder deux diapos) ; au téléphone, une feuille par-dessus le bas.
+   Réduite, elle se rouvre par « ✎ Notes » en haut. */
+:root { --ns-w: 340px; }
+body.ns-dock { padding-right: var(--ns-w); }
+.ns-bouton { min-height: 36px; padding: 0 12px; border-radius: 9px; border: 1px solid var(--trait); background: var(--fond-2); color: var(--encre); font: inherit; font-size: var(--t-s); font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; position: relative; }
+.ns-bouton[aria-expanded="true"] { background: var(--fond); box-shadow: inset 0 0 0 1px var(--encre); }
+.ns-bouton .ns-point { width: 7px; height: 7px; border-radius: 50%; background: var(--encre); }
+.ns-bouton .ns-point[hidden] { display: none; }
+.ns-bouton:focus-visible, .ns-panneau button:focus-visible, .ns-texte:focus-visible { outline: 3px solid var(--encre); outline-offset: 2px; }
+.ns-panneau { position: fixed; top: 0; right: 0; bottom: 0; width: var(--ns-w); z-index: 15; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px;
+  padding: calc(12px + env(safe-area-inset-top, 0px)) max(14px, env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) 14px;
+  background: var(--fond-2); color: var(--encre); border-left: 1px solid var(--trait); font: 400 var(--t-s)/1.45 var(--f-texte); }
+.ns-panneau[hidden] { display: none; }
+body:not(.ns-dock) .ns-panneau { box-shadow: -10px 0 30px rgba(0, 0, 0, .22); }
+.ns-tete { display: flex; align-items: center; gap: 8px; }
+.ns-titre { margin: 0; flex: 1; min-width: 0; font-size: var(--t-s); font-weight: 800; letter-spacing: .02em; }
+.ns-ou { margin: 0; font-size: var(--t-xs); color: var(--doux); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ns-texte { flex: 1; min-height: 120px; width: 100%; box-sizing: border-box; resize: none; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--trait); background: var(--fond); color: var(--encre); font: inherit; font-size: var(--t-s); line-height: 1.5; }
+.ns-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.ns-panneau button { min-height: 38px; padding: 0 12px; border-radius: 9px; border: 1px solid var(--trait); background: var(--fond); color: var(--encre); font: inherit; font-size: var(--t-s); font-weight: 700; cursor: pointer; }
+.ns-panneau .ns-reduire { min-width: 38px; padding: 0 10px; }
+.ns-etat { margin: 0; min-height: 1.3em; font-size: var(--t-xs); color: var(--doux); }
+/* Convergence : le bouton du haut, l'interrupteur « Notes du groupe », et la place des lignes (survol-groupe.js les dessine) */
+.ns-cv svg { width: 22px; height: 11px; flex: none; fill: currentColor; stroke: currentColor; stroke-width: 1.6; }
+.ns-panneau .ns-sw { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; min-height: 30px; padding: 0 2px; border: 0; background: none; font-size: var(--t-xs); }
+.ns-sw i { position: relative; flex: none; width: 32px; height: 18px; border-radius: 9px; background: var(--trait); }
+.ns-sw i::after { content: ''; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--fond-2); box-shadow: 0 0 0 1px var(--doux); }
+.ns-sw[aria-checked="true"] i { background: var(--encre); }
+.ns-sw[aria-checked="true"] i::after { transform: translateX(14px); box-shadow: none; }
+.ns-lignes { flex: 1; min-height: 120px; overflow: auto; display: flex; flex-direction: column; gap: 6px; }
+.ns-garde { margin: 0; flex: 1; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--trait); background: var(--fond); white-space: pre-wrap; overflow-wrap: anywhere; font-size: var(--t-s); line-height: 1.5; }
+/* le sablier seul : son bouton est ici, tout le reste dans survol-groupe.js, chargé au premier clic ou s'il est déjà allumé */
+.ns-sablier[hidden] { display: none; }
+.ns-sablier > svg { width: 12px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ns-sablier > svg.sablier-mini { width: 11px; stroke: none; }
+.ns-sablier .ns-temps { font-variant-numeric: tabular-nums; }
+.ns-sablier .ns-temps:empty { display: none; }
+.ns-sablier[aria-pressed="true"] .ns-mot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 899px) {
+  .ns-panneau { top: auto; left: 0; width: auto; height: min(52vh, 420px); border-left: 0; border-top: 1px solid var(--trait); border-radius: 14px 14px 0 0;
+    box-shadow: 0 -10px 30px rgba(0, 0, 0, .22); padding-left: max(14px, env(safe-area-inset-left, 0px)); }
+}
+/* au téléphone, le bouton Convergence prend sa place : le retour à l'atelier se coupe plutôt que de passer dessous */
+@media (max-width: 480px) {
+  .haut:has(.ns-cv:not([hidden])) .haut-gauche { flex: 1 1 0; }
+  .haut:has(.ns-cv:not([hidden])) .marque { display: none; }
+  .haut:has(.ns-cv:not([hidden])) .vers-banc { flex: 0 1 auto; min-width: 0; display: block; line-height: 34px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+}
+@media (max-width: 899px) {
+  .ns-cv .ns-mot, .ns-sablier .ns-mot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+@media (max-width: 600px) {
+  .ns-bouton { padding: 0 10px; }
+  .ns-bouton .ns-mot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+/* au plus petit téléphone, le décompte seul : le sablier ne pousse pas le retour à l'atelier hors de la barre */
+@media (max-width: 480px) { .ns-sablier[aria-pressed="true"] > svg { display: none; } }
+@media (max-width: 359px) { .haut-droite { gap: 6px; } .ns-bouton { padding: 0 8px; } }
+@media print { .ns-panneau, .ns-bouton { display: none !important; } body.ns-dock { padding-right: 0; } }
+</style>
+<script id="notes-survol">
+(() => {
+  'use strict';
+  const diapos = [...document.querySelectorAll('.diapo')];
+  if (!diapos.length || document.getElementById('ns-panneau')) return;
+  const fichier = (decodeURIComponent(location.pathname.split('/').pop() || '') || 'diapos').replace(/\.html?$/i, '') || 'diapos';
+  const CLE = 'survol-notes:' + fichier, CLE_OUVERT = 'survol-notes-ouvert';
+  const lire = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const ecrire = (k, v) => { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } };
+  const net = s => String(s || '').replace(/\s+/g, ' ').trim();
+  const titreDe = d => net((d.querySelector('h2, h1') || {}).textContent) || '';
+  const titreDiapo = net(document.title).replace(/^Survol\s*·\s*/i, '') || fichier;
+
+  /* une note par diapo, rangée sous le titre de la diapo (elle suit sa diapo si l'ordre change) ;
+     deux titres pareils : le second prend son numéro */
+  const vus = {};
+  const cles = diapos.map((d, i) => { let k = titreDe(d) || 'Diapo ' + (i + 1); if (vus[k]) k += ' (' + (i + 1) + ')'; vus[k] = 1; return k; });
+  let notes = {};
+  try { notes = JSON.parse(lire(CLE) || '{}') || {}; } catch (e) { notes = {}; }
+  const texteDe = i => (notes[cles[i]] && notes[cles[i]].x) || '';
+  const cur = () => Math.max(0, diapos.findIndex(d => !d.hidden));
+
+  /* le bouton, en haut à droite, à côté du plan */
+  const haut = document.querySelector('.haut-droite') || document.querySelector('.haut');
+  const bouton = document.createElement('button');
+  bouton.type = 'button'; bouton.className = 'ns-bouton'; bouton.id = 'ns-bouton';
+  bouton.setAttribute('aria-controls', 'ns-panneau'); bouton.setAttribute('aria-expanded', 'false');
+  bouton.title = 'Mes notes : une note par diapo, gardée sur cet appareil';
+  bouton.innerHTML = '<span aria-hidden="true">✎</span><span class="ns-mot">Notes</span><i class="ns-point" hidden></i>';
+  if (haut) haut.insertBefore(bouton, haut.firstChild); else document.body.appendChild(bouton);
+
+  const p = document.createElement('aside');
+  p.className = 'ns-panneau'; p.id = 'ns-panneau'; p.hidden = true; p.setAttribute('aria-labelledby', 'ns-titre');
+  p.innerHTML =
+    '<div class="ns-tete"><h2 class="ns-titre" id="ns-titre">✎ Mes notes</h2>' +
+    '<button type="button" class="ns-reduire" aria-label="Réduire les notes" title="Réduire (Échap)">—</button></div>' +
+    '<button type="button" class="ns-sw" id="ns-sw" role="switch" aria-checked="false" hidden><i></i><span>Notes du groupe</span></button>' +
+    '<p class="ns-ou" id="ns-ou"></p>' +
+    '<label class="ns-ou" for="ns-texte" hidden>Note de cette diapo</label>' +
+    '<textarea class="ns-texte" id="ns-texte" spellcheck="true" placeholder="Ta note sur cette diapo : ce que tu retiens, une question pour le cours…"></textarea>' +
+    '<div class="ns-lignes" id="ns-lignes" hidden></div>' +
+    '<div class="ns-actions"><button type="button" data-ns="une" title="Enregistre la note de cette diapo en fichier .txt sur ton appareil">Enregistrer</button>' +
+    '<button type="button" data-ns="toutes" title="Enregistre les notes de toutes les diapos en un seul fichier .txt">Tout enregistrer</button>' +
+    '<button type="button" data-ns="copier" title="Ajoute les notes du groupe de cette diapo à ta note à toi" hidden>Copier dans mes notes</button></div>' +
+    '<p class="ns-etat" id="ns-etat" aria-live="polite">Tes notes restent sur cet appareil.</p>';
+  document.body.appendChild(p);
+  const zone = p.querySelector('#ns-texte'), ou = p.querySelector('#ns-ou'), etat = p.querySelector('#ns-etat'), point = bouton.querySelector('.ns-point');
+  const lignes = p.querySelector('#ns-lignes'), sw = p.querySelector('#ns-sw'), titreP = p.querySelector('#ns-titre'), copier = p.querySelector('[data-ns="copier"]');
+
+  let ici = -1, tempo = 0;
+  const dire = t => { etat.textContent = t; };
+
+  /* la source des notes montrées : null, mes notes ; sinon le groupe en direct (vivant, survol-groupe.js) ou la dernière
+     copie gardée ici après une séance. Une source : {lignes(i) → textes, peindre(i), avant() : écrire ce qui attend, focus()} */
+  const CLE_G = 'survol-notes-groupe:' + fichier;
+  let source = null, vivant = null;
+  const texteG = i => source ? source.lignes(i).filter(x => x.trim()).join('\n') : '';
+  const majPoint = () => { point.hidden = !(source ? texteG(ici) : texteDe(ici)).trim(); };
+  function copieGardee() {
+    let c = null;
+    try { c = JSON.parse(lire(CLE_G) || 'null'); } catch (e) {}
+    if (!c || !c.n) return null;
+    return {
+      lignes: i => (c.n[cles[i]] && c.n[cles[i]].l) || [],
+      peindre(i) {
+        lignes.textContent = '';
+        const d = document.createElement('p'); d.className = 'ns-garde';
+        d.textContent = this.lignes(i).join('\n') || 'Aucune note du groupe sur cette diapo.';
+        lignes.appendChild(d);
+      }
+    };
+  }
+  /* hors d'un groupe, l'interrupteur n'apparaît que s'il reste une copie : les notes du groupe survivent à la séance */
+  function majInterrupteur() {
+    const c = !vivant && copieGardee(), dit = sw.querySelector('span');
+    sw.hidden = !vivant && !c;
+    dit.textContent = vivant ? 'Notes du groupe' : 'Copie des notes du groupe';
+    sw.title = vivant ? 'Les notes de tout le groupe sur cette diapo, ligne par ligne' : 'Les notes du groupe de ta dernière séance, gardées sur cet appareil';
+  }
+  function montrerSource(s) {
+    if (tempo) garder();
+    if (source && source.avant) source.avant();
+    source = s;
+    zone.hidden = !!s; lignes.hidden = !s; copier.hidden = !s;
+    sw.setAttribute('aria-checked', String(!!s));
+    titreP.textContent = s ? '✎ Notes du groupe' : '✎ Mes notes';
+    if (s) s.peindre(ici);
+    majPoint();
+    dire(s ? (s === vivant ? 'Tout le groupe voit ces lignes en direct.' : 'Une copie, gardée sur cet appareil.') : 'Tes notes restent sur cet appareil.');
+  }
+  function garder() {
+    clearTimeout(tempo); tempo = 0;
+    if (ici < 0) return;
+    const k = cles[ici], x = zone.value;
+    if (x.trim()) notes[k] = { i: ici + 1, x, m: new Date().toISOString() }; else delete notes[k];
+    dire(ecrire(CLE, JSON.stringify(notes)) ? 'Gardée sur cet appareil.' : 'Impossible de garder la note ici : enregistre-la en fichier.');
+    majPoint();
+  }
+  const surDiapo = [];
+  function suivre() {
+    const n = cur();
+    if (n === ici) return;
+    if (tempo) garder();
+    ici = n;
+    zone.value = texteDe(n);
+    ou.textContent = 'Diapo ' + (n + 1) + ' sur ' + diapos.length + ' · ' + (titreDe(diapos[n]) || '');
+    if (source) source.peindre(n);
+    majPoint();
+    surDiapo.forEach(f => f(n));
+  }
+  zone.addEventListener('input', () => { clearTimeout(tempo); tempo = setTimeout(garder, 400); });
+  zone.addEventListener('blur', () => { if (tempo) garder(); });
+
+  /* enregistrer en .txt : la diapo, ou toutes celles qui ont une note */
+  const dateLisible = () => new Date().toLocaleString('fr-CA', { dateStyle: 'long', timeStyle: 'short' });
+  function telecharger(nom, texte) {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['﻿' + texte.replace(/\r?\n/g, '\r\n')], { type: 'text/plain;charset=utf-8' }));
+    a.download = nom; a.style.display = 'none';
+    document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  }
+  function une() {
+    if (tempo) garder();
+    if (source && source.avant) source.avant();
+    const n = cur(), x = (source ? texteG(n) : zone.value).trim(), nom = (source ? 'notes-groupe-' : 'notes-') + fichier + '-diapo-' + (n + 1) + '.txt';
+    if (!x) { dire(source ? 'Cette diapo n’a pas encore de notes du groupe.' : 'Cette diapo n’a pas encore de note.'); return; }
+    telecharger(nom, 'Survol · ' + titreDiapo + '\n' + (source ? 'Notes du groupe · ' : '') + 'Diapo ' + (n + 1) + ' sur ' + diapos.length + ' · ' + titreDe(diapos[n]) + '\n' + dateLisible() + '\n\n' + x + '\n');
+    dire('Fichier enregistré : ' + nom);
+  }
+  function toutes() {
+    if (tempo) garder();
+    if (source && source.avant) source.avant();
+    const avec = diapos.map((d, i) => ({ i, x: (source ? texteG(i) : texteDe(i)).trim() })).filter(o => o.x), nom = (source ? 'notes-groupe-' : 'notes-') + fichier + '.txt';
+    if (!avec.length) { dire('Aucune note à enregistrer pour l’instant.'); return; }
+    const corps = avec.map(o => '── Diapo ' + (o.i + 1) + ' · ' + titreDe(diapos[o.i]) + '\n\n' + o.x).join('\n\n');
+    telecharger(nom, 'Survol · ' + titreDiapo + '\n' + (source ? 'Notes du groupe, ' : 'Mes notes, ') + avec.length + ' diapo' + (avec.length > 1 ? 's' : '') + ' sur ' + diapos.length + ' · ' + dateLisible() + '\n\n' + corps + '\n');
+    dire('Fichier enregistré : ' + nom + ' (' + avec.length + ' diapo' + (avec.length > 1 ? 's' : '') + ')');
+  }
+  /* « Copier dans mes notes » : les lignes du groupe de cette diapo, ajoutées à ma note */
+  function copierDansMes() {
+    if (source && source.avant) source.avant();
+    const n = cur(), x = texteG(n).trim(), a = texteDe(n).trim();
+    if (!x) { dire('Cette diapo n’a pas encore de notes du groupe.'); return; }
+    if (a.includes(x)) { dire('Ces lignes sont déjà dans tes notes.'); return; }
+    notes[cles[n]] = { i: n + 1, x: a ? a + '\n\n' + x : x, m: new Date().toISOString() };
+    zone.value = notes[cles[n]].x;
+    dire(ecrire(CLE, JSON.stringify(notes)) ? 'Copié dans tes notes de cette diapo.' : 'Impossible de garder la note ici : enregistre-la en fichier.');
+  }
+
+  /* ouvrir, réduire, et la place : en colonne dès 1200 px (les diapos se redessinent), par-dessus en dessous */
+  const large = matchMedia('(min-width: 1200px)');
+  const memo = lire(CLE_OUVERT);
+  let ouvert = memo === '1' ? true : memo === '0' ? false : large.matches;
+  function placer(focus) {
+    p.hidden = !ouvert;
+    bouton.setAttribute('aria-expanded', String(ouvert));
+    const dock = ouvert && large.matches;
+    document.body.classList.toggle('ns-ouvert', ouvert);
+    if (document.body.classList.contains('ns-dock') !== dock) {
+      document.body.classList.toggle('ns-dock', dock);
+      setTimeout(() => window.dispatchEvent(new Event('resize')), 0);      // le diaporama redessine ses figures à la nouvelle largeur
+    }
+    if (ouvert) { suivre(); if (focus) { if (source && source.focus) source.focus(); else zone.focus(); } }
+  }
+  function basculer(v, focus) { if (!v && tempo) garder(); ouvert = v; ecrire(CLE_OUVERT, v ? '1' : '0'); placer(focus); }
+  bouton.addEventListener('click', e => { e.stopPropagation(); basculer(!ouvert, !ouvert); });
+  p.querySelector('.ns-reduire').addEventListener('click', () => { basculer(false); bouton.focus(); });
+  p.querySelector('[data-ns="une"]').addEventListener('click', une);
+  p.querySelector('[data-ns="toutes"]').addEventListener('click', toutes);
+  copier.addEventListener('click', copierDansMes);
+  sw.addEventListener('click', () => {
+    const on = !source;
+    montrerSource(on ? vivant || copieGardee() : null);
+    if (vivant && vivant.memo) vivant.memo(on);
+    if (on && source && source.focus) source.focus();
+  });
+  /* les touches tapées dans les notes ne font pas avancer le diaporama */
+  p.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { e.preventDefault(); basculer(false); bouton.focus(); }
+    e.stopPropagation();
+  });
+  p.addEventListener('click', e => e.stopPropagation());
+  if (large.addEventListener) large.addEventListener('change', () => placer(false));
+  diapos.forEach(d => new MutationObserver(suivre).observe(d, { attributes: true, attributeFilter: ['hidden'] }));
+  window.addEventListener('pagehide', () => { if (tempo) garder(); });
+
+  ici = -1; suivre(); placer(false);
+  majInterrupteur();
+
+  /* Convergence : suivre le Survol à plusieurs. Tout le groupe vit dans survol-groupe.js, copié à la racine du site et chargé
+     seulement ici : seul·e, aucun appel au relais. Dans Claude il n'y a pas de relais, donc pas de bouton ; si le fichier ne se
+     charge pas, le bouton s'efface et les notes continuent. Un lien ?cv=<salle>, ou un rechargement en plein groupe, le charge. */
+  if (window.claude) return;
+  const cv = document.createElement('button');
+  cv.type = 'button'; cv.className = 'ns-bouton ns-cv'; cv.id = 'ns-cv';
+  cv.title = 'Convergence : suivre ce Survol à plusieurs, chacun sur son appareil';
+  cv.setAttribute('aria-label', cv.title);
+  cv.innerHTML = '<svg viewBox="0 0 26 12" aria-hidden="true"><circle cx="4" cy="6" r="3"/><circle cx="22" cy="6" r="3"/><path d="M7.5 6h11"/></svg><span class="ns-mot">Convergence</span>';
+  const sb = document.createElement('button');
+  sb.type = 'button'; sb.className = 'ns-bouton ns-sablier'; sb.id = 'ns-sablier';
+  sb.title = 'Sablier : des pauses entre les diapos';
+  sb.setAttribute('aria-label', sb.title); sb.setAttribute('aria-haspopup', 'dialog');
+  sb.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3v3c0 3 3.5 4.5 5 6-1.5 1.5-5 3-5 6v3M17 3v3c0 3-3.5 4.5-5 6 1.5 1.5 5 3 5 6v3"/></svg><span class="ns-mot">Sablier</span><span class="ns-temps"></span>';
+  if (haut) { haut.insertBefore(sb, bouton); haut.insertBefore(cv, bouton); } else { document.body.appendChild(sb); document.body.appendChild(cv); }
+  const API = {
+    fichier, diapos, cles, titreDe, titreDiapo, lignes, bouton: cv, sablier: sb, lire, ecrire, cur, dire, majPoint, CLE_G,
+    surDiapo: f => surDiapo.push(f),
+    /* le groupe arrive ou repart : o = sa source, ou null */
+    groupe(o) { vivant = o; if (!o && source && source.vivant) montrerSource(null); majInterrupteur(); },
+    montrer: montrerSource, source: () => source
+  };
+  let chargement = null;
+  function chargerGroupe() {
+    if (!chargement) chargement = new Promise((ok, non) => {
+      const sources = (/^https?:$/.test(location.protocol) ? ['survol-groupe.js'] : []).concat('https://zexonis.github.io/Lumiere/survol-groupe.js');
+      const essai = k => {
+        if (k >= sources.length) { chargement = null; non(new Error('groupe')); return; }
+        const s = document.createElement('script');
+        s.src = sources[k];
+        s.onload = () => { if (window.SurvolGroupe) ok(window.SurvolGroupe.brancher(API)); else essai(k + 1); };
+        s.onerror = () => { s.remove(); essai(k + 1); };
+        document.head.appendChild(s);
+      };
+      essai(0);
+    });
+    return chargement;
+  }
+  const rate = () => { cv.hidden = true; sb.hidden = true; };
+  cv.addEventListener('click', () => chargerGroupe().then(g => g.ouvrir(), rate));
+  sb.addEventListener('click', () => chargerGroupe().then(g => g.sablier(), rate));
+  let salle = '', repris = false;
+  try { salle = (new URLSearchParams(location.search).get('cv') || '').toLowerCase(); repris = !!sessionStorage.getItem('survol-cv:' + fichier); } catch (e) {}
+  let allume = false;
+  try { allume = !!(JSON.parse(lire('lumiere-sablier')) || {}).on; } catch (e) {}
+  if (/^[a-z0-9]{6}$/.test(salle) || repris) chargerGroupe().then(g => g.arriver(salle), rate);
+  else if (allume) chargerGroupe().catch(rate);
+})();
+</script>
+<!-- notes-survol:fin -->
+<script>
+(() => {
+  const ICI = '500319bc7dc8';
+  let montre = false;
+  const verifier = () => {
+    if(montre || location.protocol === 'file:') return;
+    fetch('version.json?_=' + Date.now(), {cache:'no-store'}).then(r => r.ok ? r.json() : null).then(v => {
+      if(!v || !v.version || v.version === ICI || montre) return;
+      montre = true;
+      const b = document.createElement('div');
+      b.setAttribute('role', 'status');
+      b.style.cssText = 'position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:400;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 24px);padding:9px 10px 9px 14px;border-radius:12px;background:#0B0F1A;color:#F3F5FB;border:1px solid #9BF25C;font:600 14.5px system-ui,sans-serif;box-shadow:0 12px 32px rgba(0,0,0,.4)';
+      const t = document.createElement('span'); t.textContent = 'Une nouvelle version de Lumière est prête.';
+      const k = document.createElement('button'); k.type = 'button'; k.textContent = 'Recharger';
+      k.style.cssText = 'border:0;border-radius:999px;padding:6px 14px;background:#9BF25C;color:#05070D;font:700 14px system-ui,sans-serif;cursor:pointer';
+      k.addEventListener('click', () => location.reload());
+      b.append(t, k); document.body.appendChild(b);
+    }).catch(() => {});
+  };
+  window.addEventListener('load', verifier);
+  document.addEventListener('visibilitychange', () => { if(!document.hidden) verifier(); });
+})();
+</script>
+</body></html>
