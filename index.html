@@ -339,7 +339,7 @@ const PAGES = {
     {g:'Banc', t:'Banc d’optique UA2', u:'banc-optique-ua2.html', v:true, ua:2,
      d:'Modules 6 et 7 : amétropies, punctum remotum et proximum, accommodation et addition. Schémas réglables, exercices, Rappel du jour, guide pas à pas et tuteur.'},
     {g:'Exerciseur', t:'Exerciseur Optique UA3', u:'drill-optique-ua3.html', ua:3, x:1,
-     d:'Modules 11 et 12 : matériaux, indice, nombre d’Abbe, aberrations chromatiques, astigmatisme oblique et distorsion, verres asphériques et épais, le prisme et sa base, P = d × D. Des calculs aux nombres toujours neufs, dans les deux sens ; la loupe ouvre le dessin après chaque réponse.'},
+     d:'Modules 11 à 13 : matériaux, indice, nombre d’Abbe, aberrations chromatiques, astigmatisme oblique et distorsion, verres asphériques et épais, le prisme et sa base, P = d × D, les traitements (antireflet, lumière bleue, UV, photochromiques) et la loupe. Des calculs aux nombres toujours neufs, dans les deux sens ; le bouton loupe ouvre le dessin après chaque réponse.'},
     {g:'Exerciseur', t:'Quelle formule ?', u:'drill-formules.html', ua:2, arch:'UA2',
      d:'Des problèmes mêlés des modules 6 à 8, avec des nombres toujours nouveaux : tu choisis la formule, puis tu calcules. Le « ? » explique chaque formule.'},
     {g:'Examen blanc', t:'Examen blanc UA2', u:'examen-blanc-ua2.html', ua:2, arch:'UA2',
@@ -750,6 +750,7 @@ relancer();
    ====================================================================== */
 const Nouveautes = (() => {
   const LISTE = [
+    {d:'2026-12-08', p:['opt-ua2'], t:'Exerciseur d’Optique pour l’UA3 : le cours du 8 décembre y est. Les traitements des verres : ce que fait vraiment l’antireflet et pourquoi sa couche est si mince, les couches d’un verre moderne et leur entretien, la lumière bleue et ce qu’on en sait vraiment, les UV, les teintes et les verres qui foncent au soleil. « Au comptoir » te met devant des patients : tu pars de leur besoin avant de proposer un produit, comme à l’étude de cas du 15 décembre. Et la loupe : son grossissement (sa puissance divisée par 4) et la distance où la tenir, avec des nombres toujours nouveaux. Un Survol de 18 minutes t’attend en échauffement.'},
     {d:'2026-12-07', p:['to-m56'], t:'Exerciseur de Tests ophtalmiques pour l’UA3 : le cours du 7 décembre y est. Tu calcules l’équivalent sphérique (la sphère plus la moitié du cylindre) et tu sais quand le poser au champ visuel, tu comprends pourquoi le trou sténopéique rend la vue plus nette et ce que veut dire « améliorable », et tu fais le triage des urgences : rouge, jaune ou vert, et quoi faire. Un Survol de 17 minutes t’attend en échauffement avant la première question du module. Attention : la diapo 7 de la prof affiche −1,50 pour un résultat qui vaut +1,50.'},
     {d:'2026-12-06', p:['anat-m6', 'opt-ua2', 'to-m56'], t:'Dans les exerciseurs de l’UA3 (Anatomie, Optique, Tests ophtalmiques), le Survol vient à toi. Avant la première question d’un module, une carte « Échauffement · facultatif » te propose ses diapos, environ 17 minutes pour te mettre en route. Tu peux le voir, le finir là où tu l’avais laissé, ou toucher « Pas besoin » et passer droit aux questions. Dans la rangée « Survol en diapos », un ✓ marque ceux que tu as vus jusqu’au bout.'},
     {d:'2026-12-06', p:['anat-m6'], t:'Exerciseur d’Anatomie pour l’UA3 : un Survol du champ visuel, le bouton « Champ visuel » de la rangée « Survol en diapos ». La prof a reporté cette partie à l’examen de l’UA3 : la carte du champ, « Œil inversé! », le trajet de la rétine au cortex, puis où est l’atteinte (avant le chiasma, un seul œil ; au chiasma ou après, les deux yeux). Tu finis en remontant d’un relevé jusqu’à l’endroit atteint. Environ 16 minutes, avec les mêmes couleurs que le Survol du module 8.'},
@@ -947,7 +948,7 @@ Nouveautes.demarrer();
 </script>
 <script>
 (() => {
-  const ICI = '500319bc7dc8';
+  const ICI = '98b68e8f3149';
   let montre = false;
   const verifier = () => {
     if(montre || location.protocol === 'file:') return;
