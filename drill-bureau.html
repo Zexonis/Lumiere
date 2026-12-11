@@ -46,6 +46,26 @@ button{cursor:pointer}
 .tete{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
 h1{margin:0;font:600 30px/1.1 var(--f-display);letter-spacing:-.01em}
 .tete p{margin:0;color:var(--ink-2);font-size:15.5px}
+/* le bouton Thème (recette §2.2) : auto (comme l'appareil) → clair → sombre ; un seul choix pour tous les exerciseurs de l'appareil */
+.theme-btn{margin-left:auto;align-self:center;min-height:36px;padding:6px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink-2);font:600 13px var(--f-mono);white-space:nowrap}
+.theme-btn:hover{border-color:var(--accent);color:var(--ink)}
+.survols{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.survols-t{font:600 13px var(--f-mono);color:var(--ink-2);margin-right:2px}
+.survol-lien{display:inline-flex;align-items:baseline;gap:7px;min-height:38px;box-sizing:border-box;padding:7px 13px;border:1px solid var(--accent);border-radius:10px;background:var(--accent-soft);color:var(--ink);text-decoration:none;font-size:15px}
+.survol-lien b{color:var(--accent)}
+.survol-lien span{font:600 12px var(--f-mono);color:var(--ink-2)}
+.survol-lien:hover{background:var(--accent);color:var(--on-accent)}
+.survol-lien:hover b,.survol-lien:hover span{color:inherit}
+.survol-lien i.sv-etat{font:600 12px var(--f-mono);font-style:normal;color:var(--ink-2)}
+.survol-lien:hover i.sv-etat{color:inherit}
+/* l'échauffement (recette §3.7) : le Survol du module, proposé au-dessus de sa première question ; facultatif */
+.echauf{display:grid;gap:8px;margin:0;padding:12px 14px;border:1px solid var(--accent);border-left-width:4px;border-radius:12px;background:var(--accent-soft)}
+.echauf-t{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+.echauf-t span{font:600 12px var(--f-mono);color:var(--ink-2)}
+.echauf-t b{font-size:16.5px}
+.echauf p{margin:0;font-size:15px;line-height:1.45;color:var(--ink-2);max-width:64ch}
+.echauf-b{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+a.bouton{display:inline-flex;align-items:center;box-sizing:border-box;text-decoration:none}
 .bande{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .puce{min-height:38px;padding:5px 13px;border:1px solid var(--line);border-radius:999px;background:var(--panel);font-size:15px}
 .puce[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}
@@ -107,6 +127,8 @@ h1{margin:0;font:600 30px/1.1 var(--f-display);letter-spacing:-.01em}
 .msg.warn{background:var(--warn-soft)}
 .msg.ok{background:var(--ok-soft)}
 .msg.info{background:var(--panel-2)}
+.msg.avec-b{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.msg.avec-b span{flex:1 1 260px}
 .dem{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
 .dem li{display:grid;grid-template-columns:168px minmax(0,1fr);gap:10px;font-size:16px}
 .dem .l{color:var(--ink-3);font-size:14px}
@@ -300,6 +322,10 @@ details summary{cursor:pointer;font-weight:700;font-size:15px}
   .compte{display:none}
   .page{gap:12px;padding-top:12px}
   .tete p{display:none}
+  .survols{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px}
+  .survols::-webkit-scrollbar{display:none}
+  .survol-lien{flex:none}
+  .survol-lien span{display:none}
   .bande{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px}
   .bande::-webkit-scrollbar{display:none}
   .puce{flex:none}
@@ -316,6 +342,7 @@ details summary{cursor:pointer;font-weight:700;font-size:15px}
   .expl{width:100%;height:auto;max-height:84vh;border-left:0;border-radius:16px 16px 0 0}
 }
 </style>
+<script>/* le thème choisi (bouton « Thème »), posé avant le premier dessin : pas d'éclair blanc ni noir */try{var t=localStorage.getItem('lumiere-exerciseurs-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <style>
 .lum-nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px 7px;font-size:14px;line-height:1.3}
 .lum-nav a{display:inline-flex;align-items:center;min-height:34px;padding:3px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink-2);text-decoration:none;white-space:nowrap}
@@ -334,8 +361,10 @@ details summary{cursor:pointer;font-weight:700;font-size:15px}
 <nav class="lum-nav" aria-label="Lumière et les autres exerciseurs"><a class="acc" href="./">← Lumière</a><span>Exerciseurs</span><a href="drill-to-ua3.html">Tests ophtalmiques</a><a href="drill-optique-ua3.html">Optique</a><a href="drill-anatomie-ua3.html">Anatomie</a><span>Archives</span><a href="drill-to.html" class="arch">TO UA2</a><a href="drill-formules.html" class="arch">Optique UA2</a><a href="drill-bureau.html" class="arch" aria-current="page">Bureau UA2</a><a href="drill-anatomie.html" class="arch">Anatomie UA2</a></nav>
   <header class="tete">
     <h1 id="titre"></h1>
+    <button type="button" class="theme-btn" id="theme" title="Auto : comme ton appareil. Clair : fond blanc. Sombre : fond foncé. Ton choix vaut pour tous les exerciseurs, sur cet appareil.">Thème&nbsp;: auto</button>
     <p id="sous-titre"></p>
   </header>
+  <nav class="survols" id="survols" aria-label="Le Survol : chaque module en diapos" hidden></nav>
   <div class="guide" id="guide"></div>
   <div class="guide reporte" id="reportes" hidden></div>
   <div class="bande" role="group" aria-label="Ce que tu pratiques" id="portees"></div>
@@ -930,6 +959,25 @@ function choisirType(l, etat, rnd = Math.random){
 /* === moteur : fin === */
 
 const $ = (s, r = document) => r.querySelector(s);
+/* le thème : auto (comme l'appareil) → clair → sombre ; retenu pour tous les exerciseurs de l'appareil (la tête de page le pose avant le dessin) */
+const CLE_THEME = 'lumiere-exerciseurs-theme', THEMES = [['', 'auto'], ['light', 'clair'], ['dark', 'sombre']];
+function appliquerTheme(v){
+  if(v) document.documentElement.setAttribute('data-theme', v); else document.documentElement.removeAttribute('data-theme');
+  const b = $('#theme'); if(b) b.textContent = 'Thème\u00a0: ' + (THEMES.find(t => t[0] === v) || THEMES[0])[1];
+}
+(() => {
+  let v = ''; try{ v = localStorage.getItem(CLE_THEME) || ''; }catch(e){}
+  appliquerTheme(THEMES.some(t => t[0] === v) ? v : '');
+  const b = $('#theme');
+  if(b) b.addEventListener('click', () => {
+    const i = THEMES.findIndex(t => t[0] === (document.documentElement.getAttribute('data-theme') || ''));
+    const n = THEMES[(i + 1) % THEMES.length][0];
+    appliquerTheme(n);
+    try{ if(n) localStorage.setItem(CLE_THEME, n); else localStorage.removeItem(CLE_THEME); }catch(e){}
+  });
+  /* un autre onglet change le thème : celui-ci suit */
+  window.addEventListener('storage', e => { if(e.key === CLE_THEME) appliquerTheme(THEMES.some(t => t[0] === e.newValue) ? e.newValue : ''); });
+})();
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
 const memo = {get(){ try{ return JSON.parse(localStorage.getItem(COURS.cle)) || null; }catch(e){ return null; } }, set(v){ try{ localStorage.setItem(COURS.cle, JSON.stringify(v)); }catch(e){} }};
 const VIDE = () => ({fam:{}, typ:{}, it:{}, err:[], dernier:null, portee:'tout', choix:[], journal:[], guide:false, format:'', reportes:false, paliers:true, pal:0});
@@ -999,7 +1047,59 @@ function basculer(f){
   if(act.size && SESS.vide) nouveau(); else peindreCote();
   const b = document.querySelector('.inter[data-tg="' + f + '"]'); if(b) b.focus();
 }
-const SESS = {n:0, net:0, rappels:[], dernierFam:'', dernierType:'', decouverte:false, avis:[], mg:null};
+const SESS = {n:0, net:0, rappels:[], dernierFam:'', dernierType:'', decouverte:false, avis:[], mg:null, offerts:new Set()};
+
+/* ---------- l'échauffement (recette §3.7) : le Survol d'un module, proposé au-dessus de sa première question ----------
+   cours.json « survol » : [{url, court, mod, detail, titre}] ; construire.py ajoute n (ses diapos) et cle (la clé où le
+   diaporama garde sa dernière diapo vue : même origine sur Lumière, l'exerciseur la lit). Facultatif : rien ne bloque,
+   la question est juste dessous. Une fois par module et par séance ; pas si le Survol a été vu cette semaine (sauf
+   s'il est resté en route), ni après « Pas besoin » (une semaine), ni quand toutes les notions du module sont réussies. */
+const SURVOLS = (Array.isArray(COURS.survol) ? COURS.survol : []).map(s => Object.assign({}, s, {mods:[].concat(s.mod == null ? [] : s.mod).map(Number)}));
+const CLE_SV = COURS.cle + ':survols', SEMAINE = 7 * 864e5;
+const svMemo = {get(){ try{ return JSON.parse(localStorage.getItem(CLE_SV)) || {}; }catch(e){ return {}; } }, set(v){ try{ localStorage.setItem(CLE_SV, JSON.stringify(v)); }catch(e){} }};
+const survolDe = m => SURVOLS.find(s => s.mods.includes(m));
+function noterSurvol(url, k){ const R = svMemo.get(); R[url] = Object.assign(R[url] || {}, {[k]:Date.now()}); svMemo.set(R); }
+function etatSurvol(s){
+  const R = svMemo.get(), r = R[s.url] || {};
+  let pos = -1;
+  if(s.cle){ try{ const g = parseInt(localStorage.getItem(s.cle), 10); if(Number.isFinite(g)) pos = g; }catch(e){} }
+  /* ouvert ailleurs (la page d'accueil, un lien gardé) : noté ici la première fois qu'on le voit */
+  if(pos > 0 && !r.vu){ r.vu = Date.now(); R[s.url] = r; svMemo.set(R); }
+  const n = s.n || 0, fini = n > 1 && pos >= n - 1;
+  return {vu:r.vu || 0, non:r.non || 0, pos, n, fini, enRoute:pos > 0 && !fini};
+}
+/* « ≈ 17 min » (detail) : le temps qu'il reste, au prorata des diapos */
+const minutesSurvol = (s, e) => { const m = String(s.detail || '').match(/≈\s*(\d+)\s*min/); if(!m) return 0; const t = +m[1]; return e && e.enRoute && e.n ? Math.max(1, Math.round(t * (e.n - e.pos) / e.n)) : t; };
+function echauffement(t){
+  if(!SURVOLS.length || !t || (!D.guide && D.portee === 'erreurs')) return null;
+  const s = survolDe(t.mod);
+  if(!s || SESS.offerts.has(t.mod)) return null;
+  SESS.offerts.add(t.mod);
+  const fs = famsDuModule(t.mod);
+  if(!fs.length || fs.every(f => reussi(D.fam[f]))) return null;
+  const e = etatSurvol(s), maint = Date.now();
+  if(maint - e.non < SEMAINE) return null;
+  if(!e.enRoute && e.vu && maint - e.vu < SEMAINE) return null;
+  return {s, e, m:t.mod};
+}
+function echauffementHtml(x){
+  const {s, e, m} = x, min = minutesSurvol(s, e), d = s.n ? s.n + ' diapos' + (min ? ' · ≈ ' + minutesSurvol(s) + ' min' : '') : (s.detail || '');
+  let txt, go, href = s.url;
+  if(e.enRoute){
+    txt = 'Tu en étais à la diapo ' + (e.pos + 1) + ' sur ' + e.n + (min ? ' : ≈ ' + min + ' min pour finir' : '') + '. Ta progression t’attend ici.';
+    go = 'Finir le Survol'; href += '#d' + (e.pos + 1);
+  } else if(e.vu){
+    const j = new Date(e.vu), jour = 'le ' + j.getDate() + ' ' + ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juill.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'][j.getMonth()];
+    txt = 'Tu l’as vu ' + jour + ' : ' + d + ' pour te remettre le module en tête, puis tu reviens ici.';
+    go = 'Revoir le Survol';
+  } else {
+    txt = d + ' : le module raconté d’un bout à l’autre, avec ses dessins et ses exemples résolus. Rien à répondre, et ta progression t’attend ici.';
+    go = 'Voir le Survol';
+  }
+  return '<aside class="echauf" id="echauf" aria-labelledby="echauf-t"><p class="echauf-t" id="echauf-t"><span>Échauffement · facultatif</span><b>Le Survol en diapos · ' + esc(s.court) + '</b></p>'
+    + '<p>' + esc(txt) + '</p><div class="echauf-b"><a class="bouton plein" href="' + esc(href) + '" data-sv="' + esc(s.url) + '">' + go + ' →</a>'
+    + '<button type="button" class="lien" data-a="echauf-non" aria-label="Pas besoin : passer aux questions">Pas besoin</button></div></aside>';
+}
 
 /* ---------- la prochaine question : les rappels d'abord (une autre question de la même notion si possible) ---------- */
 function prochain(){
@@ -1036,7 +1136,7 @@ function nouveau(type, jumelle){
   if(p.k === 'qcm') p.ordreChoix = melange(p.choix.map((c, i) => i));
   if(p.k === 'ordre') p.ordreEtapes = melange(p.etapes.map((e, i) => i));
   if(p.k === 'schema'){ p.noms = [...new Set(p.reperes.map(r => r.t).concat(p.leurres || []))]; p.ordreNoms = melange(p.noms.map((n, i) => i)); }
-  S = {p, etape:'question', essais:0, aide:!!jumelle, jumelle:!!jumelle, messages:[], tentes:[], seq:[], ecartes:[]};
+  S = {p, etape:'question', essais:0, aide:!!jumelle, jumelle:!!jumelle, messages:[], tentes:[], seq:[], ecartes:[], echauf:type ? null : echauffement(t)};
   SESS.dernierFam = t.fam; SESS.dernierType = t.id;
   D.typ[t.id] = (D.typ[t.id] || 0) + 1; sauver();
   peindre();
@@ -1112,7 +1212,8 @@ function voir(depuis){
 function peindre(){
   const z = $('#scene'), p = S.p, fam = FAMILLES[p.type.fam];
   let h = '<div class="sujet"><span class="chip">' + esc(fam.t) + '</span>' + qm(fam.id) + '<span class="sorte">' + SORTES[p.k] + '</span>' + (HORS.has(fam.id) && REP.badge ? '<span class="sorte hors-ex">' + esc(REP.badge) + '</span>' : '') + '</div>';
-  SESS.avis.forEach(a => { h += msg(a.t, a.c); }); SESS.avis = [];
+  SESS.avis.forEach(a => { h += a.h ? '<div class="msg ' + a.c + ' avec-b">' + a.h + '</div>' : msg(a.t, a.c); }); SESS.avis = [];
+  if(S.echauf && S.etape === 'question' && !S.essais) h += echauffementHtml(S.echauf);   /* jusqu'au premier essai */
   h += '<p class="enonce">' + esc(p.q) + '</p>';
   if(p.figure) h += figHtml(p.figure);
   if(p.tableau && fam.carte && fam.carte.tableau) h += tableauHtml(fam.carte.tableau, S.etape === 'question'
@@ -1537,7 +1638,14 @@ function peindreCote(){
 /* ---------- les gestes ---------- */
 document.addEventListener('click', e => {
   if(fond && e.target === fond){ fermerExpl(); return; }
+  { const a = e.target.closest('a[data-sv]'); if(a){ noterSurvol(a.dataset.sv, 'vu'); return; } }   /* un Survol ouvert d'ici (l'échauffement, la rangée) */
   const b = e.target.closest('button'); if(!b) return;
+  if(b.dataset.a === 'echauf-non'){
+    if(S && S.echauf){ noterSurvol(S.echauf.s.url, 'non'); S.echauf = null; }
+    const x = $('#echauf'); if(x) x.remove();
+    const z = $('#scene'), champ = $('#rep, [data-rx="sph"]', z) || $('.tuile, .enonce ~ * button', z); if(champ) champ.focus({preventScroll:true});
+    return;
+  }
   if(b.dataset.x){ expliquer(b.dataset.x, b); return; }
   if(b.dataset.a === 'fermer-expl'){ fermerExpl(); return; }
   if(b.dataset.a === 'voir'){ voir(b); return; }
@@ -1782,6 +1890,34 @@ try{ if(sessionStorage.getItem(CLE_REPRISE)){ sessionStorage.removeItem(CLE_REPR
 document.title = COURS.titre;
 $('#titre').textContent = COURS.titre;
 $('#sous-titre').textContent = COURS.sousTitre;
+/* le Survol (cours.json « survol ») : un lien par diaporama, à côté de l'exerciseur (recette §3.5) */
+if(SURVOLS.length){
+  const sv = $('#survols');
+  sv.innerHTML = '<span class="survols-t" title="Chaque module en diapos, de 10 à 20 minutes : pour un premier contact, ou pour revenir après une pause.">Survol en diapos</span>' +
+    SURVOLS.map(s => {
+      const e = etatSurvol(s), marque = e.fini ? '✓' : e.enRoute ? (e.pos + 1) + '/' + e.n : '';
+      const ou = e.fini ? ' (vu jusqu’au bout)' : e.enRoute ? ' (arrêté à la diapo ' + (e.pos + 1) + ' sur ' + e.n + ')' : '';
+      return '<a class="survol-lien" href="' + esc(s.url) + '" data-sv="' + esc(s.url) + '"' + (s.titre ? ' title="' + esc(s.titre + ou) + '"' : '')
+        + (marque ? ' aria-label="' + esc('Survol ' + s.court + (s.detail ? ', ' + s.detail : '') + ou) + '"' : '') + '><b>' + esc(s.court) + '</b>'
+        + (marque ? '<i class="sv-etat" aria-hidden="true">' + marque + '</i>' : '') + (s.detail ? '<span>' + esc(s.detail) + '</span>' : '') + '</a>';
+    }).join('');
+  sv.hidden = false;
+  /* de retour d'un Survol (ses liens « ← Exerciseur » et « Et maintenant ») : un mot, et plus d'échauffement pendant cette visite */
+  try{
+    const nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {};   /* un rechargement garde l'ancien referrer */
+    const ref = document.referrer && nav.type !== 'reload' && nav.type !== 'back_forward' ? new URL(document.referrer) : null;
+    const s = ref && ref.origin === location.origin && SURVOLS.find(x => ref.pathname.endsWith('/' + x.url.replace(/^\.\//, '')));
+    if(s){
+      SURVOLS.forEach(x => x.mods.forEach(m => SESS.offerts.add(m)));   /* il sort d'un Survol : pas d'autre échauffement pendant cette visite */
+      const e = etatSurvol(s), ici = TYPES.some(t => dansPortee(t) && s.mods.includes(t.mod)), m = s.mods.find(x => !moduleVide(x));
+      const mot = e.fini ? 'Survol « ' + s.court + ' » vu jusqu’au bout ✓.'
+        : e.enRoute ? 'Survol « ' + s.court + ' » : tu en es à la diapo ' + (e.pos + 1) + ' sur ' + e.n + ', le reste t’y attend.'
+        : 'De retour du Survol « ' + s.court + ' ».';
+      if(ici || m === undefined) SESS.avis.push({c:'ok', t:mot + ' À toi les questions.'});
+      else SESS.avis.push({c:'ok', h:'<span>' + esc(mot + ' Tes questions du moment portent sur un autre module.') + '</span><button type="button" class="bouton" data-p="' + m + '">Pratiquer ' + esc(modCourt(m)) + ' maintenant</button>'});
+    }
+  }catch(e){}
+}
 $('#note').innerHTML = esc(COURS.note) + ' <button type="button" class="lien" id="effacer">Effacer ma progression</button>';
 $('#effacer').addEventListener('click', e => {
   const b = e.target;
@@ -1791,7 +1927,7 @@ $('#effacer').addEventListener('click', e => {
   b.dataset.sur = ''; b.textContent = 'Effacer ma progression'; nouveau();
 });
 /* pour les tests (build/…/test) : afficher une question précise, lire l'état */
-window.__drill = {TYPES, FAMILLES, FIGURES, HORS, hors, dansPortee, pctTout, choisirType, jugerNum, jugerRx, maitriseTout, reussi, modGuide, dansGuide, palierDe, emballer, deballer, lienTransfert, lireSuite, transfert, etat:() => ({D, S, SESS}), aller:id => nouveau(TYPES.find(t => t.id === id))};
+window.__drill = {TYPES, FAMILLES, FIGURES, HORS, hors, dansPortee, pctTout, choisirType, jugerNum, jugerRx, maitriseTout, reussi, modGuide, dansGuide, palierDe, emballer, deballer, lienTransfert, lireSuite, transfert, SURVOLS, etatSurvol, echauffement, etat:() => ({D, S, SESS}), aller:id => nouveau(TYPES.find(t => t.id === id))};
 nouveau();
 arrivee();
 })();
@@ -2051,7 +2187,7 @@ window.__bruit = {SONS, PRISES, racine, bouton, boucle, ctx:() => ctx, tampon:()
 </script>
 <script>
 (() => {
-  const ICI = 'ba5c0395613b';
+  const ICI = '8dea5f81555f';
   let montre = false;
   const verifier = () => {
     if(montre || location.protocol === 'file:') return;

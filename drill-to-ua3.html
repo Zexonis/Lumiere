@@ -46,6 +46,9 @@ button{cursor:pointer}
 .tete{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
 h1{margin:0;font:600 30px/1.1 var(--f-display);letter-spacing:-.01em}
 .tete p{margin:0;color:var(--ink-2);font-size:15.5px}
+/* le bouton Thème (recette §2.2) : auto (comme l'appareil) → clair → sombre ; un seul choix pour tous les exerciseurs de l'appareil */
+.theme-btn{margin-left:auto;align-self:center;min-height:36px;padding:6px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink-2);font:600 13px var(--f-mono);white-space:nowrap}
+.theme-btn:hover{border-color:var(--accent);color:var(--ink)}
 .survols{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .survols-t{font:600 13px var(--f-mono);color:var(--ink-2);margin-right:2px}
 .survol-lien{display:inline-flex;align-items:baseline;gap:7px;min-height:38px;box-sizing:border-box;padding:7px 13px;border:1px solid var(--accent);border-radius:10px;background:var(--accent-soft);color:var(--ink);text-decoration:none;font-size:15px}
@@ -339,6 +342,7 @@ details summary{cursor:pointer;font-weight:700;font-size:15px}
   .expl{width:100%;height:auto;max-height:84vh;border-left:0;border-radius:16px 16px 0 0}
 }
 </style>
+<script>/* le thème choisi (bouton « Thème »), posé avant le premier dessin : pas d'éclair blanc ni noir */try{var t=localStorage.getItem('lumiere-exerciseurs-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <style>
 .lum-nav{display:flex;flex-wrap:wrap;align-items:center;gap:6px 7px;font-size:14px;line-height:1.3}
 .lum-nav a{display:inline-flex;align-items:center;min-height:34px;padding:3px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink-2);text-decoration:none;white-space:nowrap}
@@ -357,6 +361,7 @@ details summary{cursor:pointer;font-weight:700;font-size:15px}
 <nav class="lum-nav" aria-label="Lumière et les autres exerciseurs"><a class="acc" href="./">← Lumière</a><span>Exerciseurs</span><a href="drill-to-ua3.html" aria-current="page">Tests ophtalmiques</a><a href="drill-optique-ua3.html">Optique</a><a href="drill-anatomie-ua3.html">Anatomie</a><span>Archives</span><a href="drill-to.html" class="arch">TO UA2</a><a href="drill-formules.html" class="arch">Optique UA2</a><a href="drill-bureau.html" class="arch">Bureau UA2</a><a href="drill-anatomie.html" class="arch">Anatomie UA2</a></nav>
   <header class="tete">
     <h1 id="titre"></h1>
+    <button type="button" class="theme-btn" id="theme" title="Auto : comme ton appareil. Clair : fond blanc. Sombre : fond foncé. Ton choix vaut pour tous les exerciseurs, sur cet appareil.">Thème&nbsp;: auto</button>
     <p id="sous-titre"></p>
   </header>
   <nav class="survols" id="survols" aria-label="Le Survol : chaque module en diapos" hidden></nav>
@@ -1791,6 +1796,25 @@ function choisirType(l, etat, rnd = Math.random){
 /* === moteur : fin === */
 
 const $ = (s, r = document) => r.querySelector(s);
+/* le thème : auto (comme l'appareil) → clair → sombre ; retenu pour tous les exerciseurs de l'appareil (la tête de page le pose avant le dessin) */
+const CLE_THEME = 'lumiere-exerciseurs-theme', THEMES = [['', 'auto'], ['light', 'clair'], ['dark', 'sombre']];
+function appliquerTheme(v){
+  if(v) document.documentElement.setAttribute('data-theme', v); else document.documentElement.removeAttribute('data-theme');
+  const b = $('#theme'); if(b) b.textContent = 'Thème\u00a0: ' + (THEMES.find(t => t[0] === v) || THEMES[0])[1];
+}
+(() => {
+  let v = ''; try{ v = localStorage.getItem(CLE_THEME) || ''; }catch(e){}
+  appliquerTheme(THEMES.some(t => t[0] === v) ? v : '');
+  const b = $('#theme');
+  if(b) b.addEventListener('click', () => {
+    const i = THEMES.findIndex(t => t[0] === (document.documentElement.getAttribute('data-theme') || ''));
+    const n = THEMES[(i + 1) % THEMES.length][0];
+    appliquerTheme(n);
+    try{ if(n) localStorage.setItem(CLE_THEME, n); else localStorage.removeItem(CLE_THEME); }catch(e){}
+  });
+  /* un autre onglet change le thème : celui-ci suit */
+  window.addEventListener('storage', e => { if(e.key === CLE_THEME) appliquerTheme(THEMES.some(t => t[0] === e.newValue) ? e.newValue : ''); });
+})();
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
 const memo = {get(){ try{ return JSON.parse(localStorage.getItem(COURS.cle)) || null; }catch(e){ return null; } }, set(v){ try{ localStorage.setItem(COURS.cle, JSON.stringify(v)); }catch(e){} }};
 const VIDE = () => ({fam:{}, typ:{}, it:{}, err:[], dernier:null, portee:'tout', choix:[], journal:[], guide:false, format:'', reportes:false, paliers:true, pal:0});
@@ -3000,7 +3024,7 @@ window.__bruit = {SONS, PRISES, racine, bouton, boucle, ctx:() => ctx, tampon:()
 </script>
 <script>
 (() => {
-  const ICI = 'ba5c0395613b';
+  const ICI = '8dea5f81555f';
   let montre = false;
   const verifier = () => {
     if(montre || location.protocol === 'file:') return;
